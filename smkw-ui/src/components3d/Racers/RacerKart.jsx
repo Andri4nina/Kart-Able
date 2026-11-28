@@ -12,6 +12,8 @@ import { writeWheelRig } from '../Vehicles/wheelRig'
 import { writeAirPose } from './kartAirPose'
 import { KartEffects } from './KartEffects'
 import { KartGlider } from './KartGlider'
+import { KartBubbles } from './KartBubbles'
+import { KartWake } from './KartWake'
 import { writeKartPose } from './kartPose'
 
 // Kart d'un pilote (joueur ou ordinateur) : véhicule GLB à la couleur de son personnage, le
@@ -30,8 +32,8 @@ export function RacerKart({ racer, slot }) {
     wheelsRef.current = rig
   })
   // Objets stables modifiés en place chaque frame (aucune allocation, aucun re-render).
-  const [driverInput] = useState(() => ({ steer: 0, cheer: 0, panic: 0 }))
-  const [visual] = useState(() => ({ squat: 0, roll: 0, pitch: 0, phase: 0, idle: 0, land: 0, hopping: false, glide: 0, size: 1 }))
+  const [driverInput] = useState(() => ({ steer: 0, cheer: 0, panic: 0, speed: 0, boost: 0, drift: 0, air: 0 }))
+  const [visual] = useState(() => ({ squat: 0, roll: 0, pitch: 0, phase: 0, idle: 0, land: 0, hopping: false, glide: 0, size: 1, lean: 0 }))
   const reducedMotion = useReducedMotion()
   const seat = getVehicleSeat(racer.vehicleId)
 
@@ -69,6 +71,8 @@ export function RacerKart({ racer, slot }) {
           ) : null}
         </group>
         <KartEffects racerId={racer.id} />
+        <KartWake racerId={racer.id} />
+        <KartBubbles racerId={racer.id} />
         <KartGlider ref={gliderRef} color={getCharacterColor(racer.characterId)} />
       </group>
     </group>

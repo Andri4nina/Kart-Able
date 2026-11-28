@@ -373,6 +373,7 @@
     "nino": {
       "name": "Nino"
     },
+<<<<<<< HEAD
     "steev": {
       "name": "Steev"
     },
@@ -381,6 +382,10 @@
     },
     "blou": {
       "name": "Blou"
+=======
+    "blizzo": {
+      "name": "Blizzo"
+>>>>>>> 3cc2ebe57cd290577717988ca1763c3d374ca18d
     }
   },
   "selection": {
@@ -439,6 +444,15 @@
     },
     "dustrail": {
       "name": "Dustrail Cup"
+    },
+    "pax": {
+      "name": "Pax Cup"
+    },
+    "duet": {
+      "name": "Duet Cup"
+    },
+    "water": {
+      "name": "Water Cup"
     }
   },
   "tracks": {
@@ -505,6 +519,54 @@
     "rutRally": {
       "name": "Rut Rally",
       "description": "Ruts, bumps and linked corners around a muddy pond."
+    },
+    "paxGardens": {
+      "name": "Pax Gardens",
+      "description": "Tight hairpins and a precise chicane: no items, every line counts."
+    },
+    "lanternPass": {
+      "name": "Lantern Pass",
+      "description": "A lantern-lit forest and an uphill triple S: precision above all."
+    },
+    "stillwaterBend": {
+      "name": "Stillwater Bend",
+      "description": "Along a calm pond, a run of corners that punishes the smallest mistake."
+    },
+    "zenithSpiral": {
+      "name": "Zenith Spiral",
+      "description": "Switchbacks up to the summit, then a long technical descent."
+    },
+    "duetMeadows": {
+      "name": "Duet Meadows",
+      "description": "A hedge, a bridge over a cutting, then a canal: two lanes for most of the lap."
+    },
+    "forkCanyon": {
+      "name": "Fork Canyon",
+      "description": "Rocks then a low wall between the two lanes, which cross by a bridge in the heart of the canyon."
+    },
+    "twinIsles": {
+      "name": "Twin Isles",
+      "description": "Two lanes along the coast, a bridge to swap sides, then a canal out to sea."
+    },
+    "skyFork": {
+      "name": "Sky Fork",
+      "description": "Two bridges and two cuttings high in the mountains: you go over, then under."
+    },
+    "lagoonRun": {
+      "name": "Lagoon Run",
+      "description": "Glide across the lagoon, then dive to the bottom before climbing back onto the sand."
+    },
+    "riverRapids": {
+      "name": "River Rapids",
+      "description": "An S-shaped river on the surface, then two dives under the current, between the rocks."
+    },
+    "mangroveMaze": {
+      "name": "Mangrove Maze",
+      "description": "Channels between mangrove rocks and a long underwater crossing."
+    },
+    "harborDash": {
+      "name": "Harbor Dash",
+      "description": "The harbor basin on the surface, then two underwater runs between the docks."
     }
   },
   "vehicles": {

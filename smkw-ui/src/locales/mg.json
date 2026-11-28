@@ -370,6 +370,7 @@
     "nino": {
       "name": "Nino"
     },
+<<<<<<< HEAD
     "steev": {
       "name": "Steev"
     },
@@ -381,6 +382,10 @@
     },
     "droid": {
       "name": "Droid"
+=======
+    "blizzo": {
+      "name": "Blizzo"
+>>>>>>> 3cc2ebe57cd290577717988ca1763c3d374ca18d
     }
   },
   "selection": {
@@ -439,6 +444,15 @@
     },
     "dustrail": {
       "name": "Dustrail Cup"
+    },
+    "pax": {
+      "name": "Pax Cup"
+    },
+    "duet": {
+      "name": "Duet Cup"
+    },
+    "water": {
+      "name": "Water Cup"
     }
   },
   "tracks": {
@@ -505,6 +519,54 @@
     "rutRally": {
       "name": "Hazakazaka Lavaka",
       "description": "Lavaka, vongona ary fiolahana manodidina dobo feta."
+    },
+    "paxGardens": {
+      "name": "Zaridainan'i Pax",
+      "description": "Fiolahana henjana sy chicane mazava: tsy misy zavatra, ny lalana arahina no manan-danja."
+    },
+    "lanternPass": {
+      "name": "Lalan'ny Fanilo",
+      "description": "Ala feno fanilo sy S telo miakatra: ny fahamarinana no voalohany."
+    },
+    "stillwaterBend": {
+      "name": "Fiolahan'ny Rano Milamina",
+      "description": "Manamorona dobo milamina, fiolahana mifanesy manasazy ny fahadisoana kely indrindra."
+    },
+    "zenithSpiral": {
+      "name": "Fihodinana Zenith",
+      "description": "Lalana miolikolika hatrany an-tampony, avy eo fidinana lava sy sarotra."
+    },
+    "duetMeadows": {
+      "name": "Ahitra Duo",
+      "description": "Fefy maitso, tetezana ambonin'ny hady, avy eo lakandrano : lalana roa saika manerana ny fihodinana."
+    },
+    "forkCanyon": {
+      "name": "Lohasahan'ny Sampanana",
+      "description": "Vato avy eo rindrina ambany eo anelanelan'ny lalana roa, mifanapaka amin'ny tetezana ao afovoan'ny lohasaha."
+    },
+    "twinIsles": {
+      "name": "Nosy Kambana",
+      "description": "Lalana roa manaraka ny morontsiraka, tetezana hifanakalozana, avy eo lakandrano mankany an-dranomasina."
+    },
+    "skyFork": {
+      "name": "Sampanan'ny Lanitra",
+      "description": "Tetezana roa sy hady roa any amin'ny avo : mandalo ambony sy ambany mifandimby."
+    },
+    "lagoonRun": {
+      "name": "Hazakazaka amin'ny Lagona",
+      "description": "Mitsoriaka ambonin'ny lagona, avy eo milentika any amin'ny fanambanin'ny rano alohan'ny hiakatra amin'ny fasika."
+    },
+    "riverRapids": {
+      "name": "Riaka an'Ony",
+      "description": "Ony miolikolika ambonin'ny rano, avy eo filentehana roa ao ambanin'ny riaka, eo anelanelan'ny vato."
+    },
+    "mangroveMaze": {
+      "name": "Labirintan'ny Honko",
+      "description": "Lakandrano eo anelanelan'ny vatolampy amin'ny honko ary fiampitana lava ao ambanin'ny rano."
+    },
+    "harborDash": {
+      "name": "Hazakazaka amin'ny Seranana",
+      "description": "Ny dobo amin'ny seranana ambonin'ny rano, avy eo indroa ao ambanin'ny rano eo anelanelan'ny kianja."
     }
   },
   "vehicles": {

@@ -1,9 +1,16 @@
+import { branchCenter } from '../track/trackCrossings'
+import { islandAhead } from '../track/trackSplits'
+
 // Trajectoire latérale visée par un pilote ordinateur (calcul pur) : sa voie préférée, déviée
-// pour contourner un rocher devant lui, ou pour passer sur un pad d'accélération proche.
+// pour contourner un rocher devant lui, ou pour passer sur un pad d'accélération proche. Avant
+// un embranchement, il prend la voie de son côté (`kart.splitSide` : la moitié des pilotes de
+// chaque côté) et n'en sort plus jusqu'à la fin du terre-plein.
 const OBSTACLE_LOOK = 38 // m devant
 const PAD_LOOK = 45
 const PAD_PULL = 5 // m : écart latéral maximal pour aller chercher un pad
 const CLEARANCE = 2.2 // m entre le kart et un rocher
+const SPLIT_LOOK = 55 // m : on choisit sa voie avant le terre-plein
+const ISLAND_CLEARANCE = 2.6 // m entre le kart et le terre-plein
 
 function aheadDistance(path, kart, feature) {
   let d = feature.distance - kart.trackDistance
@@ -11,12 +18,28 @@ function aheadDistance(path, kart, feature) {
   return d
 }
 
-export function chooseBotLateral(geometry, kart, lane, half) {
-  const { path, obstacles, pads } = geometry
-  let lateral = lane
+// Croisement devant (échantillon visé `i`) : centre de la voie du kart (pont ou tranchée).
+function crossingLateral(geometry, kart, i) {
+  const { crossing, crossingT, crossings } = geometry
+  const at = crossing[i] ? i : crossing[kart.trackIndex] ? kart.trackIndex : -1
+  if (at < 0) return null
+  const branch = kart.branch || Math.sign(kart.lateral) || kart.splitSide
+  return branchCenter(crossings[crossing[at] - 1], branch, crossingT[at])
+}
+
+export function chooseBotLateral(geometry, kart, lane, half, i = kart.trackIndex) {
+  const { path, obstacles, pads, island, lock } = geometry
+  const cross = crossingLateral(geometry, kart, i)
+  if (cross !== null) return cross
+  const split = islandAhead(path, island, kart.trackIndex, SPLIT_LOOK)
+  // Déjà le long du terre-plein, ou juste après un croisement : on reste du côté où l'on est.
+  const side = island[kart.trackIndex] > 1 || lock[kart.trackIndex] ? Math.sign(kart.lateral) || kart.splitSide : kart.splitSide
+  const inner = split + ISLAND_CLEARANCE
+  // Voie de son côté : milieu de la voie, puis rochers et pads de cette voie seulement.
+  let lateral = split > 0 ? side * (inner + Math.max(inner, half)) / 2 : lane
   for (const pad of pads) {
     const d = aheadDistance(path, kart, pad)
-    if (d > 2 && d < PAD_LOOK && Math.abs(pad.lateral - lane) < PAD_PULL) lateral = pad.lateral
+    if (d > 2 && d < PAD_LOOK && Math.abs(pad.lateral - lateral) < PAD_PULL) lateral = pad.lateral
   }
   for (const obstacle of obstacles) {
     const d = aheadDistance(path, kart, obstacle)
@@ -30,5 +53,6 @@ export function chooseBotLateral(geometry, kart, lane, half) {
     else if (toLeft === null) lateral = toRight
     else lateral = kart.lateral >= obstacle.lateral ? toRight : toLeft
   }
+  if (split > 0) lateral = side * Math.max(inner, Math.min(half, lateral * side))
   return lateral
 }

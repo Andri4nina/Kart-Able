@@ -74,11 +74,16 @@ export const CHARACTERS = Object.freeze([
   { id: 'pompon', classId: 'speed', size: 'small', color: '#ff9ec4' },
   { id: 'miella', classId: 'special', size: 'small', color: '#ffc21a' },
 
+<<<<<<< HEAD
   { id: 'nino', classId: 'speed', size: 'small', color: '#422c1f' },
   { id: 'steev', classId: 'special', size: 'small', color: '#434aa8' },
   { id: 'imposter', classId: 'standard', size: 'small', color: '#e0115f' },
   { id: 'blou', classId: 'tank', size: 'small', color: '#c4cac7' },
   { id: 'droid', classId: 'special', size: 'medium', color: '#6ef379' }
+=======
+  { id: 'nino', classId: 'speed', size: 'small', color: '#1e3a8a' },
+  { id: 'blizzo', classId: 'tank', size: 'large', color: '#7cc4ff' },
+>>>>>>> 3cc2ebe57cd290577717988ca1763c3d374ca18d
 ])
 
 export function getCharacter(characterId) {

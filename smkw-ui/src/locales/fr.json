@@ -371,6 +371,7 @@
     "nino": {
       "name": "Nino"
     },
+<<<<<<< HEAD
     "steev": {
       "name": "Steev"
     },
@@ -382,6 +383,10 @@
     },
     "droid": {
       "name": "Droid"
+=======
+    "blizzo": {
+      "name": "Blizzo"
+>>>>>>> 3cc2ebe57cd290577717988ca1763c3d374ca18d
     }
   },
   "selection": {
@@ -440,6 +445,15 @@
     },
     "dustrail": {
       "name": "Dustrail Cup"
+    },
+    "pax": {
+      "name": "Pax Cup"
+    },
+    "duet": {
+      "name": "Duet Cup"
+    },
+    "water": {
+      "name": "Water Cup"
     }
   },
   "tracks": {
@@ -506,6 +520,54 @@
     "rutRally": {
       "name": "Rallye des Ornières",
       "description": "Ornières, bosses et virages enchaînés autour d'un étang de boue."
+    },
+    "paxGardens": {
+      "name": "Jardins Pax",
+      "description": "Épingles serrées et chicane au cordeau : sans objets, chaque trajectoire compte."
+    },
+    "lanternPass": {
+      "name": "Col des Lanternes",
+      "description": "Une forêt de lanternes et un triple S en montée : la précision avant tout."
+    },
+    "stillwaterBend": {
+      "name": "Méandres d'Eau Calme",
+      "description": "Le long d'un étang tranquille, des virages en série qui punissent la moindre erreur."
+    },
+    "zenithSpiral": {
+      "name": "Spirale du Zénith",
+      "description": "Des lacets jusqu'au sommet, puis une longue descente technique."
+    },
+    "duetMeadows": {
+      "name": "Prairies Duo",
+      "description": "Une haie, un pont au-dessus d'une tranchée, puis un canal : deux voies sur presque tout le tour."
+    },
+    "forkCanyon": {
+      "name": "Canyon de la Fourche",
+      "description": "Rochers puis muret entre les deux voies, qui se croisent par un pont au cœur du canyon."
+    },
+    "twinIsles": {
+      "name": "Îles Jumelles",
+      "description": "Deux voies le long de la côte, un pont pour changer de côté, puis un canal jusqu'au large."
+    },
+    "skyFork": {
+      "name": "Fourche du Ciel",
+      "description": "Deux ponts et deux tranchées en altitude : on passe tour à tour dessus et dessous."
+    },
+    "lagoonRun": {
+      "name": "Course du Lagon",
+      "description": "Glisse sur le lagon, puis plonge au fond de l'eau avant de remonter sur le sable."
+    },
+    "riverRapids": {
+      "name": "Rapides de la Rivière",
+      "description": "Une rivière en S à la surface, puis deux plongées sous le courant, entre les rochers."
+    },
+    "mangroveMaze": {
+      "name": "Dédale des Mangroves",
+      "description": "Des chenaux entre les rochers de la mangrove et une longue traversée sous-marine."
+    },
+    "harborDash": {
+      "name": "Sprint du Port",
+      "description": "Le bassin du port à la surface, puis deux passages sous l'eau entre les quais."
     }
   },
   "vehicles": {
