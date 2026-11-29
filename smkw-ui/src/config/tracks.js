@@ -34,6 +34,10 @@ import { WATER_TRACKS } from './trackData/waterCup'
 //   route, qui font décoller (game/track/trackBumps.js) ;
 // - rockfalls : [fraction, longueur m, nombre ?] : éboulements, rochers qui tombent sur la route
 //   puis y restent un moment (game/track/trackRockfalls.js) ;
+// - mountains : sommets rocheux { x, z, radius, height } du paysage (la route en fait le tour) ;
+// - tunnels : [fraction, longueur m] : la route traverse une montagne sous une voûte de roche ;
+// - cliffs : raccord route / paysage en mètres (55 par défaut ; ~12 : parois de canyon)
+//   (game/track/trackMountains.js) ;
 // - lakes : plans d'eau elliptiques { x, z, rx, rz, angle } ; un lac à moins de 8 m du bord
 //           ouvre la barrière : on peut y tomber (game/track/trackFences.js) ;
 // - theme : ambiance (config/trackThemes.js) ; seed : graine du placement de la végétation.
@@ -57,6 +61,7 @@ function scaleTrack(track) {
     ...track,
     path: track.path.map(([x, z, w, y = 0]) => [x * size, z * size, w * width, y * height]),
     lakes: track.lakes.map((lake) => ({ ...lake, x: lake.x * size, z: lake.z * size, rx: lake.rx * size, rz: lake.rz * size })),
+    mountains: (track.mountains ?? []).map((peak) => ({ x: peak.x * size, z: peak.z * size, radius: peak.radius * size, height: peak.height * height })),
   })
 }
 

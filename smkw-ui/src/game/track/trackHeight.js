@@ -1,6 +1,7 @@
 import { crossingCutHeight } from './trackCrossings'
 import { distanceToLakeEdge } from './lakes'
 import { fractalNoise } from './noise'
+import { mountainHeight } from './trackMountains'
 
 // Relief d'un circuit (calcul pur, partagé par la course et la scène 3D) : une grille de
 // hauteurs couvrant le terrain du circuit, calculée une fois.
@@ -39,14 +40,17 @@ function nearestRoad(path, x, z) {
   return { index: best, distance: Math.sqrt(bestDistance) }
 }
 
-function hasRelief(track, path) {
-  if (track.hills || track.crossings?.length) return true
+function hasRelief(track, path, peaks) {
+  if (track.hills || track.crossings?.length || peaks.length) return true
   for (let i = 0; i < path.count; i += 1) if (path.y[i] !== 0) return true
   return false
 }
 
-export function buildHeightField(track, path, bounds, crossings = null) {
-  if (!hasRelief(track, path)) return null
+// `peaks` : montagnes (trackMountains.js), au-dessus des collines ; `track.cliffs` : distance de
+// raccord route / paysage (parois abruptes si petite).
+export function buildHeightField(track, path, bounds, crossings = null, peaks = []) {
+  if (!hasRelief(track, path, peaks)) return null
+  const falloff = track.cliffs ?? FALLOFF
   const size = (bounds.halfSize + FIELD_MARGIN) * 2
   const origin = [bounds.centerX - size / 2, bounds.centerZ - size / 2]
   const cell = size / (RESOLUTION - 1)
@@ -57,11 +61,11 @@ export function buildHeightField(track, path, bounds, crossings = null) {
       const x = origin[0] + column * cell
       const road = nearestRoad(path, x, z)
       const edge = road.distance - path.width[road.index] / 2 - SHOULDER
-      const toRoad = edge <= 0 ? 1 : 1 - smooth(Math.min(1, edge / FALLOFF))
+      const toRoad = edge <= 0 ? 1 : 1 - smooth(Math.min(1, edge / falloff))
       let shore = Infinity
       for (const lake of track.lakes) shore = Math.min(shore, distanceToLakeEdge(lake, x, z))
       const lakeFade = smooth(Math.max(0, Math.min(1, shore / LAKE_FADE)))
-      const hills = (track.hills ?? 0) * (fractalNoise(x * 0.008, z * 0.008, track.seed + 17) - 0.35) * 2 * lakeFade
+      const hills = Math.max((track.hills ?? 0) * (fractalNoise(x * 0.008, z * 0.008, track.seed + 17) - 0.35) * 2, mountainHeight(peaks, x, z, track.seed)) * lakeFade
       const shoreFade = edge <= 0 ? 1 : smooth(Math.max(0, Math.min(1, shore / SHORE_FADE)))
       const ground = (path.y[road.index] * toRoad + Math.max(hills, -1) * (1 - toRoad)) * shoreFade
       heights[row * RESOLUTION + column] = Math.min(ground, crossingCutHeight(path, crossings, road.index, x, z))
