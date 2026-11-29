@@ -638,3 +638,26 @@ Branche `feat/pax-cup`. Fiche : docs/phases/PHASE_3G_PAX_CUP.md.
   - largeur 13 (avant échelle) ;
   - épingles de Jardins Pax ;
   - lacets du Zénith.
+
+## 2026-11-29 — Phase 3H : Canyon, Formula, garage, vocal, Render
+
+Branches `feat/andri4nina/canyon-formula-voice` et `feat/andri4nina/render-nom-garage`. Fiche : docs/phases/PHASE_3H.md.
+
+### Fait
+- Duet et Water Cup redessinées : 8 tracés distincts, plus de virages, thèmes variés pour l'eau.
+- Canyon Cup : éboulements (`trackRockfalls.js`) et bosses (`trackBumps.js`), docs/elements/track-hazards.md.
+- Formula Cup : 4 tracés inspirés de Monza, Spa, Silverstone et Interlagos.
+- Chat vocal WebRTC dans les salons en réseau (docs/elements/voice-chat.md).
+- Garage :
+  - écrans pneus et deltaplane après le véhicule ;
+  - bouton Garage du menu principal actif (docs/elements/garage.md).
+- Nom du joueur en réseau, qualité `lite` et résolution adaptative, nouvelles tentatives vers un serveur endormi (docs/elements/player-name-and-quality.md).
+- Personnage Mr Dindolin (mascotte de l'auteur, maillage sans squelette, animé par idleMotion).
+- Hébergement Render : `render.yaml`, docs/HOSTING.md § 6 a bis.
+- Simulations : les 16 circuits nouveaux ou redessinés se terminent (31 bots) ; voies Duet équilibrées à 0,7 s au plus.
+
+### TODO
+- Vérifier à l'œil le rendu des éboulements en course : le panneau de test ne redessine pas en temps réel.
+- Tester le vocal entre deux machines réelles.
+- Les bots n'évitent pas les rochers qui tombent.
+- Compresser les GLB des personnages (environ 11 Mo) pour alléger le téléchargement.

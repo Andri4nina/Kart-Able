@@ -68,7 +68,9 @@
       "lobby": "Efitra",
       "characters": "Mpitondra",
       "vehicles": "Fiara",
-      "tracks": "Lalana"
+      "tracks": "Lalana",
+      "tires": "Kodiarana",
+      "gliders": "Elatra"
     },
     "stepNumber": "Dingana {{number}}"
   },
@@ -186,7 +188,7 @@
     },
     "graphics": {
       "quality": "Kalitao",
-      "qualityHint": "Mametra ny haavon'ny kalitaon'ny sary.",
+      "qualityHint": "Maivana : ho an’ny milina kely (hazo vitsy, tsy misy ahitra na haingo). Mihena ho azy ny fahamendrehana raha miadana ny lalao.",
       "low": "Ambany",
       "medium": "Antonony",
       "high": "Avo",
@@ -196,7 +198,8 @@
       "reduced": "Voafetra",
       "full": "Feno",
       "fov": "Saha fahitana",
-      "fovHint": "Fakan-tsarin'ny hazakazaka ihany."
+      "fovHint": "Fakan-tsarin'ny hazakazaka ihany.",
+      "lite": "Maivana"
     },
     "controls": {
       "profile": "Mombamomba",
@@ -372,6 +375,9 @@
     },
     "blizzo": {
       "name": "Blizzo"
+    },
+    "dindolin": {
+      "name": "Mr Dindolin"
     }
   },
   "selection": {
@@ -774,7 +780,8 @@
       "help": "Milalao miaraka amin'ny namanao na aiza na aiza izy ireo: mamorona efitrano, dia omeo azy ireo ny kaodiny.",
       "connect": "Hilalao an-tserasera",
       "connected": "Mifandray an-tserasera",
-      "missing": "Tsy misy mpizara an-tserasera voarafitra amin'ity dikan-teny ity: soraty ao amin'ny « Mpizara hafa » ny adiresin'ny mpizara Kart Able."
+      "missing": "Tsy misy mpizara an-tserasera voarafitra amin'ity dikan-teny ity: soraty ao amin'ny « Mpizara hafa » ny adiresin'ny mpizara Kart Able.",
+      "waking": "Mifoha ny mpizara… andrana {{attempt}} amin’ny {{total}}"
     }
   },
   "voice": {
@@ -803,5 +810,57 @@
       "denied": "Tsy nahazo alalana hampiasa ny mikrô : omeo alalana ao amin’ny navigateur, dia andramo indray.",
       "noMicrophone": "Tsy misy mikrô hita."
     }
+  },
+  "garage": {
+    "neutral": "Tsy misy tombony na fatiantoka",
+    "offRoad": "Tsy dia miadana ivelan’ny lalana",
+    "tires": {
+      "title": "Kodiarana",
+      "subtitle": "Samy misafidy ny kodiarany ny mpilalao tsirairay.",
+      "roster": "Kodiarana azo alaina"
+    },
+    "gliders": {
+      "title": "Elatra",
+      "subtitle": "Samy misafidy ny elany ho an’ny fitsambikinana ny mpilalao tsirairay.",
+      "roster": "Elatra azo alaina"
+    }
+  },
+  "tires": {
+    "standard": {
+      "name": "Mahazatra"
+    },
+    "slick": {
+      "name": "Malama"
+    },
+    "offroad": {
+      "name": "Mitsipaka"
+    },
+    "grip": {
+      "name": "Malefaka"
+    },
+    "drift": {
+      "name": "Mitsoraka"
+    },
+    "foam": {
+      "name": "Vonina"
+    }
+  },
+  "gliders": {
+    "delta": {
+      "name": "Delta"
+    },
+    "parafoil": {
+      "name": "Parapente"
+    },
+    "wide": {
+      "name": "Elatra lehibe"
+    },
+    "butterfly": {
+      "name": "Lolo"
+    }
+  },
+  "playerName": {
+    "label": "Ny anaranao",
+    "placeholder": "Anarana hitan’ny hafa"
   }
 }

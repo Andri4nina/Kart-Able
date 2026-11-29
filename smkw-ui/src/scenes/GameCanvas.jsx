@@ -1,12 +1,13 @@
+import { PerformanceMonitor } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
-import { Suspense } from 'react'
+import { Suspense, useState } from 'react'
 import { CameraRig } from '../components3d/Camera/CameraRig'
 import { SplitScreenRenderer } from '../components3d/Camera/SplitScreenRenderer'
 import { PortraitStudio } from '../components3d/Characters/PortraitStudio'
 import { TrackAssetsPreload } from '../components3d/Track/TrackAssetsPreload'
 import { RaceSystem } from '../components3d/Systems/RaceSystem'
 import { TestBridge } from '../components3d/Systems/TestBridge'
-import { QUALITY_PRESETS, TEST_HOOKS_ENABLED } from '../config/gameConfig'
+import { getQualityPreset, TEST_HOOKS_ENABLED } from '../config/gameConfig'
 import { useSettingsStore } from '../stores/settingsStore'
 import { DemoScene } from './DemoScene'
 
@@ -24,10 +25,15 @@ const GL_OPTIONS = {
 // En partie, SplitScreenRenderer dessine la même scène une fois par joueur (écran partagé).
 export function GameCanvas() {
   const quality = useSettingsStore((state) => state.quality)
-  const dpr = (QUALITY_PRESETS[quality] ?? QUALITY_PRESETS.medium).dpr
+  const [floor, ceiling] = getQualityPreset(quality).dpr
+  // Résolution adaptative : entre le plancher et le plafond de la qualité choisie, elle baisse
+  // quand les images ralentissent et remonte quand la machine suit (factor 0..1).
+  const [factor, setFactor] = useState(1)
+  const dpr = Math.min(floor + (ceiling - floor) * factor, window.devicePixelRatio || 1)
 
   return (
     <Canvas dpr={dpr} gl={GL_OPTIONS} frameloop="always" className="touch-none">
+      <PerformanceMonitor factor={1} onChange={({ factor: next }) => setFactor(Math.round(next * 10) / 10)} flipflops={6} onFallback={() => setFactor(0)} />
       <CameraRig />
       <SplitScreenRenderer />
       <PortraitStudio />

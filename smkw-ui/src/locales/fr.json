@@ -68,7 +68,9 @@
       "lobby": "Lobby",
       "characters": "Personnages",
       "vehicles": "Véhicules",
-      "tracks": "Circuits"
+      "tracks": "Circuits",
+      "tires": "Pneus",
+      "gliders": "Deltaplane"
     },
     "stepNumber": "Étape {{number}}"
   },
@@ -186,7 +188,7 @@
     },
     "graphics": {
       "quality": "Qualité",
-      "qualityHint": "Plafonne la résolution de rendu.",
+      "qualityHint": "Légère : pour les petites machines (moins d'arbres, pas d'herbe ni de décor). La résolution baisse d'elle-même si le jeu ralentit.",
       "low": "Basse",
       "medium": "Moyenne",
       "high": "Haute",
@@ -196,7 +198,8 @@
       "reduced": "Réduites",
       "full": "Complètes",
       "fov": "Champ de vision",
-      "fovHint": "Caméra de course uniquement."
+      "fovHint": "Caméra de course uniquement.",
+      "lite": "Légère"
     },
     "controls": {
       "profile": "Profil",
@@ -373,6 +376,9 @@
     },
     "blizzo": {
       "name": "Blizzo"
+    },
+    "dindolin": {
+      "name": "Mr Dindolin"
     }
   },
   "selection": {
@@ -775,7 +781,8 @@
       "help": "Joue avec tes amis où qu'ils soient : crée un salon, puis donne-leur son code.",
       "connect": "Jouer en ligne",
       "connected": "Connecté en ligne",
-      "missing": "Aucun serveur en ligne n'est configuré pour cette version : saisis l'adresse d'un serveur Kart Able dans « Autre serveur »."
+      "missing": "Aucun serveur en ligne n'est configuré pour cette version : saisis l'adresse d'un serveur Kart Able dans « Autre serveur ».",
+      "waking": "Le serveur se réveille… nouvelle tentative {{attempt}} sur {{total}}"
     }
   },
   "voice": {
@@ -804,5 +811,57 @@
       "denied": "Accès au micro refusé : autorise-le dans le navigateur, puis réessaie.",
       "noMicrophone": "Aucun micro trouvé."
     }
+  },
+  "garage": {
+    "neutral": "Aucun bonus ni malus",
+    "offRoad": "Moins freiné hors-piste",
+    "tires": {
+      "title": "Pneus",
+      "subtitle": "Chaque joueur choisit ses pneus.",
+      "roster": "Pneus disponibles"
+    },
+    "gliders": {
+      "title": "Deltaplane",
+      "subtitle": "Chaque joueur choisit son aile pour les sauts.",
+      "roster": "Deltaplanes disponibles"
+    }
+  },
+  "tires": {
+    "standard": {
+      "name": "Standard"
+    },
+    "slick": {
+      "name": "Lisses"
+    },
+    "offroad": {
+      "name": "Crampons"
+    },
+    "grip": {
+      "name": "Gomme tendre"
+    },
+    "drift": {
+      "name": "Glisse"
+    },
+    "foam": {
+      "name": "Mousse"
+    }
+  },
+  "gliders": {
+    "delta": {
+      "name": "Delta"
+    },
+    "parafoil": {
+      "name": "Parapente"
+    },
+    "wide": {
+      "name": "Grande aile"
+    },
+    "butterfly": {
+      "name": "Papillon"
+    }
+  },
+  "playerName": {
+    "label": "Ton nom",
+    "placeholder": "Nom affiché aux autres"
   }
 }

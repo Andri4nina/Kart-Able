@@ -1,34 +1,24 @@
 import { forwardRef, useEffect, useMemo } from 'react'
-import { BoxGeometry, BufferAttribute, BufferGeometry, CylinderGeometry, DoubleSide, MeshStandardMaterial } from 'three'
+import { CylinderGeometry, DoubleSide, MeshStandardMaterial } from 'three'
+import { getGlider } from '../../config/kartParts'
+import { GLIDER_KEEL, GLIDER_SAILS, GLIDER_SPAR } from './gliderShapes'
 
-// Deltaplane d'un kart : aile delta à la couleur du personnage, armature sombre, deux haubans
-// vers le kart. Replié (échelle 0) hors vol ; déployé par kartAirPose.js.
-function sailGeometry() {
-  // Nez, bout d'aile gauche, queue, bout d'aile droit (repère du kart, avant = +Z).
-  const nose = [0, 0.05, 1.2]
-  const left = [-1.8, -0.2, -0.7]
-  const tail = [0, 0.12, -0.35]
-  const right = [1.8, -0.2, -0.7]
-  const geometry = new BufferGeometry()
-  geometry.setAttribute('position', new BufferAttribute(new Float32Array([...nose, ...left, ...tail, ...nose, ...tail, ...right]), 3))
-  geometry.computeVertexNormals()
-  return geometry
-}
-
-const SAIL = sailGeometry()
-const KEEL = new BoxGeometry(0.07, 0.07, 1.7).translate(0, 0.02, 0.35)
-const SPAR = new BoxGeometry(3.1, 0.06, 0.06).translate(0, -0.08, -0.35)
+// Deltaplane d'un kart : voile du garage (gliderShapes.js) à la couleur du personnage, armature
+// sombre, deux haubans vers le kart. Replié (échelle 0) hors vol ; déployé par kartAirPose.js,
+// ou d'office (`open`) dans le preview du garage.
 const STRUT = new CylinderGeometry(0.025, 0.025, 1.25, 5).translate(0, -0.62, 0)
 const FRAME = new MeshStandardMaterial({ color: '#2a2e36', roughness: 0.5, metalness: 0.4 })
 
-export const KartGlider = forwardRef(function KartGlider({ color }, ref) {
+export const KartGlider = forwardRef(function KartGlider({ color, gliderId = null, open = false }, ref) {
   const sail = useMemo(() => new MeshStandardMaterial({ color, side: DoubleSide, roughness: 0.7 }), [color])
   useEffect(() => () => sail.dispose(), [sail])
+  const shape = getGlider(gliderId).look.shape
+  const framed = shape === 'delta' || shape === 'wide'
   return (
-    <group ref={ref} name="kart-glider" position={[0, 2.1, -0.1]} scale={0} visible={false}>
-      <mesh geometry={SAIL} material={sail} castShadow />
-      <mesh geometry={KEEL} material={FRAME} />
-      <mesh geometry={SPAR} material={FRAME} />
+    <group ref={ref} name="kart-glider" position={[0, 2.1, -0.1]} scale={open ? 1 : 0} visible={open}>
+      <mesh geometry={GLIDER_SAILS[shape] ?? GLIDER_SAILS.delta} material={sail} castShadow />
+      {framed ? <mesh geometry={GLIDER_KEEL} material={FRAME} /> : null}
+      {framed ? <mesh geometry={GLIDER_SPAR} material={FRAME} scale-x={shape === 'wide' ? 1.4 : 1} /> : null}
       <mesh geometry={STRUT} material={FRAME} position={[-0.55, -0.05, -0.3]} rotation-z={-0.35} />
       <mesh geometry={STRUT} material={FRAME} position={[0.55, -0.05, -0.3]} rotation-z={0.35} />
     </group>

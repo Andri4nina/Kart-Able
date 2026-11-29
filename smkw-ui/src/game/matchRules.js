@@ -6,7 +6,7 @@ import { getSelectionBlocker } from './selection/selectionRules'
 // Choix des écrans de sélection : { characters, vehicles } (sélections par joueur) et course
 // (écran des circuits, modes de course : { cupId, playlist }, voir resolveCourse). Configuration
 // figée : voir matchConfig.js.
-export const NO_PICKS = Object.freeze({ characters: {}, vehicles: {}, course: null })
+export const NO_PICKS = Object.freeze({ characters: {}, vehicles: {}, tires: {}, gliders: {}, course: null })
 
 // Règles pures de configuration d'une partie (aucun React, aucun store).
 

@@ -68,7 +68,9 @@
       "lobby": "Lobby",
       "characters": "Characters",
       "vehicles": "Vehicles",
-      "tracks": "Tracks"
+      "tracks": "Tracks",
+      "tires": "Tires",
+      "gliders": "Glider"
     },
     "stepNumber": "Step {{number}}"
   },
@@ -186,7 +188,7 @@
     },
     "graphics": {
       "quality": "Quality",
-      "qualityHint": "Caps the render resolution.",
+      "qualityHint": "Lite: for small machines (fewer trees, no grass or scenery). Resolution drops by itself if the game slows down.",
       "low": "Low",
       "medium": "Medium",
       "high": "High",
@@ -196,7 +198,8 @@
       "reduced": "Reduced",
       "full": "Full",
       "fov": "Field of view",
-      "fovHint": "Race camera only."
+      "fovHint": "Race camera only.",
+      "lite": "Lite"
     },
     "controls": {
       "profile": "Profile",
@@ -375,6 +378,9 @@
     },
     "blizzo": {
       "name": "Blizzo"
+    },
+    "dindolin": {
+      "name": "Mr Dindolin"
     }
   },
   "selection": {
@@ -777,7 +783,8 @@
       "help": "Play with your friends wherever they are: create a room, then give them its code.",
       "connect": "Play online",
       "connected": "Connected online",
-      "missing": "No online server is configured for this version: type the address of a Kart Able server in Other server."
+      "missing": "No online server is configured for this version: type the address of a Kart Able server in Other server.",
+      "waking": "The server is waking up… retry {{attempt}} of {{total}}"
     }
   },
   "voice": {
@@ -806,5 +813,57 @@
       "denied": "Mic access denied: allow it in the browser, then try again.",
       "noMicrophone": "No microphone found."
     }
+  },
+  "garage": {
+    "neutral": "No bonus or penalty",
+    "offRoad": "Less slowed off-road",
+    "tires": {
+      "title": "Tires",
+      "subtitle": "Each player picks their tires.",
+      "roster": "Available tires"
+    },
+    "gliders": {
+      "title": "Glider",
+      "subtitle": "Each player picks their wing for jumps.",
+      "roster": "Available gliders"
+    }
+  },
+  "tires": {
+    "standard": {
+      "name": "Standard"
+    },
+    "slick": {
+      "name": "Slicks"
+    },
+    "offroad": {
+      "name": "Off-road"
+    },
+    "grip": {
+      "name": "Soft grip"
+    },
+    "drift": {
+      "name": "Drift"
+    },
+    "foam": {
+      "name": "Foam"
+    }
+  },
+  "gliders": {
+    "delta": {
+      "name": "Delta"
+    },
+    "parafoil": {
+      "name": "Parafoil"
+    },
+    "wide": {
+      "name": "Wide wing"
+    },
+    "butterfly": {
+      "name": "Butterfly"
+    }
+  },
+  "playerName": {
+    "label": "Your name",
+    "placeholder": "Name shown to others"
   }
 }

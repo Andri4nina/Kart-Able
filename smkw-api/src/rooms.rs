@@ -144,10 +144,16 @@ impl Lobby {
     pub fn handle(&mut self, id: u64, message: ClientMessage) {
         match message {
             ClientMessage::Hello { name } => {
+                // Nom choisi par le joueur (renvoyé pour un changement de nom : le salon est mis à jour).
+                let mut room = None;
                 if let Some(client) = self.clients.get_mut(&id) {
-                    client.name = name.chars().take(24).collect();
+                    client.name = name.trim().chars().take(24).collect();
+                    room = client.room.clone();
                 }
                 self.send(id, &ServerMessage::Welcome { client_id: id, version: env!("CARGO_PKG_VERSION").to_string() });
+                if let Some(code) = room {
+                    self.broadcast_room(&code);
+                }
             }
             ClientMessage::List => self.send(id, &ServerMessage::Rooms { rooms: self.summaries() }),
             ClientMessage::Create { mode_id, private } => {

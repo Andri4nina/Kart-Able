@@ -20,14 +20,17 @@ function createNearestDistance(path) {
   }
 }
 
-export function scatterVegetation({ track, path, field, theme }) {
+// `density` : part des arbres et buissons du thème (qualité graphique, config/gameConfig.js).
+export function scatterVegetation({ track, path, field, theme, density = 1 }) {
   const random = createRandom(track.seed * 7 + 3)
   const distanceToRoad = createNearestDistance(path)
   const start = sampleTrack(path, 0)
   const occupied = new Set()
   const trees = []
   const bushes = []
-  const wanted = theme.treeCount + theme.bushCount
+  const treeCount = Math.round(theme.treeCount * density)
+  const bushCount = Math.round(theme.bushCount * density)
+  const wanted = treeCount + bushCount
   for (let attempt = 0; attempt < wanted * 12 && trees.length + bushes.length < wanted; attempt += 1) {
     // Tirage le long du tracé : un point du chemin, un côté, une distance (plus dense près de
     // la route, là où la végétation se voit).
@@ -43,10 +46,10 @@ export function scatterVegetation({ track, path, field, theme }) {
     const key = `${Math.floor(x / CELL)}:${Math.floor(z / CELL)}`
     if (occupied.has(key)) continue
     occupied.add(key)
-    const isBush = distance < 14 || bushes.length < theme.bushCount * (trees.length / theme.treeCount)
-    if (isBush && bushes.length < theme.bushCount) {
+    const isBush = distance < 14 || bushes.length < bushCount * (trees.length / Math.max(1, treeCount))
+    if (isBush && bushes.length < bushCount) {
       bushes.push({ x, z, yaw: random() * Math.PI * 2, scale: 1.1 + random() * 1.3, kind: Math.floor(random() * 3) })
-    } else if (trees.length < theme.treeCount) {
+    } else if (trees.length < treeCount) {
       const species = theme.trees[Math.floor(random() * theme.trees.length)]
       trees.push({ x, z, yaw: random() * Math.PI * 2, scale: 6.5 + random() * 5.5, species })
     }
