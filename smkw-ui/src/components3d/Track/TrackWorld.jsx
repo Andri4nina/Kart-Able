@@ -1,8 +1,10 @@
 import { useFrame } from '@react-three/fiber'
 import { Suspense, useEffect, useMemo } from 'react'
+import { getQualityPreset } from '../../config/gameConfig'
 import { getTrackTheme } from '../../config/trackThemes'
 import { getTrackGeometry } from '../../game/track/trackGeometry'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { useSettingsStore } from '../../stores/settingsStore'
 import { TrackBarriers } from './TrackBarriers'
 import { TrackDecor } from './TrackDecor'
 import { TrackFeatures } from './TrackFeatures'
@@ -33,6 +35,7 @@ export function TrackWorld({ trackId }) {
 
   // Seule animation continue du circuit : le temps des vagues et du vent dans l'herbe.
   const reducedMotion = useReducedMotion()
+  const decor = useSettingsStore((state) => getQualityPreset(state.quality).decor)
   useFrame(({ clock }) => {
     trackTime.value = reducedMotion ? 0 : clock.elapsedTime
   })
@@ -53,9 +56,11 @@ export function TrackWorld({ trackId }) {
       <Suspense fallback={null}>
         <TrackVegetation geometry={geometry} field={field} theme={theme} />
       </Suspense>
-      <Suspense fallback={null}>
-        <TrackDecor geometry={geometry} />
-      </Suspense>
+      {decor ? (
+        <Suspense fallback={null}>
+          <TrackDecor geometry={geometry} />
+        </Suspense>
+      ) : null}
     </group>
   )
 }

@@ -1,27 +1,28 @@
 import { getCharacterClass } from '../../config/characters'
 import { STAT_CURVES } from '../../config/kartTuning'
+import { getPartBonus, getTire } from '../../config/kartParts'
 import { getVehicle } from '../../config/vehicles'
 
-// Caractéristiques physiques d'un kart : statistiques du véhicule et de l'archétype du pilote
-// (sur 10, mélangées selon STAT_CURVES.vehicleShare), converties en unités physiques par les
+// Caractéristiques physiques d'un kart : statistiques du véhicule (plus les bonus de ses pièces,
+// config/kartParts.js) et de l'archétype du pilote (sur 10, mélangées selon STAT_CURVES.vehicleShare), converties en unités physiques par les
 // courbes de config/kartTuning.js. Calcul pur.
 const NEUTRAL = { topSpeed: 6, acceleration: 6, weight: 5, handling: 6, drift: 6, toughness: 5 }
 
-function blendStats(vehicle, characterClass) {
+function blendStats(vehicle, characterClass, bonus) {
   const a = vehicle?.stats ?? NEUTRAL
   const b = characterClass?.stats ?? NEUTRAL
   const share = STAT_CURVES.vehicleShare
   const blended = {}
-  for (const key of Object.keys(NEUTRAL)) blended[key] = a[key] * share + b[key] * (1 - share)
+  for (const key of Object.keys(NEUTRAL)) blended[key] = a[key] * share + b[key] * (1 - share) + (bonus[key] ?? 0)
   return blended
 }
 
 const curve = (name, stat) => STAT_CURVES[name].base + (stat - 6) * STAT_CURVES[name].perPoint
 
-export function buildKartStats(characterId, vehicleId) {
+export function buildKartStats(characterId, vehicleId, parts = {}) {
   const characterClass = getCharacterClass(characterId)
   const vehicle = getVehicle(vehicleId)
-  const s = blendStats(vehicle, characterClass)
+  const s = blendStats(vehicle, characterClass, getPartBonus(parts.tireId, parts.gliderId))
   return Object.freeze({
     maxSpeed: curve('maxSpeed', s.topSpeed),
     // Un kart lourd démarre un peu moins vite (en plus de sa statistique d'accélération).
@@ -38,7 +39,7 @@ export function buildKartStats(characterId, vehicleId) {
     driftCharge: curve('driftCharge', s.drift),
     mass: curve('mass', s.weight),
     toughness: Math.min(0.95, curve('toughness', s.toughness)),
-    offRoad: characterClass?.mechanic?.ignoresOffRoad ? 1 : (vehicle?.offRoad ?? STAT_CURVES.offRoad),
+    offRoad: characterClass?.mechanic?.ignoresOffRoad ? 1 : Math.min(0.9, (vehicle?.offRoad ?? STAT_CURVES.offRoad) + (getTire(parts.tireId).offRoad ?? 0)),
   })
 }
 

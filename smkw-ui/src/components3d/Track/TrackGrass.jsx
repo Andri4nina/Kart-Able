@@ -7,9 +7,10 @@ import { buildGrassGeometry, createGrassMaterial } from './grassField'
 import { createTrampleMap, updateTrampleMap } from './grassTrample'
 
 // Densité du champ d'herbe par réglage de qualité (le nombre de brins est le coût principal,
-// multiplié par le nombre de cases en écran partagé). Qualité basse : pas de brins, le
+// multiplié par le nombre de cases en écran partagé). Qualité basse ou légère : pas de brins, le
 // terrain reste vert.
 const GRASS_TIERS = {
+  lite: null,
   low: null,
   medium: { count: 170, spacing: 0.22 },
   high: { count: 240, spacing: 0.18 },
