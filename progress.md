@@ -652,6 +652,7 @@ Branches `feat/andri4nina/canyon-formula-voice` et `feat/andri4nina/render-nom-g
   - écrans pneus et deltaplane après le véhicule ;
   - bouton Garage du menu principal actif (docs/elements/garage.md).
 - Nom du joueur en réseau, qualité `lite` et résolution adaptative, nouvelles tentatives vers un serveur endormi (docs/elements/player-name-and-quality.md).
+- Canyon Cup en montagne : sommets, parois abruptes en strates, tunnels (`trackMountains.js`, `TrackTunnels`), circuits redessinés (tour de la montagne, escalade en lacets, crête, carrière).
 - Personnage Mr Dindolin (mascotte de l'auteur, maillage sans squelette, animé par idleMotion).
 - Hébergement Render : `render.yaml`, docs/HOSTING.md § 6 a bis.
 - Simulations : les 16 circuits nouveaux ou redessinés se terminent (31 bots) ; voies Duet équilibrées à 0,7 s au plus.
