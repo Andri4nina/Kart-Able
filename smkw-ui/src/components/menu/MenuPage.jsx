@@ -3,6 +3,7 @@ import { pageItem, pageVariants } from '../../animations/variants'
 import { useTranslation } from '../../i18n/useTranslation'
 import { modeUsesTracks } from '../../game/matchRules'
 import { getMenuFlow } from '../../navigation/screens'
+import { useGarageStore } from '../../stores/garageStore'
 import { useMatchSetupStore } from '../../stores/matchSetupStore'
 import { useNavigationStore } from '../../stores/navigationStore'
 import { BackButton } from './BackButton'
@@ -21,7 +22,8 @@ export function MenuPage({ step, title, subtitle, footer, backdrop = null, compa
   const direction = useNavigationStore((state) => state.direction)
   const playType = useMatchSetupStore((state) => state.playType)
   const usesTracks = useMatchSetupStore((state) => modeUsesTracks(state.modeId))
-  const stepNumber = getMenuFlow(playType, usesTracks).indexOf(step) + 1
+  const garage = useGarageStore((state) => state.open)
+  const stepNumber = getMenuFlow(playType, usesTracks, garage).indexOf(step) + 1
 
   return (
     <motion.section

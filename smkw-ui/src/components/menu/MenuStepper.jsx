@@ -2,6 +2,7 @@ import { Check } from 'lucide-react'
 import { useTranslation } from '../../i18n/useTranslation'
 import { modeUsesTracks } from '../../game/matchRules'
 import { getMenuFlow } from '../../navigation/screens'
+import { useGarageStore } from '../../stores/garageStore'
 import { useMatchSetupStore } from '../../stores/matchSetupStore'
 
 const STATE_CLASSES = {
@@ -15,7 +16,8 @@ export function MenuStepper({ step }) {
   const { t } = useTranslation()
   const playType = useMatchSetupStore((state) => state.playType)
   const usesTracks = useMatchSetupStore((state) => modeUsesTracks(state.modeId))
-  const flow = getMenuFlow(playType, usesTracks)
+  const garage = useGarageStore((state) => state.open)
+  const flow = getMenuFlow(playType, usesTracks, garage)
   const current = flow.indexOf(step)
 
   return (

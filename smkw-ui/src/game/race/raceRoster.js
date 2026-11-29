@@ -1,3 +1,4 @@
+import { GLIDER_IDS, TIRE_IDS } from '../../config/kartParts'
 import { CHARACTERS } from '../../config/characters'
 import { RACE } from '../../config/race'
 import { VEHICLES } from '../../config/vehicles'
@@ -26,6 +27,8 @@ export function buildRaceBots(mode, players, seed) {
       id: `CPU${index + 1}`,
       characterId: pick(index),
       vehicleId: VEHICLES[Math.floor(random() * VEHICLES.length)].id,
+      tireId: TIRE_IDS[Math.floor(random() * TIRE_IDS.length)],
+      gliderId: GLIDER_IDS[Math.floor(random() * GLIDER_IDS.length)],
       skill: SKILL.best - ((SKILL.best - SKILL.worst) * index) / Math.max(1, count - 1),
       lane: (random() * 2 - 1) * 0.5,
       // Embranchements : un pilote sur deux à gauche, l'autre à droite (niveaux mêlés).

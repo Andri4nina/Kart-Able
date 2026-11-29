@@ -56,7 +56,7 @@ export function RacerKart({ racer, slot }) {
       <group ref={bodyRef}>
         {racer.vehicleId ? (
           <Suspense fallback={null}>
-            <VehicleModel vehicleId={racer.vehicleId} paint={getCharacterColor(racer.characterId)} onWheels={onWheels} />
+            <VehicleModel vehicleId={racer.vehicleId} paint={getCharacterColor(racer.characterId)} onWheels={onWheels} tireId={racer.tireId} />
           </Suspense>
         ) : null}
         <group ref={driverRef} position={[0, seat.y, seat.z]}>
@@ -73,7 +73,7 @@ export function RacerKart({ racer, slot }) {
         <KartEffects racerId={racer.id} />
         <KartWake racerId={racer.id} />
         <KartBubbles racerId={racer.id} />
-        <KartGlider ref={gliderRef} color={getCharacterColor(racer.characterId)} />
+        <KartGlider ref={gliderRef} color={getCharacterColor(racer.characterId)} gliderId={racer.gliderId} />
       </group>
     </group>
   )

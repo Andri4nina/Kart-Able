@@ -25,7 +25,7 @@ function localAxis(parent, axis) {
   return axis.clone().applyQuaternion(parentQuaternion)
 }
 
-function findWheelMeshes(root) {
+export function findWheelMeshes(root) {
   const clusters = new Map()
   root.traverse((child) => {
     if (!child.isMesh || child.isSkinnedMesh) return

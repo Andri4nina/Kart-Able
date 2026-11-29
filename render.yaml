@@ -1,0 +1,19 @@
+# Serveur en ligne de Kart Able sur Render (Blueprint) : même conteneur que Fly.io
+# (smkw-api/Dockerfile : serveur Rust + jeu web). Render fournit le port dans PORT, que le
+# serveur lit (smkw-api/src/config.rs). Offre gratuite : le service s'endort après ~15 min sans
+# trafic et met jusqu'à une minute à se réveiller ; le jeu réessaie seul pendant ce temps
+# (ONLINE_RETRY, smkw-ui/src/config/network.js). Mise en place : docs/HOSTING.md.
+services:
+  - type: web
+    name: kart-able-server
+    runtime: docker
+    dockerfilePath: ./smkw-api/Dockerfile
+    dockerContext: .
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/info
+    autoDeploy: true
+    envVars:
+      # Adresse publique du service (à ajuster si Render attribue un autre nom).
+      - key: SMKW_PUBLIC_URL
+        value: https://kart-able-server.onrender.com
