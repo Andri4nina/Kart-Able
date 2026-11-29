@@ -4,6 +4,7 @@ import { fadeIn, screenVariants, slideInItem, staggerList, titleVariants } from 
 import { BRAND } from '../../config/gameConfig'
 import { useArrowNavigation } from '../../hooks/useArrowNavigation'
 import { useTranslation } from '../../i18n/useTranslation'
+import { openGarage, leaveGarage } from '../../game/garage'
 import { SCREENS } from '../../navigation/screens'
 import { useNavigationStore } from '../../stores/navigationStore'
 import { KeyHint } from '../ui/KeyHint'
@@ -49,7 +50,7 @@ export function MainMenu() {
               icon={Play}
               label={t('mainMenu.play')}
               description={t('mainMenu.playHint')}
-              onClick={() => navigate(SCREENS.MODE_SELECT)}
+              onClick={() => (leaveGarage(), navigate(SCREENS.MODE_SELECT))}
               autoFocus
             />
           </motion.div>
@@ -59,8 +60,7 @@ export function MainMenu() {
               icon={Warehouse}
               label={t('mainMenu.garage')}
               description={t('mainMenu.garageHint')}
-              badge={t('common.soon')}
-              disabled
+              onClick={openGarage}
             />
           </motion.div>
           <motion.div variants={slideInItem}>

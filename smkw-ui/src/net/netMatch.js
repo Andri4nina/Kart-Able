@@ -82,6 +82,8 @@ export function startNetMatch() {
     name: player.member.name,
     characterId: player.characterId,
     vehicleId: player.vehicleId,
+    tireId: player.tireId ?? null,
+    gliderId: player.gliderId ?? null,
   }))
   const base = { ...local, players, bots: local.trackId ? buildRaceBots(getGameMode(local.modeId), players, seed) : [], remotes: [], net: { hostId: clientId } }
   sendRelay({ kind: 'start', match: base })

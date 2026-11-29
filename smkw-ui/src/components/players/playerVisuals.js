@@ -61,6 +61,7 @@ const CHARACTER_BACKGROUNDS = {
   miella: 'bg-char-miella',
   nino: 'bg-char-nino',
   blizzo: 'bg-char-blizzo',
+  dindolin: 'bg-char-dindolin',
 }
 
 export function getCharacterBackground(characterId) {

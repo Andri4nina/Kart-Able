@@ -48,7 +48,8 @@ export const CHARACTER_SIZES = Object.freeze({
 
 export const SIZE_ORDER = Object.freeze(['small', 'medium', 'large'])
 
-// 16 personnages, 4 par archétype (une colonne du roster par archétype, ligne par ligne).
+// 19 personnages : 4 par archétype sur les 4 premières lignes (une colonne par archétype), puis
+// les ajouts (ligne par ligne).
 // `color` : identité colorée du personnage (peinture de son kart, fond de son portrait) ;
 // mêmes valeurs que les tokens Tailwind char-* (index.css, vérifiés par check:rules).
 export const ROSTER_COLUMNS = 4
@@ -76,6 +77,7 @@ export const CHARACTERS = Object.freeze([
 
   { id: 'nino', classId: 'speed', size: 'small', color: '#1e3a8a' },
   { id: 'blizzo', classId: 'tank', size: 'large', color: '#7cc4ff' },
+  { id: 'dindolin', classId: 'standard', size: 'medium', color: '#7d8794' },
 ])
 
 export function getCharacter(characterId) {

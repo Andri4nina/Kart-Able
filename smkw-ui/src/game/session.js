@@ -7,6 +7,7 @@ import { usePauseStore } from '../stores/pauseStore'
 import { useSessionStore } from '../stores/sessionStore'
 import { useSettingsStore } from '../stores/settingsStore'
 import { useCourseStore } from '../stores/courseStore'
+import { useGliderSelectionStore, useTireSelectionStore } from '../stores/partSelectionStores'
 import { useVehicleSelectionStore } from '../stores/vehicleSelectionStore'
 import { buildMatchConfig } from './matchConfig'
 import { getStartBlocker } from './matchRules'
@@ -24,6 +25,8 @@ export function getCurrentPicks() {
   return {
     characters: useCharacterSelectionStore.getState().selections,
     vehicles: useVehicleSelectionStore.getState().selections,
+    tires: useTireSelectionStore.getState().selections,
+    gliders: useGliderSelectionStore.getState().selections,
     course: { cupId, playlist },
     speedClass: useSettingsStore.getState().speedClass,
   }

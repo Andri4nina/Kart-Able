@@ -15,6 +15,7 @@ import { CapacityBanner, Notice } from './CapacityBanner'
 import { LanRooms } from './lan/LanRooms'
 import { LanServerForm } from './lan/LanServerForm'
 import { OnlineServerCard } from './lan/OnlineServerCard'
+import { PlayerNameField } from './lan/PlayerNameField'
 import { MenuPage } from './MenuPage'
 
 // Étape « connexion » du jeu en réseau : se connecter au serveur de jeu, sur Internet (serveur
@@ -56,6 +57,7 @@ export function OnlineMultiplayer() {
       </motion.div>
       <motion.div variants={pageList} className="grid max-w-6xl gap-5 lg:grid-cols-2">
         <motion.div variants={pageItem} className="flex flex-col gap-5">
+          <PlayerNameField />
           <OnlineServerCard />
           <LanServerForm />
         </motion.div>
