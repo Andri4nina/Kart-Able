@@ -107,7 +107,9 @@ Le site Vercel ne fait que servir le jeu. Pour jouer à distance, il faut aussi 
 
 Coût : la machine s'arrête quand personne ne joue et redémarre à la première connexion, quelques secondes au premier joueur. Fly.io demande une carte bancaire ; une si petite machine coûte quelques centimes à quelques dollars par mois selon l'usage.
 
-### a bis. Déployer le serveur sur Render (gratuit, sans carte)
+### a bis. Déployer le serveur sur Render (gratuit, sans carte) : serveur en ligne par défaut
+
+Depuis la version 0.7.1, le jeu se connecte par défaut à `wss://kart-able-server.onrender.com/ws` (`config/network.js`). La variable Vercel n'est utile que pour viser un autre serveur.
 
 Le dépôt contient `render.yaml`, un Blueprint Render qui construit le même conteneur que pour Fly.io.
 
