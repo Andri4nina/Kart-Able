@@ -7,6 +7,7 @@ import { applyBumps } from './trackBumps'
 import { applyDives } from './trackDives'
 import { placeCrossings } from './trackCrossings'
 import { placeJumps } from './trackJumps'
+import { placeMountains } from './trackMountains'
 import { placeRockfalls } from './trackRockfalls'
 import { placeSplits } from './trackSplits'
 import { placeWaterways } from './trackWaterways'
@@ -40,10 +41,12 @@ export function getTrackGeometry(trackId) {
     const hidden = jumps.gaps.map((gap, i) => gap | water[i])
     // crossings : pont et tranchée (deux voies à part) ; `bare` : pas de ruban de route ici.
     const crossings = placeCrossings(definition, path)
+    // mountains : sommets du paysage et tunnels (`tunnel`, par échantillon ; `peaks`).
+    const mountains = placeMountains(definition, path)
     const bare = hidden.map((flag, i) => flag | (crossings.crossing[i] ? 1 : 0))
     cache.set(
       trackId,
-      Object.freeze({ track, path, gates: getCheckpointGates(path), bounds, relief: buildHeightField(track, path, bounds, crossings), fences: buildFences(track, path), ...features, ...jumps, ...placeSplits(definition, path), ...placeRockfalls(definition, path), water, under, hidden, bare, ...crossings }),
+      Object.freeze({ track, path, gates: getCheckpointGates(path), bounds, relief: buildHeightField(track, path, bounds, crossings, mountains.peaks), ...mountains, fences: buildFences(track, path), ...features, ...jumps, ...placeSplits(definition, path), ...placeRockfalls(definition, path), water, under, hidden, bare, ...crossings }),
     )
   }
   return cache.get(trackId)
