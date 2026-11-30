@@ -373,19 +373,8 @@
     "nino": {
       "name": "Nino"
     },
-<<<<<<< HEAD
-    "steev": {
-      "name": "Steev"
-    },
-    "imposter": {
-      "name": "Imposter"
-    },
-    "blou": {
-      "name": "Blou"
-=======
     "blizzo": {
       "name": "Blizzo"
->>>>>>> 3cc2ebe57cd290577717988ca1763c3d374ca18d
     }
   },
   "selection": {
@@ -673,6 +662,30 @@
     },
     "storm": {
       "name": "Storm"
+    },
+    "bolt": {
+      "name": "Bolt"
+    },
+    "buggySport": {
+      "name": "Buggy Sport"
+    },
+    "jeep": {
+      "name": "jeep"
+    },
+    "military": {
+      "name": "millitary"
+    },
+    "motorCycle": {
+      "name": "BRK Bike"
+    },
+    "normal": {
+      "name": "Normal"
+    },
+    "sca_ranto": {
+      "name": "Scaranto"
+    },
+    "vr_bike": {
+      "name": "VR Bike"
     }
   },
   "results": {
