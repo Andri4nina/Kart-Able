@@ -107,7 +107,25 @@ Le site Vercel ne fait que servir le jeu. Pour jouer à distance, il faut aussi 
 
 Coût : la machine s'arrête quand personne ne joue et redémarre à la première connexion, quelques secondes au premier joueur. Fly.io demande une carte bancaire ; une si petite machine coûte quelques centimes à quelques dollars par mois selon l'usage.
 
-Autres hébergeurs (Render, Railway, VPS) :
+### a bis. Déployer le serveur sur Render (gratuit, sans carte) : serveur en ligne par défaut
+
+Depuis la version 0.7.1, le jeu se connecte par défaut à `wss://kart-able-server.onrender.com/ws` (`config/network.js`). La variable Vercel n'est utile que pour viser un autre serveur.
+
+Le dépôt contient `render.yaml`, un Blueprint Render qui construit le même conteneur que pour Fly.io.
+
+1. Créer un compte sur https://render.com, puis le relier à GitHub.
+2. New, **Blueprint**, puis choisir le dépôt. Render lit `render.yaml` et propose le service `kart-able-server` (offre Free, Francfort). Valider.
+3. Attendre la fin du premier build (Rust et jeu web, une dizaine de minutes).
+4. Noter l'adresse du service, par exemple `https://kart-able-server.onrender.com`. Si elle diffère, corriger `SMKW_PUBLIC_URL` dans le tableau de bord (Environment) ou dans `render.yaml`.
+5. Vérifier : `https://<adresse>/api/info` doit répondre avec `"public"`.
+6. Brancher le site sur ce serveur (§ b) avec `VITE_ONLINE_SERVER_URL` = `wss://<adresse>/ws`.
+
+Les limites de l'offre gratuite :
+- Le service s'endort après environ 15 minutes sans joueur, et le premier joueur qui revient attend jusqu'à une minute. Le jeu réessaie tout seul pendant ce temps, avec le message « Le serveur se réveille… » (`ONLINE_RETRY` dans `config/network.js`).
+- Une partie en cours garde le serveur éveillé.
+- Render peut redémarrer un service gratuit de temps en temps : les salons en cours sont alors perdus.
+
+Autres hébergeurs (Railway, VPS) :
 - construire l'image `smkw-api/Dockerfile` depuis la racine du dépôt ;
 - définir `SMKW_PUBLIC_URL` ;
 - le port suit `PORT` s'il est fourni ;

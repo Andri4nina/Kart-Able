@@ -17,8 +17,7 @@ import miellaUrl from '../../assets/models/Character/smol_ame_bee.glb'
 
 import blizzoUrl from '../../assets/models/Character/yeti.glb'
 import ninoUrl from '../../assets/models/Character/ninja.glb'
-import blouUrl from '../../assets/models/Character/blou.glb'
-import droidUrl from '../../assets/models/Character/android.glb'
+import dindolinUrl from '../../assets/models/Character/dindolin.glb'
 
 // Modèles GLB des personnages (exports Sketchfab, échelles d'origine très différentes : chaque
 // modèle est ramené à la hauteur de son gabarit, voir prepareCharacter.js).
@@ -55,6 +54,8 @@ const CHARACTER_ASSETS = {
   nino: { url: ninoUrl, clip: 'CharacterArmature|Idle', loop: true, portrait: CHIBI },
   // Yeti Quaternius : jambes d'un seul os (pas de genou) : garde son animation d'attente.
   blizzo: { url: blizzoUrl, clip: 'EnemyArmature|EnemyArmature|EnemyArmature|Idle', loop: true, portrait: ROUND, driverPose: false },
+  // Mascotte d'un seul maillage (sans squelette) : animée par idleMotion.js.
+  dindolin: { url: dindolinUrl, yaw: -Math.PI / 2, portrait: ROUND, driverPose: false },
 }
 
 // Hauteur d'un personnage de gabarit « grand » (les autres à l'échelle de leur gabarit) :

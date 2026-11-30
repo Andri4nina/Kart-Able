@@ -4,8 +4,11 @@ import { useLobbyReadyStore } from '../stores/lobbyReadyStore'
 import { useLocalPlayersStore } from '../stores/localPlayersStore'
 import { useMatchSetupStore } from '../stores/matchSetupStore'
 import { useNetStore } from '../stores/netStore'
+import { useSettingsStore } from '../stores/settingsStore'
+import { useGliderSelectionStore, useTireSelectionStore } from '../stores/partSelectionStores'
 import { useVehicleSelectionStore } from '../stores/vehicleSelectionStore'
 import { getConfirmedId } from '../game/selection/selectionRules'
+import { ONLINE_RETRY } from '../config/network'
 import { closeSocket, onServerMessage, openSocket, sendMessage, toHttpUrl } from './netClient'
 
 // Session réseau (réseau local ou serveur en ligne) : connexion, salons, profil des joueurs de
@@ -13,6 +16,7 @@ import { closeSocket, onServerMessage, openSocket, sendMessage, toHttpUrl } from
 // de jeu relayés (départ, karts) vont aux abonnés de `onRelay` (net/netMatch.js).
 const relayListeners = new Set()
 let detach = null
+let retryTimer = null
 
 export const onRelay = (listener) => (relayListeners.add(listener), () => relayListeners.delete(listener))
 const set = (patch) => useNetStore.getState().set(patch)
@@ -51,26 +55,44 @@ const HANDLERS = {
 }
 
 // `online` : serveur public sur Internet (salons privés, rejoints par leur code).
-export function connectToServer(address = '', { online = false } = {}) {
+// Serveur en ligne : il peut dormir (hébergement gratuit, voir docs/HOSTING.md) et mettre près
+// d'une minute à se réveiller ; on réessaie alors (ONLINE_RETRY), `attempt` affiche le réveil.
+// Une connexion perdue est retentée de la même façon (les salons, eux, sont perdus).
+export function connectToServer(address = '', { online = false, attempt = 0 } = {}) {
+  clearTimeout(retryTimer)
   detach?.()
   detach = onServerMessage((message) => HANDLERS[message.t]?.(message))
-  set({ status: 'connecting', address, online, lanUrl: null, error: null, room: null, rooms: [] })
+  set({ status: 'connecting', address, online, attempt, lanUrl: null, error: attempt ? useNetStore.getState().error : null, room: null, rooms: [] })
   openSocket(address, {
-    onOpen: () => sendMessage({ t: 'hello', name: navigator.platform ? `Kart Able ${navigator.platform}` : 'Kart Able' }),
+    onOpen: () => (set({ attempt: 0 }), sendHello()),
     onClose: () => {
       const wasConnected = useNetStore.getState().status === 'connected'
-      set({ status: 'error', room: null, error: wasConnected ? 'connectionLost' : 'serverNotFound' })
+      const error = wasConnected ? 'connectionLost' : 'serverNotFound'
       syncSetup(null)
+      if (online && (wasConnected || attempt < ONLINE_RETRY.attempts)) {
+        set({ status: 'connecting', room: null, error, attempt: wasConnected ? 1 : attempt + 1 })
+        retryTimer = setTimeout(() => connectToServer(address, { online, attempt: wasConnected ? 1 : attempt + 1 }), ONLINE_RETRY.delay)
+        return
+      }
+      set({ status: 'error', room: null, error, attempt: 0 })
     },
   })
 }
 
 export function disconnect() {
+  clearTimeout(retryTimer)
   detach?.()
   detach = null
   closeSocket()
   useNetStore.getState().reset()
   syncSetup(null)
+}
+
+// Présentation au serveur : le nom choisi par le joueur, sinon celui de la machine. Renvoyée
+// après un changement de nom (le salon est mis à jour).
+export function sendHello() {
+  const chosen = useSettingsStore.getState().playerName
+  sendMessage({ t: 'hello', name: chosen || (navigator.platform ? `Kart Able ${navigator.platform}` : 'Kart Able') })
 }
 
 export const refreshRooms = () => sendMessage({ t: 'list' })
@@ -87,7 +109,7 @@ export const setRoomPhase = (phase) => sendMessage({ t: 'phase', phase })
 
 export const isLanGame = () => useMatchSetupStore.getState().playType === PLAY_TYPES.ONLINE
 
-// Joueurs de cette machine pour les autres : personnage, véhicule, prêt.
+// Joueurs de cette machine pour les autres : personnage, véhicule et ses pièces, prêt.
 export function publishProfile() {
   if (!useNetStore.getState().room) return
   const characters = useCharacterSelectionStore.getState().selections
@@ -97,6 +119,8 @@ export function publishProfile() {
     localId: slot.id,
     characterId: getConfirmedId(characters, slot.id),
     vehicleId: getConfirmedId(vehicles, slot.id),
+    tireId: getConfirmedId(useTireSelectionStore.getState().selections, slot.id),
+    gliderId: getConfirmedId(useGliderSelectionStore.getState().selections, slot.id),
     ready: Boolean(ready[slot.id]),
   }))
   sendMessage({ t: 'profile', players })

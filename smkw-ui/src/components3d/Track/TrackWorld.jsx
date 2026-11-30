@@ -1,8 +1,10 @@
 import { useFrame } from '@react-three/fiber'
 import { Suspense, useEffect, useMemo } from 'react'
+import { getQualityPreset } from '../../config/gameConfig'
 import { getTrackTheme } from '../../config/trackThemes'
 import { getTrackGeometry } from '../../game/track/trackGeometry'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { useSettingsStore } from '../../stores/settingsStore'
 import { TrackBarriers } from './TrackBarriers'
 import { TrackDecor } from './TrackDecor'
 import { TrackFeatures } from './TrackFeatures'
@@ -11,12 +13,14 @@ import { TrackCrossings } from './TrackCrossings'
 import { TrackGround } from './TrackGround'
 import { TrackIslands } from './TrackIslands'
 import { TrackRamps } from './TrackRamps'
+import { TrackRockfalls } from './TrackRockfalls'
+import { TrackTunnels } from './TrackTunnels'
 import { TrackVegetation } from './TrackVegetation'
 import { trackTime } from './trackClock'
 import { buildTrackField } from './trackField'
 
 // Monde d'un circuit, entièrement généré depuis sa définition (config/tracks.js) : sol, eau,
-// route, herbe, pads et rochers, tremplins, terre-pleins des embranchements, murets et clôtures, arbres et décor. Remplace l'arène du menu pendant une course.
+// route, herbe, pads et rochers, éboulements, tunnels, tremplins, terre-pleins des embranchements, murets et clôtures, arbres et décor. Remplace l'arène du menu pendant une course.
 export function TrackWorld({ trackId }) {
   const geometry = getTrackGeometry(trackId)
   const theme = getTrackTheme(geometry?.track.theme)
@@ -32,6 +36,7 @@ export function TrackWorld({ trackId }) {
 
   // Seule animation continue du circuit : le temps des vagues et du vent dans l'herbe.
   const reducedMotion = useReducedMotion()
+  const decor = useSettingsStore((state) => getQualityPreset(state.quality).decor)
   useFrame(({ clock }) => {
     trackTime.value = reducedMotion ? 0 : clock.elapsedTime
   })
@@ -45,15 +50,19 @@ export function TrackWorld({ trackId }) {
       <TrackGrass field={field} theme={theme} seed={track.seed} />
       <TrackFeatures geometry={geometry} theme={theme} />
       <TrackRamps geometry={geometry} />
+      <TrackRockfalls geometry={geometry} theme={theme} />
+      <TrackTunnels geometry={geometry} theme={theme} />
       <TrackIslands geometry={geometry} theme={theme} />
       <TrackCrossings geometry={geometry} theme={theme} />
       <TrackBarriers geometry={geometry} />
       <Suspense fallback={null}>
         <TrackVegetation geometry={geometry} field={field} theme={theme} />
       </Suspense>
-      <Suspense fallback={null}>
-        <TrackDecor geometry={geometry} />
-      </Suspense>
+      {decor ? (
+        <Suspense fallback={null}>
+          <TrackDecor geometry={geometry} />
+        </Suspense>
+      ) : null}
     </group>
   )
 }

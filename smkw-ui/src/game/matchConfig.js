@@ -7,7 +7,7 @@ import { getGameMode, getPlayerLimit, NO_PICKS } from './matchRules'
 import { getConfirmedId } from './selection/selectionRules'
 
 // Configuration figée transmise aux systèmes de jeu (sessionStore.match) : mode, joueurs avec
-// leur personnage et leur véhicule, circuit et nombre de tours (modes de course), pilotes
+// leur personnage, leur véhicule et ses pièces (pneus, deltaplane), circuit et nombre de tours (modes de course), pilotes
 // ordinateur (mode course), coupe et programme des circuits. `seed` : graine des tirages de la
 // partie (bots).
 export function buildMatchConfig(setup, localSlots = [], picks = NO_PICKS, seed = 1) {
@@ -23,6 +23,8 @@ export function buildMatchConfig(setup, localSlots = [], picks = NO_PICKS, seed 
           deviceKind,
           characterId: getConfirmedId(picks.characters, id),
           vehicleId: getConfirmedId(picks.vehicles, id),
+          tireId: getConfirmedId(picks.tires ?? {}, id),
+          gliderId: getConfirmedId(picks.gliders ?? {}, id),
         }))
       : []
   return Object.freeze({

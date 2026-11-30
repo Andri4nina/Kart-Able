@@ -7,6 +7,7 @@ import { Lobby } from '../menu/Lobby'
 import { LocalMultiplayer } from '../menu/LocalMultiplayer'
 import { MainMenu } from '../menu/MainMenu'
 import { OnlineMultiplayer } from '../menu/OnlineMultiplayer'
+import { GliderSelect, TireSelect } from '../menu/PartSelect'
 import { PlayTypeMenu } from '../menu/PlayTypeMenu'
 import { TrackSelect } from '../menu/TrackSelect'
 import { VehicleSelect } from '../menu/VehicleSelect'
@@ -22,6 +23,8 @@ const SCREEN_COMPONENTS = {
   [SCREENS.LOCAL_SETUP]: LocalMultiplayer,
   [SCREENS.CHARACTER_SELECT]: CharacterSelect,
   [SCREENS.VEHICLE_SELECT]: VehicleSelect,
+  [SCREENS.TIRE_SELECT]: TireSelect,
+  [SCREENS.GLIDER_SELECT]: GliderSelect,
   [SCREENS.TRACK_SELECT]: TrackSelect,
   [SCREENS.ONLINE_SETUP]: OnlineMultiplayer,
   [SCREENS.LOBBY]: Lobby,
