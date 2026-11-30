@@ -51,18 +51,10 @@ const CHARACTER_ASSETS = {
   pompon: { url: pomponUrl, clip: 'Action', portrait: CHIBI },
   miella: { url: miellaUrl, portrait: CHIBI },
 
-<<<<<<< HEAD
-  nino: { url: ninoUrl, yaw: 2 * Math.PI , portrait: CHIBI, driverPose: false },
-  steev: { url: steevUrl, yaw: 2 * Math.PI , portrait: [0.68, 0.66], driverPose: false },
-  imposter: { url: imposterUrl, yaw: Math.PI , portrait: CHIBI, driverPose: false },
-  blou: { url: blouUrl, yaw: 2 * Math.PI , portrait: ROUND, driverPose: false },
-  droid: { url: droidUrl, yaw: 2 * Math.PI , portrait: ROUND, driverPose: false },
-=======
   // Squelette Quaternius (pieds en IK, hors de la chaîne des jambes : driverPose les rattache).
   nino: { url: ninoUrl, clip: 'CharacterArmature|Idle', loop: true, portrait: CHIBI },
   // Yeti Quaternius : jambes d'un seul os (pas de genou) : garde son animation d'attente.
   blizzo: { url: blizzoUrl, clip: 'EnemyArmature|EnemyArmature|EnemyArmature|Idle', loop: true, portrait: ROUND, driverPose: false },
->>>>>>> 3cc2ebe57cd290577717988ca1763c3d374ca18d
 }
 
 // Hauteur d'un personnage de gabarit « grand » (les autres à l'échelle de leur gabarit) :

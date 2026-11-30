@@ -370,22 +370,8 @@
     "nino": {
       "name": "Nino"
     },
-<<<<<<< HEAD
-    "steev": {
-      "name": "Steev"
-    },
-    "imposter": {
-      "name": "Imposter"
-    },
-    "blou": {
-      "name": "Blou"
-    },
-    "droid": {
-      "name": "Droid"
-=======
     "blizzo": {
       "name": "Blizzo"
->>>>>>> 3cc2ebe57cd290577717988ca1763c3d374ca18d
     }
   },
   "selection": {
