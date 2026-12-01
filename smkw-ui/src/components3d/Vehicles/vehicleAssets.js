@@ -33,7 +33,7 @@ const VEHICLE_ASSETS = {
   comet: { url: cometUrl, yaw: 0, seat: { ...DEFAULT_SEAT, y: 0.3 } },
   rookie: { url: rookieUrl, yaw: 0, seat: DEFAULT_SEAT },
   buggySport: { url: buggySportUrl, yaw: Math.PI / 2, seat: DEFAULT_SEAT },
-  jeep: { url: jeepUrl, yaw: 0, seat: { ...DEFAULT_SEAT, y: 0.4 } },
+  jeep: { url: jeepUrl, yaw: 0, seat: { ...DEFAULT_SEAT, y: 0.2, z: 0.2, x: 0.5 } },
   military: { url: militaryUrl, yaw: 0, seat: DEFAULT_SEAT_BIKE },
   motorCycle: { url: motorCycleUrl, yaw: Math.PI, seat: { ...DEFAULT_SEAT_BIKE, y: 0.5 } },
   normal: { url: normalUrl, yaw: 2 * Math.PI, seat: DEFAULT_SEAT },
