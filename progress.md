@@ -550,8 +550,6 @@ Fiche : docs/phases/PHASE_3F_ONLINE.md.
 - Tester une course complète à distance (latence sur Internet).
 - Facultatif : `VITE_ONLINE_SERVER_URL` dans le workflow des installateurs.
 
----
-
 ## 2026-11-27 — Phase 3G : affichage des personnages ajoutés
 
 Branche `fix/personnages-affichage`.

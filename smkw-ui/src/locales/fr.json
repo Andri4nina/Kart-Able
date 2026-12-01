@@ -621,6 +621,33 @@
     },
     "flamingo": {
       "name": "Flamant"
+    },
+    "bolt": {
+      "name": "Éclair"
+    },
+    "banana": {
+      "name": "Banane"
+    },
+    "buggySport": {
+      "name": "Buggy Sport"
+    },
+    "jeep": {
+      "name": "jeep"
+    },
+    "military": {
+      "name": "millitary"
+    },
+    "motorCycle": {
+      "name": "BRK Bike"
+    },
+    "normal": {
+      "name": "Normal"
+    },
+    "sca_ranto": {
+      "name": "Scaranto"
+    },
+    "vr_bike": {
+      "name": "VR Bike"
     }
   },
   "controls": {

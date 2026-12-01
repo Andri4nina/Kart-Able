@@ -75,6 +75,7 @@ export const CHARACTERS = Object.freeze([
   { id: 'pompon', classId: 'speed', size: 'small', color: '#ff9ec4' },
   { id: 'miella', classId: 'special', size: 'small', color: '#ffc21a' },
 
+
   { id: 'nino', classId: 'speed', size: 'small', color: '#1e3a8a' },
   { id: 'blizzo', classId: 'tank', size: 'large', color: '#7cc4ff' },
   { id: 'dindolin', classId: 'standard', size: 'medium', color: '#7d8794' },
