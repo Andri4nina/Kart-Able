@@ -4,12 +4,15 @@ import { updateForward } from './kartSpeed'
 
 // Mouvement d'un kart en drift (calcul pur, aucune allocation). Repère : avant = (sin, cos) ;
 // un drift à droite (driftDir 1) fait décroître les angles.
+// Le drift est une TRANSLATION et une ROTATION distinctes :
 // 1. Le braquage pilote la vitesse de rotation du kart (`kart.yawRate`), avec inertie.
-// 2. La vitesse garde sa norme ; sa direction suit le nez : une part `carry` de la rotation
-//    aussitôt, puis l'adhérence latérale résorbe l'écart restant (angle de glisse).
+// 2. La vitesse garde sa norme et son élan vers l'avant ; sa direction ne suit le nez qu'en
+//    partie : une part `carry` de la rotation aussitôt, puis l'adhérence latérale résorbe
+//    l'écart restant. Plus `carry` est bas, plus le kart glisse vers l'avant (le nez tourne
+//    plus vite que la trajectoire).
 // 3. L'angle de glisse `kart.slip` = nez - direction de la vitesse : il ÉMERGE de la rotation et
-//    de l'adhérence (jamais imposé), plafonné à DRIFT.maxAngle.
-// 4. Vitesse : accélération normale, légère perte si l'on glisse fort.
+//    de l'adhérence (jamais imposé), plafonné à DRIFT.maxAngle. Le contre-braquage le referme.
+// 4. Vitesse : accélération normale ; la glisse seule ne ralentit pas (`scrub: 0`).
 const wrap = (angle) => angle - Math.round(angle / (Math.PI * 2)) * Math.PI * 2
 
 export function stepDriftMotion(kart, controls, dt) {

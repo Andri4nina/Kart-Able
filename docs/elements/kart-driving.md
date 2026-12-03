@@ -72,17 +72,17 @@ Fichiers :
 
 **Modèle de glisse.** Rien n'est imposé, tout découle de la rotation et de l'adhérence :
 1. Le braquage pilote la vitesse de rotation du kart (`kart.yawRate`), toujours vers l'intérieur, avec de l'inertie (`driftResponse`, selon le poids).
-2. La vitesse garde sa norme. Sa direction suit le nez : une part `carry` (0,35) de la rotation tout de suite, le reste rattrapé par l'adhérence latérale (`driftGrip`). L'adhérence réoriente l'élan, elle ne le freine pas.
+2. Translation et rotation sont distinctes. La vitesse garde sa norme et son élan vers l'avant ; sa direction ne suit le nez qu'en partie : une part `carry` (0,6) de la rotation tout de suite, le reste rattrapé par l'adhérence latérale (`driftGrip`). L'adhérence réoriente l'élan, elle ne le freine pas. Plus `carry` est bas, plus le kart glisse vers l'avant au lieu de coller à son nez.
 3. L'angle de glisse `kart.slip` est l'écart entre le nez et la vitesse. En régime établi, il vaut environ (1 - carry) x rotation / adhérence :
-   - 35° braqué dedans, 23° au neutre, 7° en contre-braquage ;
-   - un peu plus marqué à haute vitesse (moins d'adhérence) ;
+   - pour les stats moyennes à pleine vitesse : environ 35° braqué dedans, 21° au neutre et 1° en contre-braquage ;
+   - plus marqué à haute vitesse (moins d'adhérence) ;
    - plafonné à 39° (pas de toupie).
 4. La trajectoire tourne aussi vite que le kart. Rayons à pleine vitesse :
-   - 11 m braqué dedans, 17 m au neutre, 36 m en contre-braquage ;
+   - environ 10 m braqué dedans, 16 m au neutre, 69 m en contre-braquage ;
    - en conduite normale, braquage à fond : 19 m.
 5. Contre-braquer :
-   - réduit la rotation ;
-   - augmente l'adhérence (`counterGrip`) : le kart se redresse et élargit, sans perdre le drift.
+   - réduit fortement la rotation (`turn.outside` 0,25 : presque plus de lacet) ;
+   - augmente fortement l'adhérence (`counterGrip`, jusqu'à x5,5) : le kart se redresse et élargit, sans perdre le drift.
 
 **États**
 - **Conduite normale.**
@@ -96,7 +96,7 @@ Fichiers :
   - `slip` se résorbe (`driftRecover`) et la conduite normale s'applique au cap de la trajectoire ;
   - un nouveau drift dans l'autre sens part de l'élan restant.
 
-**Vitesse** : gardée, avec une légère perte au-delà d'un fort angle (`scrub`).
+**Vitesse** : pas de perte due à l'angle de glisse (`scrub: 0`). L'accélérateur, la décélération au relâchement et les turbos restent actifs.
 
 **Charge**
 - Par seconde : 2,6 dedans, 1,25 au neutre, 0,75 en contre-braquage, jamais nulle.
