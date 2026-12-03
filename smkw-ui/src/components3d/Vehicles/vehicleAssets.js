@@ -9,7 +9,6 @@ import flamingoUrl from '../../assets/models/race_kart_pink_style.glb'
 import boltUrl from '../../assets/models/first_moto.glb'
 import bananaUrl from '../../assets/models/banana_kart.glb'
 import buggySportUrl from '../../assets/models/vehicles/buggy_sport.glb'
-import golfCarUrl from '../../assets/models/vehicles/golf_car.glb'
 import jeepUrl from '../../assets/models/vehicles/jeep.glb'
 import militaryUrl from '../../assets/models/vehicles/military_motor.glb'
 import motorCycleUrl from '../../assets/models/vehicles/motorCycle.glb'
@@ -33,7 +32,7 @@ const VEHICLE_ASSETS = {
   comet: { url: cometUrl, yaw: 0, seat: { ...DEFAULT_SEAT, y: 0.3 } },
   rookie: { url: rookieUrl, yaw: 0, seat: DEFAULT_SEAT },
   buggySport: { url: buggySportUrl, yaw: Math.PI / 2, seat: DEFAULT_SEAT },
-  jeep: { url: jeepUrl, yaw: 0, seat: { ...DEFAULT_SEAT, y: 0.4 } },
+  jeep: { url: jeepUrl, yaw: 0, seat: { ...DEFAULT_SEAT, y: 0.2, z: 0.2, x: 0.5 } },
   military: { url: militaryUrl, yaw: 0, seat: DEFAULT_SEAT_BIKE },
   motorCycle: { url: motorCycleUrl, yaw: Math.PI, seat: { ...DEFAULT_SEAT_BIKE, y: 0.5 } },
   normal: { url: normalUrl, yaw: 2 * Math.PI, seat: DEFAULT_SEAT },
