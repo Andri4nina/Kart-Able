@@ -1,6 +1,6 @@
 import { DRIFT } from '../../config/driftTuning'
 import { driftGrip, driftInward, driftYawTarget } from './kartDriftRates'
-import { updateForward } from './kartSpeed'
+import { topSpeed } from './kartSpeed'
 
 // Mouvement d'un kart en drift (calcul pur, aucune allocation). Repère : avant = (sin, cos) ;
 // un drift à droite (driftDir 1) fait décroître les angles.
@@ -12,7 +12,8 @@ import { updateForward } from './kartSpeed'
 //    plus vite que la trajectoire).
 // 3. L'angle de glisse `kart.slip` = nez - direction de la vitesse : il ÉMERGE de la rotation et
 //    de l'adhérence (jamais imposé), plafonné à DRIFT.maxAngle. Le contre-braquage le referme.
-// 4. Vitesse : accélération normale ; la glisse seule ne ralentit pas (`scrub: 0`).
+// 4. Pendant le drift, la vitesse est plafonnée et maintenue à 40 % du maximum. À la sortie,
+//    kartPhysics.js reprend l'accélération normale.
 const wrap = (angle) => angle - Math.round(angle / (Math.PI * 2)) * Math.PI * 2
 
 export function stepDriftMotion(kart, controls, dt) {
@@ -36,8 +37,7 @@ export function stepDriftMotion(kart, controls, dt) {
   kart.slip = slip
 
   // 4. Norme de la vitesse.
-  const angle = Math.abs(slip) / DRIFT.maxAngle
-  const speed = Math.max(0, updateForward(kart, controls, moving, dt) - DRIFT.scrub * angle * angle * dt)
+  const speed = Math.max(0, Math.min(moving, topSpeed(kart) * DRIFT.speedFactor))
   kart.vx = Math.sin(heading) * speed
   kart.vz = Math.cos(heading) * speed
   return speed
