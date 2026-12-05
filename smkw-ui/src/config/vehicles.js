@@ -18,7 +18,7 @@ export const VEHICLES = Object.freeze([
   { id: 'hotrod', stats: { topSpeed: 9, acceleration: 4, weight: 6, handling: 4, drift: 7, toughness: 5 } },
   // Tout-terrain massif : encaisse tout, lent à lancer, peu ralenti hors de la route.
   { id: 'jeep', stats: { topSpeed: 6, acceleration: 4, weight: 8, handling: 6, drift: 5, toughness: 8 } },
-  { id: 'buggy', stats: { topSpeed: 5, acceleration: 5, weight: 8, handling: 5, drift: 4, toughness: 8 }, offRoad: 0.72 },
+  { id: 'buggy', stats: { topSpeed: 6, acceleration: 6, weight: 8, handling: 5, drift: 4, toughness: 8 }, offRoad: 0.72 },
   // Fusée profilée : vitesse et drift, peu de tenue aux chocs.
   { id: 'comet', stats: { topSpeed: 8, acceleration: 6, weight: 3, handling: 5, drift: 8, toughness: 3 } },
   // Facile à conduire : maniabilité maximale, peu de vitesse.
@@ -27,7 +27,7 @@ export const VEHICLES = Object.freeze([
   { id: 'flamingo', stats: { topSpeed: 7, acceleration: 5, weight: 4, handling: 6, drift: 9, toughness: 4 } },
   // Bike
   { id: 'military', stats: { topSpeed: 6, acceleration: 5, weight: 3, handling: 6, drift: 6, toughness: 5 } },
-  { id: 'motorCycle', stats: { topSpeed: 7, acceleration: 8, weight: 3, handling: 4, drift: 5, toughness: 4 } },
+  { id: 'motorCycle', stats: { topSpeed: 7, acceleration: 8, weight: 3, handling: 4, drift: 1, toughness: 4 } },
   { id: 'vr_bike', stats: { topSpeed: 6, acceleration: 6, weight: 4, handling: 6, drift: 6, toughness: 4 } },
   { id: 'bolt', stats: { topSpeed: 8, acceleration: 6, weight: 2, handling: 3, drift: 7, toughness: 4 } },
   //fun car

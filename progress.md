@@ -669,3 +669,15 @@ Branches `feat/andri4nina/canyon-formula-voice` et `feat/andri4nina/render-nom-g
 - Tester le vocal entre deux machines réelles.
 - Les bots n'évitent pas les rochers qui tombent.
 - Compresser les GLB des personnages (environ 11 Mo) pour alléger le téléchargement.
+
+## 2026-12-04 — Vitesse du drift
+
+### Fait
+- Pendant le drift, la vitesse est plafonnée à 40 % de la vitesse maximale permise et n'accélère ni ne ralentit selon l'accélérateur.
+- À la sortie du drift, la conduite normale reprend et réaccélère selon les commandes.
+- Réglage documenté dans `config/driftTuning.js` ; comportement décrit dans `docs/elements/kart-driving.md`.
+
+### Vérification
+- Test de physique dans le navigateur : 25 m/s à l'entrée, 10 m/s stable avec et sans accélérateur durant le drift, reprise à 10,13 m/s après la sortie.
+- `npm run build`, `npm run lint` et `npm run check:rules` passent.
+- `npm run check` reste bloqué par 17 écarts de clés entre `en.json` et `fr.json` (traductions de véhicules/objets, sans lien avec ce changement).

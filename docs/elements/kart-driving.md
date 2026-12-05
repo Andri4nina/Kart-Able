@@ -22,7 +22,7 @@ Bots (`game/race/botDrift.js`, mêmes règles que les joueurs) : drift lancé qu
 
 Rendu (kartPose.js, KartEffects.jsx, Effects/) : glisse du corps plus profonde en braquant dedans (`slipInside`) et moindre dehors (`slipOutside`), roulis vers l'extérieur, pilote penché, trépidation des pneus, écrasement des ressorts à l'atterrissage du saut ; fumée de pneus, étincelles aux roues arrière (bleues puis orange), lueur aux roues, gerbe au déclenchement du turbo. Flamme de turbo : deux réacteurs à trois couches additives et onde de choc à l'allumage, braises et traînée de fumée (voir race-effects.md).
 
-L'élan est conservé en virage (`STAT_CURVES.carry*`) : un drift ne fait pas perdre de vitesse. La glisse du corps du kart (`slipAngle`) est visuelle.
+L'élan est conservé en virage (`STAT_CURVES.carry*`). Pendant le drift, la vitesse est plafonnée et maintenue à 40 % de la vitesse maximale permise ; l'accélération reprend dès la sortie du drift. La glisse du corps du kart (`slipAngle`) est visuelle.
 
 ## Turbo centralisé
 
@@ -96,7 +96,7 @@ Fichiers :
   - `slip` se résorbe (`driftRecover`) et la conduite normale s'applique au cap de la trajectoire ;
   - un nouveau drift dans l'autre sens part de l'élan restant.
 
-**Vitesse** : pas de perte due à l'angle de glisse (`scrub: 0`). L'accélérateur, la décélération au relâchement et les turbos restent actifs.
+**Vitesse** : à l'entrée du drift, la vitesse descend jusqu'à 40 % de la vitesse maximale permise, puis reste stable pendant le drift, sans accélération ni décélération au relâchement de l'accélérateur. À la sortie, l'accélération et la décélération normales reprennent ; un mini-turbo peut accélérer cette reprise.
 
 **Charge**
 - Par seconde : 2,6 dedans, 1,25 au neutre, 0,75 en contre-braquage, jamais nulle.
