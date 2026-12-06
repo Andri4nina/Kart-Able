@@ -19,11 +19,11 @@ export const ITEMS = Object.freeze({
   // Fausse case : ressemble à une case à objets (point d'interrogation à l'envers).
   fakeBox: { id: 'fakeBox', kind: 'trap', charges: 1, trail: true, lifetime: 60, radius: 1.2, dropBack: 2.6 },
   // Orbe rebondissant : file tout droit, rebondit sur les bords de la route.
-  bounceOrb: { id: 'bounceOrb', kind: 'projectile', mode: 'straight', charges: 1, trail: true, speed: 50, lifetime: 9, radius: 1.1, color: '#2fd17a' },
+  bounceOrb: { id: 'bounceOrb', kind: 'projectile', mode: 'straight', charges: 1, trail: true, speed: 44, lifetime: 9, radius: 1.1, color: '#2fd17a' },
   // Orbe de choc : suit la route et fond sur le kart juste devant.
-  shockOrb: { id: 'shockOrb', kind: 'projectile', mode: 'homing', charges: 1, trail: true, speed: 58, lifetime: 7, radius: 1.3, color: '#ff4d5e' },
+  shockOrb: { id: 'shockOrb', kind: 'projectile', mode: 'homing', charges: 1, trail: true, speed: 52, lifetime: 7, radius: 1.3, color: '#ff4d5e' },
   // Comète : vole au-dessus de la course jusqu'au premier et explose (souffle de `blast` m).
-  comet: { id: 'comet', kind: 'projectile', mode: 'leader', charges: 1, speed: 80, lifetime: 40, radius: 1.6, blast: 7, color: '#3b7bff' },
+  comet: { id: 'comet', kind: 'projectile', mode: 'leader', charges: 1, speed: 72, lifetime: 40, radius: 1.6, blast: 7, color: '#3b7bff' },
   // Bulle : absorbe le prochain coup, ou disparaît après sa durée.
   bubble: { id: 'bubble', kind: 'shield', charges: 1, duration: 12 },
   // Surcharge : invincible et plus rapide ; renverse les karts touchés.

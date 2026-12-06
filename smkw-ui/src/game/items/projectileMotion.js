@@ -20,7 +20,7 @@ export function launchProjectile(world, entry, kart, backward) {
   entry.held = null
   entry.age = 0
   entry.ttl = item.lifetime
-  entry.speed = Math.max(item.speed, kart.speed + 15)
+  entry.speed = Math.max(item.speed, kart.speed + 12)
   entry.mode = backward ? 'straight' : item.mode
   entry.trackIndex = kart.trackIndex
   entry.bounces = 0
@@ -76,7 +76,7 @@ function stepAlongRoad(world, entry, dt) {
 function stepLeader(world, entry, dt) {
   const leader = world.ranking.find((kart) => !kart.finished)
   if (!leader) return false
-  entry.speed = Math.max(entry.speed, leader.speed + 25)
+  entry.speed = Math.max(entry.speed, leader.speed + 18)
   entry.lateral += (leader.lateral - entry.lateral) * Math.min(1, 2 * dt)
   stepAlongRoad(world, entry, dt)
   const gap = leader.raceDistance - entry.race

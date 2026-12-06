@@ -1,4 +1,4 @@
-﻿import { AdditiveBlending, BoxGeometry, BufferAttribute, CatmullRomCurve3, Color, CylinderGeometry, DoubleSide, IcosahedronGeometry, MeshBasicMaterial, MeshStandardMaterial, RingGeometry, SphereGeometry, TubeGeometry, Vector3 } from 'three'
+﻿import { AdditiveBlending, BoxGeometry, BufferAttribute, CatmullRomCurve3, Color, CylinderGeometry, DoubleSide, MeshBasicMaterial, MeshStandardMaterial, RingGeometry, SphereGeometry, TubeGeometry, Vector3 } from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
@@ -60,8 +60,6 @@ export const ITEM_GEOMETRIES = {
   boxGlyph: questionMark(),
   boxHalo: new RingGeometry(0.85, 1.15, 32).rotateX(-Math.PI / 2),
   slick: new CylinderGeometry(1.25, 1.25, 0.04, 20),
-  // Orbe verte rebondissante : maillage procédural conservé (les autres projectiles sont des GLB).
-  orb: new IcosahedronGeometry(0.42, 1),
 }
 
 export const ITEM_MATERIALS = {
@@ -70,5 +68,4 @@ export const ITEM_MATERIALS = {
   boxGlyph: new MeshBasicMaterial({ color: '#ffffff', toneMapped: false }),
   boxHalo: new MeshBasicMaterial({ color: '#ffffff', blending: AdditiveBlending, transparent: true, opacity: 0.55, depthWrite: false, side: DoubleSide, toneMapped: false }),
   slick: new MeshStandardMaterial({ color: '#15151c', roughness: 0.05, metalness: 0.4 }),
-  orb: new MeshStandardMaterial({ color: '#ffffff', emissive: '#3a3a3a', emissiveIntensity: 1, flatShading: true }),
 }
