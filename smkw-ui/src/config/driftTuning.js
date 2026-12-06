@@ -31,16 +31,16 @@ export const DRIFT = Object.freeze({
   airTurn: 0.3, // en l'air (tremplin) : presque plus de prise
   // Adhérence latérale (x stats.driftGrip, 1/s) : un peu moindre à haute vitesse (glisse plus
   // marquée), renforcée en contre-braquage (le kart se stabilise).
-  carry: 0.1, //0.6, // part de la rotation immédiatement transmise à la vitesse (0..1)
+  carry: -0.1, //0.6, // part de la rotation immédiatement transmise à la vitesse (0..1)
   highSpeedGrip: 0.55, // part de l'adhérence gardée à vitesse max (1 à l'arrêt)
-  counterGrip: 0.1, // 4.5, // adhérence en plus à plein contre-braquage : stabilise très fortement la glisse
-  maxAngle: 0.48, //68, // garde-fou (~39°)
+  counterGrip: -0.5, // 4.5, // adhérence en plus à plein contre-braquage : stabilise très fortement la glisse
+  maxAngle: 0.68, //68, // garde-fou (~39°)
   // Charge (unités par seconde, x stats.driftCharge x vitesse), seulement au sol.
   charge: Object.freeze({ outside: 0.75, neutral: 1.25, inside: 2.6 }),
-  botCharge: 2.4, // les pilotes ordinateur dosent en contre-braquant : charge forfaitaire
+  botCharge: 0.50, // les pilotes ordinateur dosent en contre-braquant : charge forfaitaire
   // Paliers : bleu (mini-turbo, ~0,9 s dedans, ~1,8 s neutre), orange (super mini-turbo).
   tiers: Object.freeze([
-    { charge: 2.27, boost: 'miniTurbo1' },
-    { charge: 4.79, boost: 'miniTurbo2' },
+    { charge: 1.27, boost: 'miniTurbo1' },
+    { charge: 3.79, boost: 'miniTurbo2' },
   ]),
 })
