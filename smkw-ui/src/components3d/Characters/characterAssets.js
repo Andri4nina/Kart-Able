@@ -37,7 +37,7 @@ const CHARACTER_ASSETS = {
   timo: { url: timoUrl, clip: 'Idle 01', loop: true, portrait: CHIBI },
   pyrox: { url: pyroxUrl, portrait: ROUND },
   // Squelette aux proportions d'os atypiques (cuisse minuscule, orteils vers le haut) : garde son animation.
-  osso: { url: ossoUrl, clip: 'Take 001', loop: true, portrait: [0.7, 0.68], driverPose: false },
+  osso: { url: ossoUrl, portrait: [0.7, 0.68], driverPose: true },
   rubis: { url: rubisUrl, portrait: HUMAN },
   mitsu: { url: mitsuUrl, yaw: Math.PI / 2, portrait: [0.86, 0.34] },
   volt: { url: voltUrl, yaw: Math.PI / 2, portrait: [0.68, 0.66] },
