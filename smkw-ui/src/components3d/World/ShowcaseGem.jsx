@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import { Color } from 'three'
 import { MAX_FRAME_DELTA } from '../../config/gameConfig'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
-import { getScreenMeta, isSelectionScreen } from '../../navigation/screens'
+import { getScreenMeta, isSelectionScreen, SCREENS } from '../../navigation/screens'
 import { useMatchSetupStore } from '../../stores/matchSetupStore'
 import { selectCurrentScreen, useNavigationStore } from '../../stores/navigationStore'
 import { BlobShadow } from './BlobShadow'
@@ -38,7 +38,8 @@ export function ShowcaseGem() {
   const shadowRef = useRef(null)
   const reducedMotion = useReducedMotion()
   // Masquée sur les écrans de sélection : les previews prennent la vedette.
-  const hidden = useNavigationStore((state) => isSelectionScreen(selectCurrentScreen(state)))
+  // Guide des objets : l'objet présenté prend la place de la gemme.
+  const hidden = useNavigationStore((state) => isSelectionScreen(selectCurrentScreen(state)) || selectCurrentScreen(state) === SCREENS.ITEM_GUIDE)
 
   useFrame(({ clock }, delta) => {
     const t = reducedMotion ? 0 : clock.elapsedTime

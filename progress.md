@@ -692,7 +692,7 @@ Branche `feat/andri4nina/sync-reseau-objets`. Fiches : docs/elements/net-sync.md
   - chaque machine décide pour ses karts, gestes et touches rejoués partout (`itemEvents.js`) ;
   - cases dorées identiques partout.
 - Vote du circuit en réseau : tous les joueurs votent, l'hôte attend tout le monde (`netVote.js`).
-- Guide des objets dans le menu principal.
+- Guide des objets dans le menu principal, avec aperçu 3D animé de l objet choisi (`ItemShowcase`).
 - Correction i18n : noms de véhicules de l'équipe rangés sous `vehicles` en anglais.
 
 ### TODO
