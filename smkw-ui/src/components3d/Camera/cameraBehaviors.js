@@ -24,6 +24,8 @@ function orbit(config) {
 export const CAMERA_BEHAVIORS = {
   // Menu principal : orbite proche, vitrine à droite du menu.
   menu: orbit({ fov: 45, radius: 13, height: 5, speed: 0.08, startAngle: 0.9, focusY: 1.6, sideOffset: 3.6, wideAspect: 1.1 }),
+  // Guide des objets : plan rapproché sur le podium, l'objet présenté à droite de la liste.
+  itemShowcase: orbit({ fov: 40, radius: 8, height: 2.8, speed: 0.04, startAngle: 0.9, focusY: 2.2, sideOffset: 2.5, wideAspect: 1.1 }),
   // Sous-menus : plan large et calme derrière les panneaux.
   menuWide: orbit({ fov: 50, radius: 18, height: 9, speed: 0.04, startAngle: 1.4, focusY: 0.6, sideOffset: 0, wideAspect: 1.1 }),
   // Lobby : plan bas, héroïque, vitrine à droite.

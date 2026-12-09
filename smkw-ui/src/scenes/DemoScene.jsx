@@ -1,6 +1,7 @@
 import { RaceParticles } from '../components3d/Effects/RaceParticles'
 import { RaceItems } from '../components3d/Items/RaceItems'
 import { StartGrid } from '../components3d/Racers/StartGrid'
+import { ItemShowcase } from '../components3d/Items/ItemShowcase'
 import { SelectionPreviewStage } from '../components3d/SelectionPreview/SelectionPreviewStage'
 import { TrackWorld } from '../components3d/Track/TrackWorld'
 import { Atmosphere } from '../components3d/World/Atmosphere'
@@ -31,6 +32,7 @@ export function DemoScene() {
         </>
       )}
       <SelectionPreviewStage />
+      {trackId ? null : <ItemShowcase />}
       <StartGrid />
     </>
   )

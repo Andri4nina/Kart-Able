@@ -39,7 +39,9 @@ function tint(object, color) {
   })
 }
 
-function prepareModel(scene, asset) {
+// Modèle normalisé, orienté et teinté, découpé en pièces { geometry, material, matrix } (aussi
+// utilisé par l'aperçu du guide des objets, ItemShowcase).
+export function prepareModel(scene, asset) {
   const object = clone(scene)
   object.updateMatrixWorld(true)
   box.setFromObject(object)
