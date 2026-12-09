@@ -19,6 +19,8 @@ export function MenuStepper({ step }) {
   const garage = useGarageStore((state) => state.open)
   const flow = getMenuFlow(playType, usesTracks, garage)
   const current = flow.indexOf(step)
+  // Écran hors parcours (guide des objets) : pas de fil d'étapes.
+  if (current < 0) return null
 
   return (
     <ol aria-label={t('nav.steps.label')} className="hidden items-center gap-1.5 lg:flex">

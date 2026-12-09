@@ -4,6 +4,7 @@ import { useRaceStore } from '../../stores/raceStore'
 import { useSessionStore } from '../../stores/sessionStore'
 import { useTelemetryStore } from '../../stores/telemetryStore'
 import { tickNetRace } from '../../net/netRace'
+import { announceGridReady, resetNetStart, tickNetStart } from '../../net/netStart'
 import { publishRace } from './racePublish'
 import { createRaceWorld, stepRaceWorld } from './raceWorld'
 
@@ -23,6 +24,7 @@ export function startRace(match) {
   // Réseau local : même graine sur toutes les machines (feux, cases à objets).
   const seed = match.net ? match.seed : Math.floor(Math.random() * 2 ** 31)
   world = createRaceWorld(match, seed, (racer) => devices[racer.deviceId] ?? null)
+  resetNetStart(world)
   detachControls = attachDriveControls()
   publishRace(world)
   return world
@@ -56,9 +58,15 @@ export function stepRace(delta) {
     return
   }
   pollDriveControls()
+  tickNetStart(world, delta)
   stepRaceWorld(world, delta, readPlayerControls)
   tickNetRace(world, delta)
   publishRace(world)
+}
+
+// Réseau : circuit affiché et chargé sur cette machine (components3d/Systems/RaceSystem).
+export function markRaceReady() {
+  if (world?.waiting) announceGridReady(world)
 }
 
 // Tests : un pilote automatique conduit le kart d'un joueur (bot driver).

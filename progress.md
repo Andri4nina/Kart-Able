@@ -681,3 +681,20 @@ Branches `feat/andri4nina/canyon-formula-voice` et `feat/andri4nina/render-nom-g
 - Test de physique dans le navigateur : 25 m/s à l'entrée, 10 m/s stable avec et sans accélérateur durant le drift, reprise à 10,13 m/s après la sortie.
 - `npm run build`, `npm run lint` et `npm run check:rules` passent.
 - `npm run check` reste bloqué par 17 écarts de clés entre `en.json` et `fr.json` (traductions de véhicules/objets, sans lien avec ce changement).
+
+## 2026-12-09 — Phase 3I : synchronisation réseau, guide des objets
+
+Branche `feat/andri4nina/sync-reseau-objets`. Fiches : docs/elements/net-sync.md, docs/elements/item-guide.md.
+
+### Fait
+- Départ commun en réseau : attente de toutes les machines sur la grille (`netStart.js`).
+- Objets partagés en réseau :
+  - chaque machine décide pour ses karts, gestes et touches rejoués partout (`itemEvents.js`) ;
+  - cases dorées identiques partout.
+- Vote du circuit en réseau : tous les joueurs votent, l'hôte attend tout le monde (`netVote.js`).
+- Guide des objets dans le menu principal.
+- Correction i18n : noms de véhicules de l'équipe rangés sous `vehicles` en anglais.
+
+### TODO
+- Tester à deux machines réelles : départ, tirs des pilotes ordinateur sur l'invité, vote.
+- `clashItems` (objets entre eux) reste local à chaque machine.
