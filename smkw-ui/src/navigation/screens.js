@@ -33,7 +33,7 @@ export const SCREEN_META = Object.freeze({
   [SCREENS.ONLINE_SETUP]: { camera: 'menuWide', step: 'connection' },
   [SCREENS.LOBBY]: { camera: 'lobby', step: 'lobby' },
   [SCREENS.GAME]: { camera: 'game', step: null },
-  [SCREENS.ITEM_GUIDE]: { camera: 'menuWide', step: null },
+  [SCREENS.ITEM_GUIDE]: { camera: 'itemShowcase', step: null },
 })
 
 // Parcours affichés par le stepper, selon le type de partie. L'étape « circuits » n'existe que
