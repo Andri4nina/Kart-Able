@@ -56,7 +56,9 @@
     "garage": "Garazy",
     "garageHint": "Amboary ny kart-nao",
     "settings": "Fikirana",
-    "settingsHint": "Fiteny, sary, feo, fanaraha-maso"
+    "settingsHint": "Fiteny, sary, feo, fanaraha-maso",
+    "items": "Fitaovana",
+    "itemsHint": "Ny fitaovana rehetra sy ny vokany"
   },
   "nav": {
     "steps": {
@@ -695,41 +697,53 @@
       "finalLap": "Fihodinana farany!",
       "wrongWay": "Diso lalana",
       "falseStart": "Niainga aloha loatra"
-    }
+    },
+    "waitingPlayers": "Miandry ny mpilalao hafa…"
   },
   "items": {
     "nitro": {
-      "name": "Nitro"
+      "name": "Nitro",
+      "description": "Hafainganana tampoka."
     },
     "tripleNitro": {
-      "name": "Nitro telo"
+      "name": "Nitro telo",
+      "description": "Hafainganana in-telo, amin’izay tianao."
     },
     "oilSlick": {
-      "name": "Menaka mandriaka"
+      "name": "Menaka mandriaka",
+      "description": "Menaka apetraka eny an-dalana : mihodinkodina ny kart voalohany mandalo eo."
     },
     "shockOrb": {
-      "name": "Baolina mamely"
+      "name": "Baolina mamely",
+      "description": "Manaraka ny lalana ary mitsatoka amin’ny kart eo alohanao."
     },
     "bubble": {
-      "name": "Bobongà"
+      "name": "Bobongà",
+      "description": "Bobongà mitroka ny kapoka manaraka."
     },
     "goldNitro": {
-      "name": "Nitro volamena"
+      "name": "Nitro volamena",
+      "description": "Mandritra ny segondra vitsivitsy, manome hafainganana ny tsindry tsirairay."
     },
     "fakeBox": {
-      "name": "Boaty sandoka"
+      "name": "Boaty sandoka",
+      "description": "Toy ny boaty fitaovana, nefa mampihodinkodina izay mikasika azy."
     },
     "bounceOrb": {
-      "name": "Baolina mitsambikina"
+      "name": "Baolina mitsambikina",
+      "description": "Mandeha mahitsy ary mitsambikina amin’ny sisin-dalana."
     },
     "comet": {
-      "name": "Kometa"
+      "name": "Kometa",
+      "description": "Manidina ambonin’ny hazakazaka mankany amin’ny voalohany ary mipoaka aminy sy ireo akaiky azy."
     },
     "overdrive": {
-      "name": "Hery tafahoatra"
+      "name": "Hery tafahoatra",
+      "description": "Tsy azo kapohina ary haingana kokoa vetivety ; mamadika ny kart kasihinao."
     },
     "storm": {
-      "name": "Tafio-drivotra"
+      "name": "Tafio-drivotra",
+      "description": "Mihodinkodina ary mihakely vetivety ny mpifaninana aminao rehetra."
     }
   },
   "results": {
@@ -749,7 +763,8 @@
     "voted": "nifidy",
     "choosing": "misafidy",
     "elected": "Lalana voafidy",
-    "votes": "Vato {{count}}"
+    "votes": "Vato {{count}}",
+    "waitingOthers": "Lasa ny latsabato : miandry ny mpilalao hafa…"
   },
   "pause": {
     "title": "Fiatoana",
@@ -889,5 +904,16 @@
   "playerName": {
     "label": "Ny anaranao",
     "placeholder": "Anarana hitan’ny hafa"
+  },
+  "itemGuide": {
+    "title": "Fitaovana",
+    "subtitle": "Izay rehetra hitanao ao anaty boaty, sy ny fomba fampiasana azy.",
+    "boxes": "Mandehana amin’ny boaty fitaovana mba hahazoana iray kisendrasendra ; arakaraka ny halavitrao amin’ny voalohany no tsara kokoa izy. Ny boaty volamena dia manome fitaovana matanjaka kokoa. Ny boaty sandoka kosa mampihodinkodina.",
+    "charges": "Ampiasaina {{count}} indray",
+    "use": {
+      "press": "Tsindrio ny Fitaovana hampiasana azy",
+      "drop": "Tazony ny Fitaovana : mijanona ao aorianao izy ary miaro anao ; avelao hametrahana azy",
+      "throw": "Tazony ny Fitaovana hitazomana azy ao aorianao ; avelao hitifirana eo aloha, na mandritra ny frein hitifirana any aoriana"
+    }
   }
 }

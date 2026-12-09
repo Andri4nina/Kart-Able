@@ -33,7 +33,9 @@ export function createRaceWorld(match, seed, resolveDevice) {
     seed,
     random,
     dt: 0,
-    items: createItemState(geometry, random),
+    items: createItemState(geometry, seed),
+    // Réseau : gestes des objets de nos karts à annoncer (game/items/itemEvents.js).
+    netEvents: match.net ? [] : null,
     karts,
     humans: karts.filter((kart) => !kart.isBot && !kart.remote),
     kartsById: new Map(karts.map((kart) => [kart.id, kart])),
@@ -42,6 +44,9 @@ export function createRaceWorld(match, seed, resolveDevice) {
     time: 0,
     raceTime: 0,
     phase: RACE_PHASES.COUNTDOWN,
+    // Réseau : la course attend sur la grille que toutes les machines soient prêtes
+    // (net/netStart.js) ; le temps ne s'écoule pas avant.
+    waiting: Boolean(match.net),
     finishCount: 0,
     resultsAt: null,
   }
@@ -60,6 +65,7 @@ function updateEnd(world) {
 // Une frame de `delta` secondes, découpée en pas fixes. `readControls(kart, out)` lit les
 // commandes d'un joueur.
 export function stepRaceWorld(world, delta, readControls) {
+  if (world.waiting) return
   world.time += delta
   world.dt = delta
   world.raceTime = world.time - world.start.goAt

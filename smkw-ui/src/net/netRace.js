@@ -5,7 +5,7 @@ import { sendRelay } from './lanSession'
 // karts « distants » (game/race/remoteKart.js les fait glisser vers la dernière position reçue).
 // Format compact : un tableau par kart (FIELDS).
 const SEND_INTERVAL = 0.05
-const FIELDS = ['x', 'y', 'z', 'yaw', 'vx', 'vz', 'vy', 'speed', 'driftDir', 'driftTier', 'boost', 'hop', 'gliding', 'trick', 'trickStyle', 'spin', 'shield', 'sinking', 'lap', 'nextGate', 'finished', 'finishTime']
+const FIELDS = ['x', 'y', 'z', 'yaw', 'vx', 'vz', 'vy', 'speed', 'driftDir', 'driftTier', 'boost', 'hop', 'gliding', 'trick', 'trickStyle', 'spin', 'shield', 'overdrive', 'shrink', 'sinking', 'lap', 'nextGate', 'finished', 'finishTime']
 const BOOST_SOURCES = ['miniTurbo1', 'miniTurbo2', 'start', 'item', 'pad', 'trick', 'draft']
 let elapsed = 0
 
@@ -17,6 +17,8 @@ function encode(kart) {
     boost: kart.boost > 0 ? BOOST_SOURCES.indexOf(kart.boostSource) + 1 : 0,
     gliding: kart.gliding ? 1 : 0,
     shield: kart.shield > 0 ? 1 : 0,
+    overdrive: kart.overdrive > 0 ? kart.overdrive : 0,
+    shrink: kart.shrink > 0 ? kart.shrink : 0,
     lap: kart.progress.lap,
     nextGate: kart.progress.nextGate,
     finished: kart.finished ? 1 : 0,
@@ -27,6 +29,11 @@ function encode(kart) {
 
 export function tickNetRace(world, delta) {
   if (!world.net) return
+  // Gestes des objets : envoyés tout de suite (game/items/itemEvents.js).
+  if (world.netEvents?.length) {
+    sendRelay({ kind: 'items', e: world.netEvents.slice() })
+    world.netEvents.length = 0
+  }
   elapsed += delta
   if (elapsed < SEND_INTERVAL) return
   elapsed = 0
