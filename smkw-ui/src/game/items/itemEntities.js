@@ -1,4 +1,5 @@
 import { clashItems, placeHeld } from './itemClashes'
+import { emitHit, entryKey } from './itemEvents'
 import { hitKart } from './kartHit'
 import { stepProjectile } from './projectileMotion'
 
@@ -9,14 +10,20 @@ const HAZARD_POOL = 48
 const PROJECTILE_POOL = 24
 const OWNER_GRACE = 0.6 // s pendant lesquelles un objet lancé ignore son lanceur
 
-const hazardEntry = () => ({ itemId: null, x: 0, z: 0, ttl: 0, age: 0, radius: 1, owner: null, held: null })
-const projectileEntry = () => ({ itemId: null, mode: null, x: 0, y: 0, z: 0, vx: 0, vz: 0, distance: 0, race: 0, lateral: 0, speed: 0, ttl: 0, age: 0, radius: 1, owner: null, held: null, target: null, trackIndex: 0, trackDistance: 0, offRoad: false, bounces: 0 })
+const hazardEntry = () => ({ key: null, itemId: null, x: 0, z: 0, ttl: 0, age: 0, radius: 1, owner: null, held: null })
+const projectileEntry = () => ({ key: null, itemId: null, mode: null, x: 0, y: 0, z: 0, vx: 0, vz: 0, distance: 0, race: 0, lateral: 0, speed: 0, ttl: 0, age: 0, radius: 1, owner: null, held: null, target: null, trackIndex: 0, trackDistance: 0, offRoad: false, bounces: 0 })
 
 export function createItemEntities() {
   return {
     hazards: Array.from({ length: HAZARD_POOL }, hazardEntry),
     projectiles: Array.from({ length: PROJECTILE_POOL }, projectileEntry),
   }
+}
+
+// Clé de l'objet, la même sur toutes les machines (itemEvents.js).
+function nextKey(kart) {
+  kart.itemSerial = (kart.itemSerial ?? 0) + 1
+  return entryKey(kart.id, kart.itemSerial)
 }
 
 // Plus ancienne entrée si la réserve est pleine (jamais un objet tenu).
@@ -33,7 +40,7 @@ function freeSlot(pool) {
 export function holdItem(world, item, kart) {
   const pool = item.kind === 'trap' ? world.items.hazards : world.items.projectiles
   const entry = freeSlot(pool)
-  Object.assign(entry, { itemId: item.id, mode: item.mode ?? null, ttl: Infinity, age: 0, radius: item.radius, owner: kart.id, held: kart.id, y: 0 })
+  Object.assign(entry, { key: nextKey(kart), itemId: item.id, mode: item.mode ?? null, ttl: Infinity, age: 0, radius: item.radius, owner: kart.id, held: kart.id, y: 0 })
   kart.trailing = entry
   placeHeld(entry, kart)
   return true
@@ -41,15 +48,16 @@ export function holdItem(world, item, kart) {
 
 export function spawnProjectile(world, item, kart) {
   const entry = freeSlot(world.items.projectiles)
-  Object.assign(entry, { itemId: item.id, mode: item.mode, ttl: item.lifetime, age: 0, radius: item.radius, owner: kart.id, held: null, y: 0, x: kart.x, z: kart.z })
+  Object.assign(entry, { key: nextKey(kart), itemId: item.id, mode: item.mode, ttl: item.lifetime, age: 0, radius: item.radius, owner: kart.id, held: null, y: 0, x: kart.x, z: kart.z })
   return entry
 }
 
-// Premier kart touché par l'entrée (cercle de rayon `radius` + gabarit du kart).
+// Premier kart touché par l'entrée (cercle de rayon `radius` + gabarit du kart). Les karts d'une
+// autre machine sont ignorés : elle annonce elle-même leurs touches (itemEvents.js).
 function findVictim(world, entry) {
   const reach = entry.radius + 0.7
   for (const kart of world.karts) {
-    if (kart.sinking > 0 || kart.finished) continue
+    if (kart.remote || kart.sinking > 0 || kart.finished) continue
     if (kart.id === entry.owner && (entry.held || entry.age < OWNER_GRACE)) continue
     const dx = kart.x - entry.x
     const dz = kart.z - entry.z
@@ -87,6 +95,7 @@ export function updateItemEntities(world, dt) {
       const victim = findVictim(world, entry)
       if (victim) {
         hitKart(victim)
+        emitHit(world, entry)
         expire(world, entry)
       }
     }

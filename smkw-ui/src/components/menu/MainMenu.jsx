@@ -1,4 +1,4 @@
-import { Play, Warehouse } from 'lucide-react'
+import { Package, Play, Warehouse } from 'lucide-react'
 import { motion } from 'motion/react'
 import { fadeIn, screenVariants, slideInItem, staggerList, titleVariants } from '../../animations/variants'
 import { BRAND } from '../../config/gameConfig'
@@ -61,6 +61,15 @@ export function MainMenu() {
               label={t('mainMenu.garage')}
               description={t('mainMenu.garageHint')}
               onClick={openGarage}
+            />
+          </motion.div>
+          <motion.div variants={slideInItem}>
+            <MenuButton
+              id="items-btn"
+              icon={Package}
+              label={t('mainMenu.items')}
+              description={t('mainMenu.itemsHint')}
+              onClick={() => navigate(SCREENS.ITEM_GUIDE)}
             />
           </motion.div>
           <motion.div variants={slideInItem}>

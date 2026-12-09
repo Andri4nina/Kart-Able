@@ -3,6 +3,7 @@ import { SCREENS } from '../../navigation/screens'
 import { selectCurrentScreen, useNavigationStore } from '../../stores/navigationStore'
 import { CharacterSelect } from '../menu/CharacterSelect'
 import { GameModeMenu } from '../menu/GameModeMenu'
+import { ItemGuide } from '../menu/ItemGuide'
 import { Lobby } from '../menu/Lobby'
 import { LocalMultiplayer } from '../menu/LocalMultiplayer'
 import { MainMenu } from '../menu/MainMenu'
@@ -29,6 +30,7 @@ const SCREEN_COMPONENTS = {
   [SCREENS.ONLINE_SETUP]: OnlineMultiplayer,
   [SCREENS.LOBBY]: Lobby,
   [SCREENS.GAME]: GameScreen,
+  [SCREENS.ITEM_GUIDE]: ItemGuide,
 }
 
 // Calque DOM au-dessus du Canvas. Il laisse passer le pointeur vers la scène :

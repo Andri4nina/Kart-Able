@@ -14,6 +14,7 @@ export const SCREENS = Object.freeze({
   ONLINE_SETUP: 'onlineSetup',
   LOBBY: 'lobby',
   GAME: 'game',
+  ITEM_GUIDE: 'itemGuide',
 })
 
 // camera : plan caméra de la scène décorative (voir components3d/Camera/cameraBehaviors.js)
@@ -32,6 +33,7 @@ export const SCREEN_META = Object.freeze({
   [SCREENS.ONLINE_SETUP]: { camera: 'menuWide', step: 'connection' },
   [SCREENS.LOBBY]: { camera: 'lobby', step: 'lobby' },
   [SCREENS.GAME]: { camera: 'game', step: null },
+  [SCREENS.ITEM_GUIDE]: { camera: 'menuWide', step: null },
 })
 
 // Parcours affichés par le stepper, selon le type de partie. L'étape « circuits » n'existe que
