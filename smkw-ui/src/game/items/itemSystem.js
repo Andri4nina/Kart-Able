@@ -3,15 +3,23 @@ import { activateItem, releaseHeld } from './itemBehaviors'
 import { updateKartContacts } from './itemContacts'
 import { createItemEntities, removeItemEntity, updateItemEntities } from './itemEntities'
 import { placeItemBoxes } from './itemPlacement'
+import { emitDrop, emitRelease, emitUse } from './itemEvents'
 import { canReceiveItem, clearItem, consumeCharge, giveItem, rollItem } from './itemRules'
 
 // Gestionnaire des objets d'une course (calcul pur, un pas fixe à la fois) : cases à objets
 // (ramassage, réapparition, cases dorées au hasard), roulette à durée aléatoire, inventaire, activation, objets posés et projectiles.
 // Indépendant du rendu : la scène et le HUD lisent `world.items` et l'état des karts.
 
-export function createItemState(geometry, random) {
+// Case dorée ou non : tirage fixé par la graine de la course, la case et son n-ième retour
+// (identique sur toutes les machines d'une partie en réseau).
+function boxLuck(seed, index, cycle) {
+  const s = Math.sin(seed * 0.0013 + index * 12.9898 + cycle * 78.233) * 43758.5453
+  return s - Math.floor(s) < ITEM_BOXES.luckyChance
+}
+
+export function createItemState(geometry, seed) {
   const boxes = placeItemBoxes(geometry.track, geometry.path, geometry.island)
-  for (const box of boxes) box.lucky = random() < ITEM_BOXES.luckyChance
+  boxes.forEach((box, index) => Object.assign(box, { index, cycle: 0, lucky: boxLuck(seed, index, 0) }))
   return { boxes, rareUntil: {}, ...createItemEntities() }
 }
 
@@ -35,7 +43,8 @@ function updateBoxes(world, dt) {
       box.timer -= dt
       if (box.timer <= 0) {
         box.active = true
-        box.lucky = world.random() < ITEM_BOXES.luckyChance
+        box.cycle += 1
+        box.lucky = boxLuck(world.seed, box.index, box.cycle)
       }
       continue
     }
@@ -46,8 +55,9 @@ function updateBoxes(world, dt) {
       if (dx * dx + dz * dz > reach * reach) continue
       box.active = false
       box.timer = ITEM_BOXES.respawn
-      // Case cassée même les mains pleines ; l'objet seulement si l'emplacement est libre.
-      if (canReceiveItem(kart)) startRoll(world, kart, box.lucky)
+      // Case cassée même les mains pleines ; l'objet seulement si l'emplacement est libre. Un
+      // kart d'une autre machine tire son objet chez elle.
+      if (!kart.remote && canReceiveItem(kart)) startRoll(world, kart, box.lucky)
       break
     }
   }
@@ -66,6 +76,8 @@ function updateTimers(kart, dt) {
 
 function updateKartItem(world, kart, dt) {
   updateTimers(kart, dt)
+  // Kart d'une autre machine : ses gestes arrivent par le réseau (itemEvents.js).
+  if (kart.remote) return
   if (kart.itemRoll > 0) {
     kart.itemRoll -= dt
     if (kart.itemRoll <= 0) {
@@ -79,9 +91,19 @@ function updateKartItem(world, kart, dt) {
   const pressed = kart.controls.item && !kart.itemHeld
   const released = !kart.controls.item && kart.itemHeld
   kart.itemHeld = kart.controls.item
-  if (kart.trailing && (kart.spin > 0 || kart.sinking > 0)) removeItemEntity(world, kart.trailing)
-  else if (kart.trailing && released) releaseHeld(world, kart)
-  else if (pressed && kart.item && activateItem(world, kart, kart.item)) consumeCharge(kart)
+  if (kart.trailing && (kart.spin > 0 || kart.sinking > 0)) {
+    removeItemEntity(world, kart.trailing)
+    emitDrop(world, kart)
+  } else if (kart.trailing && released) {
+    const entry = kart.trailing
+    releaseHeld(world, kart)
+    emitRelease(world, kart, entry)
+  } else if (pressed && kart.item) {
+    const itemId = kart.item
+    const used = activateItem(world, kart, itemId)
+    emitUse(world, kart, itemId)
+    if (used) consumeCharge(kart)
+  }
 }
 
 export function updateItems(world, dt) {

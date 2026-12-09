@@ -2,6 +2,7 @@ import { RACE, TRACK_VOTE } from '../config/race'
 import { INPUT_ACTIONS } from '../input/actions'
 import { usePauseStore } from '../stores/pauseStore'
 import { shareMatch } from '../net/netMatch'
+import { castNetVotes, closeNetVote, getRemoteVotes, hasAllRemoteVotes, openNetVote, revealNetVote } from '../net/netVote'
 import { useRaceFlowStore } from '../stores/raceFlowStore'
 import { useRaceStore } from '../stores/raceStore'
 import { useSessionStore } from '../stores/sessionStore'
@@ -39,10 +40,23 @@ function resultsReady() {
   return Boolean(world && world.resultsAt !== null && world.time - world.resultsAt >= RACE.resultsInputDelay)
 }
 
+// Réseau : l'hôte ouvre le vote sur toutes les machines et attend les votes de tous
+// (net/netVote.js) ; chaque machine vote pour ses joueurs.
 export function beginTrackVote() {
   const match = useSessionStore.getState().match
-  useRaceFlowStore.getState().set({ step: 'vote', options: getVoteOptions(match), winner: null, counts: {} })
+  useRaceFlowStore.getState().set({ step: 'vote', options: getVoteOptions(match), winner: null, counts: {}, sent: false })
   useTrackVoteStore.getState().begin(match.players)
+  if (match.net?.host) openNetVote((force) => finishTrackVote(force))
+}
+
+const localVotes = () => {
+  const { selections } = useTrackVoteStore.getState()
+  return Object.fromEntries(matchPlayerIds().map((id) => [id, getConfirmedId(selections, id)]).filter(([, vote]) => vote))
+}
+
+// Invité : circuit élu annoncé par l'hôte (il lance ensuite la course).
+export function showVoteReveal(winner, counts) {
+  useRaceFlowStore.getState().set({ step: 'reveal', winner, counts })
 }
 
 // Bouton « Continuer » des résultats : course suivante du programme, sinon le vote.
@@ -63,14 +77,28 @@ export function changeTrack(trackId) {
   return true
 }
 
-// Fin du vote (tout le monde a choisi) : dépouillement, annonce, puis départ.
-export function finishTrackVote() {
+// Fin du vote (tout le monde a choisi) : dépouillement, annonce, puis départ. En réseau, un
+// invité envoie ses votes à l'hôte ; l'hôte attend ceux de tous (ou le délai : `force`).
+export function finishTrackVote(force = false) {
   const flow = useRaceFlowStore.getState()
   if (flow.step !== 'vote') return false
-  const { selections } = useTrackVoteStore.getState()
-  const votes = matchPlayerIds().map((id) => getConfirmedId(selections, id)).filter(Boolean)
+  const match = useSessionStore.getState().match
+  const mine = areAllConfirmed(matchPlayerIds(), useTrackVoteStore.getState().selections)
+  if (isNetGuest()) {
+    if (mine && !flow.sent) castNetVotes(localVotes())
+    flow.set({ sent: mine })
+    return mine
+  }
+  const remoteIds = (match?.remotes ?? []).map((player) => player.id)
+  if (!force && (!mine || !hasAllRemoteVotes(remoteIds))) {
+    flow.set({ sent: mine })
+    return false
+  }
+  closeNetVote()
+  const votes = [...Object.values(localVotes()), ...remoteIds.map((id) => getRemoteVotes()[id]).filter(Boolean)]
   const { winner, counts } = tallyVotes(votes, flow.options, Math.random())
   flow.set({ step: 'reveal', winner, counts })
+  if (match?.net) revealNetVote(winner, counts)
   clearTimeout(revealTimer)
   revealTimer = setTimeout(startVotedRace, TRACK_VOTE.revealMs)
   return true
@@ -87,6 +115,7 @@ export function startVotedRace() {
 
 export function resetRaceFlow() {
   clearTimeout(revealTimer)
+  closeNetVote()
   useRaceFlowStore.getState().reset()
   useTrackVoteStore.getState().reset()
 }

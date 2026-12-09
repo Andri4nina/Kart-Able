@@ -89,9 +89,11 @@ export function publishRace(world) {
   const go = world.phase === RACE_PHASES.RACING && world.raceTime < START_COUNTDOWN.goShown
   const results = world.phase === RACE_PHASES.RESULTS && !race.results
   const standings = standingsChanged(race.standings, world)
-  if (race.phase === world.phase && race.countdown === countdown && race.go === go && !results && !standings) return
+  const waiting = Boolean(world.waiting)
+  if (race.phase === world.phase && race.countdown === countdown && race.go === go && race.waiting === waiting && !results && !standings) return
   race.publish({
     phase: world.phase,
+    waiting,
     countdown,
     go,
     total: world.karts.length,

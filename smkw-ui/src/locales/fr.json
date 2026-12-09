@@ -56,7 +56,9 @@
     "garage": "Garage",
     "garageHint": "Personnalise ton kart",
     "settings": "Paramètres",
-    "settingsHint": "Langue, graphismes, audio, contrôles"
+    "settingsHint": "Langue, graphismes, audio, contrôles",
+    "items": "Objets",
+    "itemsHint": "Tous les objets et leur effet"
   },
   "nav": {
     "steps": {
@@ -696,41 +698,53 @@
       "finalLap": "Dernier tour !",
       "wrongWay": "Sens interdit",
       "falseStart": "Faux départ"
-    }
+    },
+    "waitingPlayers": "En attente des autres joueurs…"
   },
   "items": {
     "nitro": {
-      "name": "Nitro"
+      "name": "Nitro",
+      "description": "Un coup d’accélération immédiat."
     },
     "tripleNitro": {
-      "name": "Triple nitro"
+      "name": "Triple nitro",
+      "description": "Trois coups d’accélération, à utiliser quand tu veux."
     },
     "oilSlick": {
-      "name": "Flaque d'huile"
+      "name": "Flaque d'huile",
+      "description": "Une flaque posée sur la route : le premier kart qui roule dessus part en tête-à-queue."
     },
     "shockOrb": {
-      "name": "Orbe de choc"
+      "name": "Orbe de choc",
+      "description": "Suit la route et fond sur le kart juste devant toi."
     },
     "bubble": {
-      "name": "Bulle"
+      "name": "Bulle",
+      "description": "Une bulle qui absorbe le prochain coup."
     },
     "goldNitro": {
-      "name": "Nitro d'or"
+      "name": "Nitro d'or",
+      "description": "Pendant quelques secondes, chaque appui donne une accélération."
     },
     "fakeBox": {
-      "name": "Fausse case"
+      "name": "Fausse case",
+      "description": "Ressemble à une case à objets, mais fait partir en tête-à-queue celui qui la touche."
     },
     "bounceOrb": {
-      "name": "Orbe rebondissant"
+      "name": "Orbe rebondissant",
+      "description": "File tout droit et rebondit sur les bords de la route."
     },
     "comet": {
-      "name": "Comète"
+      "name": "Comète",
+      "description": "Vole au-dessus de la course jusqu’au premier et explose sur lui et ses voisins."
     },
     "overdrive": {
-      "name": "Surcharge"
+      "name": "Surcharge",
+      "description": "Invincible et plus rapide un moment ; renverse les karts que tu touches."
     },
     "storm": {
-      "name": "Orage"
+      "name": "Orage",
+      "description": "Tous tes adversaires partent en tête-à-queue et rapetissent quelques secondes."
     }
   },
   "results": {
@@ -750,7 +764,8 @@
     "voted": "a voté",
     "choosing": "choisit",
     "elected": "Circuit élu",
-    "votes": "{{count}} voix"
+    "votes": "{{count}} voix",
+    "waitingOthers": "Vote envoyé : en attente des autres joueurs…"
   },
   "pause": {
     "title": "Pause",
@@ -890,5 +905,16 @@
   "playerName": {
     "label": "Ton nom",
     "placeholder": "Nom affiché aux autres"
+  },
+  "itemGuide": {
+    "title": "Objets",
+    "subtitle": "Tout ce que tu peux trouver dans les cases, et comment t’en servir.",
+    "boxes": "Roule dans une case à objets pour en tirer un au hasard ; plus tu es loin du premier, meilleur il est. Une case dorée donne un objet plus puissant. Une fausse case, elle, fait partir en tête-à-queue.",
+    "charges": "{{count}} utilisations",
+    "use": {
+      "press": "Appuie sur Objet pour l’utiliser",
+      "drop": "Maintiens Objet : il reste derrière toi et te protège ; lâche pour le poser",
+      "throw": "Maintiens Objet pour le tenir derrière toi ; lâche pour tirer devant, en freinant pour tirer derrière"
+    }
   }
 }

@@ -56,7 +56,9 @@
     "garage": "Garage",
     "garageHint": "Customize your kart",
     "settings": "Settings",
-    "settingsHint": "Language, graphics, audio, controls"
+    "settingsHint": "Language, graphics, audio, controls",
+    "items": "Items",
+    "itemsHint": "Every item and what it does"
   },
   "nav": {
     "steps": {
@@ -623,6 +625,33 @@
     },
     "flamingo": {
       "name": "Flamingo"
+    },
+    "bolt": {
+      "name": "Bolt"
+    },
+    "buggySport": {
+      "name": "Buggy Sport"
+    },
+    "jeep": {
+      "name": "jeep"
+    },
+    "military": {
+      "name": "millitary"
+    },
+    "motorCycle": {
+      "name": "BRK Bike"
+    },
+    "normal": {
+      "name": "Normal"
+    },
+    "sca_ranto": {
+      "name": "Scaranto"
+    },
+    "vr_bike": {
+      "name": "VR Bike"
+    },
+    "banana": {
+      "name": "Banana"
     }
   },
   "controls": {
@@ -671,65 +700,53 @@
       "finalLap": "Final lap!",
       "wrongWay": "Wrong way",
       "falseStart": "False start"
-    }
+    },
+    "waitingPlayers": "Waiting for the other players…"
   },
   "items": {
     "nitro": {
-      "name": "Nitro"
+      "name": "Nitro",
+      "description": "An instant burst of speed."
     },
     "tripleNitro": {
-      "name": "Triple nitro"
+      "name": "Triple nitro",
+      "description": "Three bursts of speed, whenever you like."
     },
     "oilSlick": {
-      "name": "Oil slick"
+      "name": "Oil slick",
+      "description": "A slick left on the road: the first kart over it spins out."
     },
     "shockOrb": {
-      "name": "Shock orb"
+      "name": "Shock orb",
+      "description": "Follows the road and homes in on the kart just ahead."
     },
     "bubble": {
-      "name": "Bubble"
+      "name": "Bubble",
+      "description": "A bubble that absorbs the next hit."
     },
     "goldNitro": {
-      "name": "Golden nitro"
+      "name": "Golden nitro",
+      "description": "For a few seconds, every press gives a burst of speed."
     },
     "fakeBox": {
-      "name": "Fake box"
+      "name": "Fake box",
+      "description": "Looks like an item box, but spins out whoever touches it."
     },
     "bounceOrb": {
-      "name": "Bounce orb"
+      "name": "Bounce orb",
+      "description": "Flies straight and bounces off the edges of the road."
     },
     "comet": {
-      "name": "Comet"
+      "name": "Comet",
+      "description": "Flies over the race to the leader and blows up on them and anyone close."
     },
     "overdrive": {
-      "name": "Overdrive"
+      "name": "Overdrive",
+      "description": "Invincible and faster for a while; knocks over the karts you touch."
     },
     "storm": {
-      "name": "Storm"
-    },
-    "bolt": {
-      "name": "Bolt"
-    },
-    "buggySport": {
-      "name": "Buggy Sport"
-    },
-    "jeep": {
-      "name": "jeep"
-    },
-    "military": {
-      "name": "millitary"
-    },
-    "motorCycle": {
-      "name": "BRK Bike"
-    },
-    "normal": {
-      "name": "Normal"
-    },
-    "sca_ranto": {
-      "name": "Scaranto"
-    },
-    "vr_bike": {
-      "name": "VR Bike"
+      "name": "Storm",
+      "description": "All your opponents spin out and shrink for a few seconds."
     }
   },
   "results": {
@@ -749,7 +766,8 @@
     "voted": "voted",
     "choosing": "choosing",
     "elected": "Track elected",
-    "votes": "{{count}} votes"
+    "votes": "{{count}} votes",
+    "waitingOthers": "Vote sent: waiting for the other players…"
   },
   "pause": {
     "title": "Pause",
@@ -889,5 +907,16 @@
   "playerName": {
     "label": "Your name",
     "placeholder": "Name shown to others"
+  },
+  "itemGuide": {
+    "title": "Items",
+    "subtitle": "Everything you can find in item boxes, and how to use it.",
+    "boxes": "Drive through an item box to roll one at random; the further behind the leader, the better it is. A golden box gives a stronger item. A fake box spins you out.",
+    "charges": "{{count}} uses",
+    "use": {
+      "press": "Press Item to use it",
+      "drop": "Hold Item: it stays behind you and protects you; release to drop it",
+      "throw": "Hold Item to keep it behind you; release to fire ahead, or while braking to fire backwards"
+    }
   }
 }

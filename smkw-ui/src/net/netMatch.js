@@ -16,7 +16,7 @@ import { sendRelay, setRoomPhase } from './lanSession'
 // Partie en réseau local : la machine hôte compose la partie (joueurs de toutes les machines,
 // numérotés P1..Pn, pilotes ordinateur, programme des circuits) et l'envoie aux autres
 // (`start`) ; chaque machine la « localise » : ses joueurs (avec leurs périphériques) dans
-// `players`, ceux des autres machines dans `remotes`. `net` : { hostId, clientId, host }.
+// `players`, ceux des autres machines dans `remotes`. `net` : { hostId, clientId, host, clients }.
 // Les courses suivantes (programme, vote, changement de circuit) sont aussi décidées par l'hôte.
 const READY = (player) => player.ready && player.characterId && player.vehicleId
 
@@ -43,7 +43,9 @@ export function localizeMatch(base) {
     return { ...player, deviceId: slot?.deviceId ?? null, deviceKind: slot?.deviceKind ?? null }
   })
   const remotes = base.players.filter((player) => player.clientId !== clientId)
-  return Object.freeze({ ...base, players, remotes, net: { hostId: base.net.hostId, clientId, host: clientId === base.net.hostId } })
+  // clients : toutes les machines de la partie (départ commun, net/netStart.js).
+  const clients = [...new Set([base.net.hostId, ...base.players.map((player) => player.clientId)])]
+  return Object.freeze({ ...base, players, remotes, net: { hostId: base.net.hostId, clientId, host: clientId === base.net.hostId, clients } })
 }
 
 // Partie localisée -> partie commune (pour l'envoyer aux autres machines).

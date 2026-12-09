@@ -30,6 +30,8 @@ function VoterChip({ player, voted }) {
 export function TrackVote() {
   const { t } = useTranslation()
   const options = useRaceFlowStore((state) => state.options)
+  // Réseau : nos votes sont faits, on attend ceux des autres machines.
+  const sent = useRaceFlowStore((state) => state.sent)
   const players = useSessionStore((state) => state.match?.players ?? NO_PLAYERS)
   const selections = useTrackVoteStore((state) => state.selections)
 
@@ -41,6 +43,7 @@ export function TrackVote() {
           {t('vote.title')}
         </h2>
         <p className="text-sm text-white/70">{t('vote.subtitle')}</p>
+        {sent ? <p id="vote-waiting" className="text-sm font-bold text-brand-yellow">{t('vote.waitingOthers')}</p> : null}
       </motion.header>
       <SelectionRoster itemIds={options} slots={players} useStore={useTrackVoteStore} unique={false} label={t('vote.title')} className="grid-cols-2 sm:grid-cols-4" renderCard={renderVoteCard} />
       <motion.ul variants={pageItem} className="flex flex-wrap gap-2" aria-label={t('vote.voters')}>

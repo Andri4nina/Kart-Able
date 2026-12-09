@@ -27,6 +27,8 @@ export function stepRemoteKart(world, kart, dt) {
   Object.assign(kart, { vx: net.vx, vz: net.vz, vy: net.vy, speed: net.speed, driftDir: net.driftDir, driftTier: net.driftTier })
   Object.assign(kart, { hop: net.hop, gliding: Boolean(net.gliding), trick: net.trick, trickStyle: net.trickStyle, spin: net.spin, sinking: net.sinking })
   kart.shield = net.shield ? 1 : 0
+  kart.overdrive = net.overdrive ?? 0
+  kart.shrink = net.shrink ?? 0
   kart.boost = net.boostSource ? 0.2 : 0
   kart.boostSource = net.boostSource
   kart.airborne = net.y > 0.3 && (net.gliding || Math.abs(net.vy) > 0.5)
