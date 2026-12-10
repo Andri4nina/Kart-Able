@@ -1,4 +1,4 @@
-﻿import { AdditiveBlending, BoxGeometry, BufferAttribute, CatmullRomCurve3, Color, CylinderGeometry, DoubleSide, MeshBasicMaterial, MeshStandardMaterial, RingGeometry, SphereGeometry, TubeGeometry, Vector3 } from 'three'
+﻿import { AdditiveBlending, BoxGeometry, ExtrudeGeometry, Shape, BufferAttribute, CatmullRomCurve3, Color, CylinderGeometry, DoubleSide, MeshBasicMaterial, MeshStandardMaterial, RingGeometry, SphereGeometry, TubeGeometry, Vector3 } from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
@@ -54,7 +54,15 @@ function prismGlass() {
   return geometry
 }
 
+// Éclair d'échange : zigzag en volume, couché dans le sens du vol (+Z).
+function boltShape() {
+  const shape = new Shape()
+  ;[[0.1, 0.6], [-0.25, 0.02], [0.03, 0.02], [-0.13, -0.6], [0.27, 0.09], [0.02, 0.09], [0.2, 0.6]].forEach(([x, y], i) => (i ? shape.lineTo(x, y) : shape.moveTo(x, y)))
+  return new ExtrudeGeometry(shape, { depth: 0.12, bevelEnabled: false }).center().rotateX(-Math.PI / 2)
+}
+
 export const ITEM_GEOMETRIES = {
+  bolt: boltShape(),
   boxGlass: prismGlass(),
   boxFrame: boxFrame(),
   boxGlyph: questionMark(),
@@ -68,4 +76,5 @@ export const ITEM_MATERIALS = {
   boxGlyph: new MeshBasicMaterial({ color: '#ffffff', toneMapped: false }),
   boxHalo: new MeshBasicMaterial({ color: '#ffffff', blending: AdditiveBlending, transparent: true, opacity: 0.55, depthWrite: false, side: DoubleSide, toneMapped: false }),
   slick: new MeshStandardMaterial({ color: '#15151c', roughness: 0.05, metalness: 0.4 }),
+  bolt: new MeshBasicMaterial({ color: '#b89bff', toneMapped: false }),
 }

@@ -1,12 +1,14 @@
 import { ITEMS } from '../../config/items'
 import { updateTrackIndex } from '../race/trackTracking'
 import { writeTrackPoint } from './itemPlacement'
+import { addBlast } from './itemBlasts'
 import { hitKart } from './kartHit'
 
 // Trajectoires des projectiles (calcul pur, aucune allocation) :
 // - 'straight' : tout droit dans le monde, rebondit sur les bords de la route (marge EDGE) ;
 // - 'homing'   : suit la route ; proche du kart visé (celui de devant au lancer), le rejoint ;
-// - 'leader'   : vole au-dessus de la course jusqu'au premier, puis explose (ITEMS.comet.blast).
+// - 'leader'   : vole haut au-dessus de la course jusqu'au premier, puis explose en champignon :
+//                tous les karts à moins de ITEMS.comet.blast m sont touchés.
 // stepProjectile renvoie false quand le projectile disparaît.
 const EDGE = 2.5
 const MAX_BOUNCES = 8
@@ -63,7 +65,8 @@ function stepAlongRoad(world, entry, dt) {
   entry.distance += entry.speed * dt
   entry.race += entry.speed * dt
   const target = entry.target ? world.kartsById.get(entry.target) : null
-  if (target && !target.finished && target.raceDistance - entry.race < LOCK) {
+  const lock = ITEMS[entry.itemId]?.lock ?? LOCK
+  if (target && !target.finished && target.raceDistance - entry.race < lock) {
     entry.lateral += (target.lateral - entry.lateral) * Math.min(1, 6 * dt)
   } else entry.lateral *= Math.exp(-0.8 * dt)
   writeTrackPoint(world.geometry.path, entry.distance, entry.lateral, point)
@@ -80,9 +83,11 @@ function stepLeader(world, entry, dt) {
   entry.lateral += (leader.lateral - entry.lateral) * Math.min(1, 2 * dt)
   stepAlongRoad(world, entry, dt)
   const gap = leader.raceDistance - entry.race
-  entry.y = Math.min(5, Math.max(0.6, gap / 8))
+  // Haut dans le ciel (traînée visible de loin), puis piqué sur le premier.
+  entry.y = Math.min(16, Math.max(0.6, gap / 4))
   if (gap > 1) return true
   const reach = ITEMS.comet.blast
+  addBlast(world, 'comet', leader.x, leader.z, reach)
   for (const kart of world.karts) {
     if ((kart.x - leader.x) ** 2 + (kart.z - leader.z) ** 2 < reach * reach) hitKart(kart, 1.6)
   }

@@ -1,5 +1,8 @@
 import { clashItems, placeHeld } from './itemClashes'
+import { ITEMS } from '../../config/items'
+import { addBlast, blastKindOf } from './itemBlasts'
 import { emitHit, entryKey } from './itemEvents'
+import { swapOnHit } from './itemSwap'
 import { hitKart } from './kartHit'
 import { stepProjectile } from './projectileMotion'
 
@@ -94,8 +97,14 @@ export function updateItemEntities(world, dt) {
       if (entry.held) placeHeld(entry, world.kartsById.get(entry.held))
       const victim = findVictim(world, entry)
       if (victim) {
-        hitKart(victim)
-        emitHit(world, entry)
+        // Éclair d'échange : la victime prend la place du lanceur (bulle et surcharge protègent).
+        let swap = null
+        if (ITEMS[entry.itemId]?.swap) {
+          if (victim.shield > 0) victim.shield = 0
+          else if (victim.overdrive <= 0) swap = swapOnHit(world, victim, world.kartsById.get(entry.owner))
+        } else hitKart(victim)
+        addBlast(world, blastKindOf(entry.itemId), entry.x, entry.z)
+        emitHit(world, entry, swap)
         expire(world, entry)
       }
     }

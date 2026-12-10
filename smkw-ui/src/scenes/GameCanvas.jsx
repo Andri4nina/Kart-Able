@@ -4,6 +4,7 @@ import { Suspense, useState } from 'react'
 import { CameraRig } from '../components3d/Camera/CameraRig'
 import { SplitScreenRenderer } from '../components3d/Camera/SplitScreenRenderer'
 import { PortraitStudio } from '../components3d/Characters/PortraitStudio'
+import { ItemPortraitStudio } from '../components3d/Items/ItemPortraitStudio'
 import { TrackAssetsPreload } from '../components3d/Track/TrackAssetsPreload'
 import { RaceSystem } from '../components3d/Systems/RaceSystem'
 import { TestBridge } from '../components3d/Systems/TestBridge'
@@ -37,6 +38,7 @@ export function GameCanvas() {
       <CameraRig />
       <SplitScreenRenderer />
       <PortraitStudio />
+      <ItemPortraitStudio />
       <TrackAssetsPreload />
       <RaceSystem />
       {TEST_HOOKS_ENABLED ? <TestBridge /> : null}

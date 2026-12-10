@@ -42,6 +42,7 @@ const MATERIAL = {
   star: new MeshStandardMaterial({ color: '#ffd23f', emissive: '#ffb000', emissiveIntensity: 0.9, roughness: 0.3, metalness: 0.4 }),
   cloud: new MeshStandardMaterial({ color: '#5c6577', roughness: 0.9 }),
   bolt: new MeshStandardMaterial({ color: '#fff27a', emissive: '#ffe600', emissiveIntensity: 1.8 }),
+  swap: new MeshStandardMaterial({ color: '#d6c8ff', emissive: '#8f6bff', emissiveIntensity: 1.6 }),
 }
 
 // Bidon de nitro : corps, buse en bas, flamme (animée) ; posé à plat, buse vers l'arrière.
@@ -61,6 +62,12 @@ const FAKE_BOX = [
   { geometry: ITEM_GEOMETRIES.boxGlyph, material: ITEM_MATERIALS.boxGlyph, rotation: [0, 0, Math.PI], scale: 1.6 },
 ]
 
+// Mèche allumée de la fusée tête chercheuse (ajoutée à son modèle GLB dans l'aperçu).
+export const FUSE_SPARK = [
+  { geometry: GEOMETRY.flame, material: MATERIAL.flame, position: [0, 0.15, -0.95], rotation: [-Math.PI / 2, 0, 0], scale: 0.7, role: 'flame' },
+  { geometry: GEOMETRY.puff, material: MATERIAL.flame, position: [0, 0.15, -0.8], scale: 0.25, role: 'flicker' },
+]
+
 export const SHOWCASE_SHAPES = Object.freeze({
   nitro: canister(MATERIAL.nitro),
   tripleNitro: [...canister(MATERIAL.nitro, [-0.62, 0, 0]), ...canister(MATERIAL.nitro, [0, 0.12, 0.1]), ...canister(MATERIAL.nitro, [0.62, 0, 0])],
@@ -69,6 +76,10 @@ export const SHOWCASE_SHAPES = Object.freeze({
   fakeBox: FAKE_BOX,
   bubble: [{ geometry: GEOMETRY.sphere, material: MATERIAL.bubble, role: 'pulse' }],
   overdrive: [{ geometry: GEOMETRY.star, material: MATERIAL.star, role: 'pulse' }],
+  swapBolt: [
+    { geometry: GEOMETRY.bolt, material: MATERIAL.swap, scale: 1.4, role: 'pulse' },
+    { geometry: GEOMETRY.bolt, material: MATERIAL.swap, position: [0.5, 0, -0.2], rotation: [0, 0, Math.PI], scale: 0.8, role: 'flicker' },
+  ],
   storm: [
     { geometry: GEOMETRY.puff, material: MATERIAL.cloud, position: [-0.38, 0.35, 0] },
     { geometry: GEOMETRY.puff, material: MATERIAL.cloud, position: [0.05, 0.5, 0.05], scale: 1.25 },
