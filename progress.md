@@ -698,3 +698,18 @@ Branche `feat/andri4nina/sync-reseau-objets`. Fiches : docs/elements/net-sync.md
 ### TODO
 - Tester à deux machines réelles : départ, tirs des pilotes ordinateur sur l'invité, vote.
 - `clashItems` (objets entre eux) reste local à chaque machine.
+
+## 2026-12-10 — Phase 3I (suite) : effets des objets
+
+Branche `feat/andri4nina/objets-effets`. Fiche : docs/elements/item-effects.md.
+
+### Fait
+- Fusée tête chercheuse (ex-orbe de choc) : mèche, fumée, explosion, secousse.
+- Comète : traînée dans le ciel, champignon, zone de 14 m, secousse.
+- Nouvel objet : éclair d'échange (échange de places, aussi en réseau).
+- Équilibrage : jamais d'accélération pour le premier.
+- Vignettes 3D des objets dans le HUD.
+- Démonstration en course de chaque objet dans le guide.
+
+### TODO
+- Regarder les explosions en vraie course (le panneau de test ne redessine pas en direct) et tester l'échange de places à deux machines.

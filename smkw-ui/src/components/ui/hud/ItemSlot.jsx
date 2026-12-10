@@ -2,15 +2,24 @@ import { Dices, Package, Sparkles } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { createElement } from 'react'
 import { useTranslation } from '../../../i18n/useTranslation'
+import { useItemPortraitStore } from '../../../stores/itemPortraitStore'
 import { useRaceStore } from '../../../stores/raceStore'
 import { ITEM_ICONS } from './itemIcons'
 import { useItemRoulette } from './useItemRoulette'
 
-// Emplacement d'objet d'un joueur : vide, roulette à suspense (les icônes défilent puis
+// Emplacement d'objet d'un joueur : vide, roulette à suspense (les objets défilent puis
 // ralentissent jusqu'au résultat, useItemRoulette), puis l'objet révélé (apparition et éclair)
-// avec ses charges. Case dorée : cadre doré et étincelle. Lu dans raceStore (publié seulement
+// avec ses charges. Chaque objet s'affiche par sa vignette 3D (stores/itemPortraitStore.js). Case dorée : cadre doré et étincelle. Lu dans raceStore (publié seulement
 // quand il change). Tailles par requêtes de conteneur : suit la taille de la case du joueur.
 const ICON_CLASS = 'size-5 skew-x-12 @md:size-8'
+const IMAGE_CLASS = 'size-9 skew-x-12 object-contain drop-shadow-[0_2px_0_rgb(0_0_0/0.5)] @md:size-14 @3xl:size-[4.5rem]'
+
+// Vignette 3D de l'objet (ItemPortraitStudio), sinon son icône.
+function ItemVisual({ itemId, color, portraits }) {
+  const url = portraits[itemId]
+  if (url) return <img src={url} alt="" aria-hidden="true" draggable={false} className={IMAGE_CLASS} />
+  return createElement(ITEM_ICONS[itemId] ?? Dices, { 'aria-hidden': true, className: `${ICON_CLASS} ${color}`, strokeWidth: 2.25 })
+}
 
 function frameClass(lucky, filled) {
   if (lucky) return 'border-solid border-brand-yellow bg-brand-yellow/20'
@@ -27,18 +36,19 @@ export function ItemSlot({ playerId }) {
   const label = rolling ? t('hud.itemRolling') : itemId ? t(`items.${itemId}.name`) : t('hud.noItem')
   const filled = rolling || itemId
   const color = lucky ? 'text-brand-yellow' : filled ? 'text-white' : 'text-white/40'
+  const portraits = useItemPortraitStore((state) => state.portraits)
 
   let content = createElement(Package, { 'aria-hidden': true, className: `${ICON_CLASS} ${color}`, strokeWidth: 2.25 })
   if (rolling) {
     content = (
       <motion.span key={roulette.step} className="flex" initial={{ y: -8, opacity: 0.3 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.06 }}>
-        {createElement(ITEM_ICONS[roulette.id] ?? Dices, { 'aria-hidden': true, className: `${ICON_CLASS} ${color}`, strokeWidth: 2.25 })}
+        <ItemVisual itemId={roulette.id} color={color} portraits={portraits} />
       </motion.span>
     )
   } else if (itemId) {
     content = (
       <motion.span key={itemId} className="flex" initial={{ scale: 1.7 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 420, damping: 14 }}>
-        {createElement(ITEM_ICONS[itemId], { 'aria-hidden': true, className: `${ICON_CLASS} ${color}`, strokeWidth: 2.25 })}
+        <ItemVisual itemId={itemId} color={color} portraits={portraits} />
       </motion.span>
     )
   }
