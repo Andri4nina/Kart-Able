@@ -1,3 +1,6 @@
+import { buildResults } from '../game/race/racePublish'
+import { RACE_PHASES } from '../game/race/raceWorld'
+import { useRaceStore } from '../stores/raceStore'
 import { sendRelay } from './lanSession'
 
 // Course en réseau local : chaque machine envoie 20 fois par seconde l'état des karts qu'elle
@@ -29,6 +32,11 @@ function encode(kart) {
 
 export function tickNetRace(world, delta) {
   if (!world.net) return
+  // Hôte : classement final de référence, le même pour toutes les machines (points identiques).
+  if (world.net.host && world.phase === RACE_PHASES.RESULTS && !world.resultsShared) {
+    world.resultsShared = true
+    sendRelay({ kind: 'results', seed: world.seed, results: buildResults(world) })
+  }
   // Gestes des objets : envoyés tout de suite (game/items/itemEvents.js).
   if (world.netEvents?.length) {
     sendRelay({ kind: 'items', e: world.netEvents.slice() })
@@ -40,6 +48,13 @@ export function tickNetRace(world, delta) {
   const karts = []
   for (const kart of world.karts) if (!kart.remote) karts.push(encode(kart))
   if (karts.length) sendRelay({ kind: 'karts', t: round(world.raceTime), k: karts })
+}
+
+// Invité : classement final envoyé par l'hôte ; il remplace celui calculé ici.
+export function applyHostResults(world, data) {
+  if (!world || data?.seed !== world.seed || !Array.isArray(data.results)) return
+  world.hostResults = data.results
+  useRaceStore.getState().publish({ results: data.results })
 }
 
 // État reçu d'une autre machine : rangé dans kart.net (appliqué pas à pas par remoteKart.js).

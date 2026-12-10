@@ -10,11 +10,12 @@ Toutes les machines d'une partie doivent vivre la même course.
 - **Départ commun** : chaque course attend sur la grille que toutes les machines aient chargé le circuit (message `grid`). L'hôte allume ensuite les feux partout (`go`). L'écran affiche « En attente des autres joueurs ». Délais de secours : l'hôte part sans les retardataires après 30 s, et un invité part seul après 45 s si l'hôte ne répond plus.
 - **Objets** : chaque machine décide pour ses karts (ses joueurs ; l'hôte aussi les pilotes ordinateur). Elle annonce leurs gestes (`use`, `release`, `drop`) et les touches qu'ils subissent (`hit`). Les autres machines rejouent ces gestes sur leur copie du kart. Chaque objet porte une clé commune `<kart>#<n>`. Un kart distant n'est jamais touché localement : un tir le traverse tant que sa machine n'a pas annoncé la touche.
 - **Cases à objets** : une case est dorée selon la graine de la course, la case et son n-ième retour, donc de façon identique partout. L'objet d'un kart est tiré sur sa machine.
+- **Classement et points** : les karts arrivés sont classés par temps d'arrivée, le même partout, et non par l'ordre dans lequel une machine apprend leur arrivée. À la fin, l'hôte envoie son classement final (`results`), qui remplace celui de chaque invité : les points sont identiques sur toutes les machines.
 - **Vote du circuit** : l'hôte ouvre le vote sur toutes les machines (`vote begin`). Chaque machine vote pour ses joueurs (`cast`). L'hôte attend tous les votes (30 s au plus), dépouille, annonce le résultat (`reveal`), puis lance la course.
 
 ## Interface
 
-- Messages relayés : `grid`, `go`, `items { e: [...] }`, `vote { op }`, en plus de `start` et `karts`.
+- Messages relayés : `grid`, `go`, `items { e: [...] }`, `vote { op }`, `results { seed, results }`, en plus de `start` et `karts`.
 - Les champs `overdrive` et `shrink` sont maintenant dans l'état des karts envoyé 20 fois par seconde.
 - Sélecteurs : `#start-waiting`, `#vote-waiting`.
 
