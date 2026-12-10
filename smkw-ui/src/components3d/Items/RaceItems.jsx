@@ -56,6 +56,15 @@ function writeModel(entry, time, out, world) {
   out.scale = entry.held ? 0.6 : 1
 }
 
+// Éclair d'échange : zigzag lumineux qui vibre, tourné dans le sens du vol.
+function writeBolt(entry, time, out, world) {
+  out.visible = entry.itemId === 'swapBolt' && entry.ttl > 0
+  if (!out.visible) return
+  writeModel(entry, time, out, world)
+  out.y = 0.9 + Math.sin(time * 40) * 0.08
+  out.scale = 1.6
+}
+
 // Ordre de rendu : le point d'interrogation (opaque) avant le verre translucide qui l'entoure.
 const BOX_PARTS = [
   ['glyphs', 'boxGlyph', writeGlyph, boxes],
@@ -75,6 +84,7 @@ export function RaceItems() {
       <ItemInstances name="item-hazards" geometry={ITEM_GEOMETRIES.slick} material={ITEM_MATERIALS.slick} capacity={HAZARD_CAPACITY} pool={hazards} write={writeSlick} />
       <ItemModelInstances itemId="bounceOrb" capacity={PROJECTILE_CAPACITY} pool={projectiles} write={writeModel} />
       <ItemModelInstances itemId="shockOrb" capacity={PROJECTILE_CAPACITY} pool={projectiles} write={writeModel} />
+      <ItemInstances name="item-swap-bolts" geometry={ITEM_GEOMETRIES.bolt} material={ITEM_MATERIALS.bolt} capacity={PROJECTILE_CAPACITY} pool={projectiles} write={writeBolt} />
       <ItemModelInstances itemId="comet" capacity={PROJECTILE_CAPACITY} pool={projectiles} write={writeModel} />
     </group>
   )

@@ -717,8 +717,8 @@
       "description": "A slick left on the road: the first kart over it spins out."
     },
     "shockOrb": {
-      "name": "Shock orb",
-      "description": "Follows the road and homes in on the kart just ahead."
+      "name": "Homing rocket",
+      "description": "Its fuse lights up, then it flies straight at the kart just ahead and explodes: anyone nearby feels the shock."
     },
     "bubble": {
       "name": "Bubble",
@@ -738,7 +738,7 @@
     },
     "comet": {
       "name": "Comet",
-      "description": "Flies over the race to the leader and blows up on them and anyone close."
+      "description": "Streaks across the sky leaving a trail to the leader, then explodes in a mushroom cloud: every kart near them is hit, even second place."
     },
     "overdrive": {
       "name": "Overdrive",
@@ -747,6 +747,10 @@
     "storm": {
       "name": "Storm",
       "description": "All your opponents spin out and shrink for a few seconds."
+    },
+    "swapBolt": {
+      "name": "Swap bolt",
+      "description": "A bolt flies at the kart just ahead: if it hits, you swap places."
     }
   },
   "results": {
@@ -917,6 +921,7 @@
       "press": "Press Item to use it",
       "drop": "Hold Item: it stays behind you and protects you; release to drop it",
       "throw": "Hold Item to keep it behind you; release to fire ahead, or while braking to fire backwards"
-    }
+    },
+    "demo": "Watch the item in action"
   }
 }

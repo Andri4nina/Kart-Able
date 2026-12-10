@@ -6,15 +6,16 @@ import { SCREENS } from '../../navigation/screens'
 import { useItemGuideStore } from '../../stores/itemGuideStore'
 import { selectCurrentScreen, useNavigationStore } from '../../stores/navigationStore'
 import { getItemModel } from './itemAssets'
+import { ItemDemo } from './ItemDemoStage'
 import { prepareModel } from './ItemModelInstances'
-import { SHOWCASE_SHAPES } from './showcaseShapes'
+import { FUSE_SPARK, SHOWCASE_SHAPES } from './showcaseShapes'
 
 // Aperçu 3D du guide des objets : l'objet choisi (stores/itemGuideStore.js) flotte au-dessus du
-// podium du menu et s'anime à sa façon (MOTIONS) : tourne, rebondit, pulse, crache sa flamme...
+// podium du menu, où de petits karts le montrent en action (ItemDemoStage) et s'anime à sa façon (MOTIONS) : tourne, rebondit, pulse, crache sa flamme...
 // Modèle GLB pour les projectiles (itemAssets.js), formes simples pour les autres
 // (showcaseShapes.js). En mouvement réduit : pose fixe.
-const BASE_Y = 2.1
-const SCALE = 1.05
+const BASE_Y = 3
+const SCALE = 0.9
 
 // Mouvement de chaque objet : spin (rad/s), bob (amplitude m), bounce (rebonds), sway (roulis),
 // orbit (petit cercle, comme un tir guidé), dive (piqué de la comète).
@@ -30,6 +31,7 @@ const MOTIONS = {
   bubble: { spin: 0.3, bob: 0.2 },
   overdrive: { spin: 1.8, bob: 0.15 },
   storm: { spin: 0.25, bob: 0.1 },
+  swapBolt: { spin: 2.4, bob: 0.2 },
 }
 
 function Parts({ parts, roles }) {
@@ -96,14 +98,18 @@ export function ItemShowcase() {
   const shapes = SHOWCASE_SHAPES[itemId]
   roles.current = []
   return (
-    <group ref={groupRef} name="item-showcase" position-y={BASE_Y} scale={SCALE}>
-      {shapes ? (
-        <Parts key={itemId} parts={shapes} roles={roles} />
-      ) : getItemModel(itemId) ? (
-        <Suspense fallback={null}>
-          <ModelParts key={itemId} itemId={itemId} />
-        </Suspense>
-      ) : null}
-    </group>
+    <>
+      <group ref={groupRef} name="item-showcase" position-y={BASE_Y} scale={SCALE}>
+        {shapes ? (
+          <Parts key={itemId} parts={shapes} roles={roles} />
+        ) : getItemModel(itemId) ? (
+          <Suspense fallback={null}>
+            <ModelParts key={itemId} itemId={itemId} />
+            {itemId === 'shockOrb' ? <Parts parts={FUSE_SPARK} roles={roles} /> : null}
+          </Suspense>
+        ) : null}
+      </group>
+      <ItemDemo itemId={itemId} />
+    </>
   )
 }

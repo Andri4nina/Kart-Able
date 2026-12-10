@@ -715,8 +715,8 @@
       "description": "Une flaque posée sur la route : le premier kart qui roule dessus part en tête-à-queue."
     },
     "shockOrb": {
-      "name": "Orbe de choc",
-      "description": "Suit la route et fond sur le kart juste devant toi."
+      "name": "Fusée tête chercheuse",
+      "description": "Sa mèche s’allume, puis elle file droit sur le kart juste devant toi et explose : ceux qui sont autour sentent la secousse."
     },
     "bubble": {
       "name": "Bulle",
@@ -736,7 +736,7 @@
     },
     "comet": {
       "name": "Comète",
-      "description": "Vole au-dessus de la course jusqu’au premier et explose sur lui et ses voisins."
+      "description": "Traverse le ciel en laissant une traînée jusqu’au premier, puis explose en champignon : tous les karts proches de lui sont touchés, même le deuxième."
     },
     "overdrive": {
       "name": "Surcharge",
@@ -745,6 +745,10 @@
     "storm": {
       "name": "Orage",
       "description": "Tous tes adversaires partent en tête-à-queue et rapetissent quelques secondes."
+    },
+    "swapBolt": {
+      "name": "Éclair d’échange",
+      "description": "Un éclair file sur le kart juste devant toi : s’il le touche, vous échangez vos places."
     }
   },
   "results": {
@@ -915,6 +919,7 @@
       "press": "Appuie sur Objet pour l’utiliser",
       "drop": "Maintiens Objet : il reste derrière toi et te protège ; lâche pour le poser",
       "throw": "Maintiens Objet pour le tenir derrière toi ; lâche pour tirer devant, en freinant pour tirer derrière"
-    }
+    },
+    "demo": "Regarde l’objet en action"
   }
 }

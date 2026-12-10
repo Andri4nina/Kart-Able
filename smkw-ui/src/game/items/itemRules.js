@@ -5,8 +5,9 @@ import { ITEM_DISTRIBUTION, ITEMS } from '../../config/items'
 // Poids d'un objet pour une place relative `rank` (0 = en tête, 1 = dernier).
 function weightAt(id, rank) {
   const { front, middle, back } = ITEM_DISTRIBUTION
-  if (rank <= 0.5) return front[id] + (middle[id] - front[id]) * (rank / 0.5)
-  return middle[id] + (back[id] - middle[id]) * ((rank - 0.5) / 0.5)
+  const [f, m, b] = [front[id] ?? 0, middle[id] ?? 0, back[id] ?? 0]
+  if (rank <= 0.5) return f + (m - f) * (rank / 0.5)
+  return m + (b - m) * ((rank - 0.5) / 0.5)
 }
 
 // Objet tiré pour un kart à la place `position` sur `total`, `roll` dans [0, 1[ ; une case
@@ -14,7 +15,9 @@ function weightAt(id, rank) {
 export function rollItem(position, total, roll, lucky = false) {
   const rank = total > 1 ? (position - 1) / (total - 1) : 0
   const ids = Object.keys(ITEMS)
-  const weight = (id) => Math.max(0, lucky ? ITEM_DISTRIBUTION.lucky[id] ?? 0 : weightAt(id, rank))
+  // Case dorée aux deux premières places : seulement des défenses.
+  const luckyTable = position <= 2 ? ITEM_DISTRIBUTION.luckyFront : ITEM_DISTRIBUTION.lucky
+  const weight = (id) => Math.max(0, lucky ? luckyTable[id] ?? 0 : weightAt(id, rank) ?? 0)
   let sum = 0
   for (const id of ids) sum += weight(id)
   let target = roll * sum

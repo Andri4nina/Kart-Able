@@ -20,7 +20,8 @@ function boxLuck(seed, index, cycle) {
 export function createItemState(geometry, seed) {
   const boxes = placeItemBoxes(geometry.track, geometry.path, geometry.island)
   boxes.forEach((box, index) => Object.assign(box, { index, cycle: 0, lucky: boxLuck(seed, index, 0) }))
-  return { boxes, rareUntil: {}, ...createItemEntities() }
+  // blasts : explosions et éclairs récents (itemBlasts.js), lus par les effets 3D.
+  return { boxes, rareUntil: {}, blasts: [], blastSerial: 0, ...createItemEntities() }
 }
 
 // Tirage à suspense : durée au hasard (plus longue pour une case dorée).
@@ -33,7 +34,7 @@ function startRoll(world, kart, lucky) {
   const rareWait = ITEM_BOXES.rare[item]
   const blocked = rareWait && world.time < (world.items.rareUntil[item] ?? 0)
   if (rareWait && !blocked) world.items.rareUntil[item] = world.time + rareWait
-  kart.itemPending = blocked ? ITEM_BOXES.fallback : item
+  kart.itemPending = blocked ? (kart.position === 1 ? ITEM_BOXES.fallbackFront : ITEM_BOXES.fallback) : item
 }
 
 function updateBoxes(world, dt) {

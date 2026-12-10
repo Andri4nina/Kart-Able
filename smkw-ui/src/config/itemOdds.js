@@ -4,11 +4,13 @@
 // (interpolés selon la place relative). Comme dans la référence : la tête reçoit de quoi se
 // défendre, la fin de quoi revenir (nitro d'or, surcharge, orage, comète).
 export const ITEM_DISTRIBUTION = Object.freeze({
-  front: { oilSlick: 30, fakeBox: 15, bounceOrb: 25, bubble: 15, nitro: 15, tripleNitro: 0, goldNitro: 0, shockOrb: 0, comet: 0, overdrive: 0, storm: 0 },
-  middle: { oilSlick: 10, fakeBox: 5, bounceOrb: 15, bubble: 10, nitro: 18, tripleNitro: 10, goldNitro: 4, shockOrb: 20, comet: 2, overdrive: 3, storm: 1 },
-  back: { oilSlick: 0, fakeBox: 0, bounceOrb: 2, bubble: 5, nitro: 13, tripleNitro: 20, goldNitro: 17, shockOrb: 17, comet: 5, overdrive: 10, storm: 4 },
-  // Case dorée : tirage généreux, quelle que soit la place.
-  lucky: { oilSlick: 0, fakeBox: 0, bounceOrb: 0, bubble: 5, nitro: 0, tripleNitro: 20, goldNitro: 22, shockOrb: 22, comet: 8, overdrive: 15, storm: 6 },
+  // En tête : jamais d'accélération (elle creuserait l'écart), seulement de quoi se défendre.
+  front: { oilSlick: 30, fakeBox: 20, bounceOrb: 25, bubble: 20, nitro: 0, tripleNitro: 0, goldNitro: 0, shockOrb: 0, comet: 0, overdrive: 0, storm: 0, swapBolt: 0 },
+  middle: { oilSlick: 10, fakeBox: 6, bounceOrb: 16, bubble: 10, nitro: 16, tripleNitro: 10, goldNitro: 4, shockOrb: 18, comet: 2, overdrive: 3, storm: 1, swapBolt: 4 },
+  back: { oilSlick: 0, fakeBox: 0, bounceOrb: 2, bubble: 4, nitro: 10, tripleNitro: 18, goldNitro: 16, shockOrb: 16, comet: 6, overdrive: 10, storm: 4, swapBolt: 12 },
+  // Case dorée : tirage généreux, quelle que soit la place (en tête : seulement des défenses).
+  lucky: { oilSlick: 0, fakeBox: 0, bounceOrb: 0, bubble: 5, nitro: 0, tripleNitro: 20, goldNitro: 22, shockOrb: 22, comet: 8, overdrive: 15, storm: 6, swapBolt: 8 },
+  luckyFront: { oilSlick: 20, fakeBox: 20, bounceOrb: 30, bubble: 30 },
 })
 
 // Cases à objets : rangées en travers de la route, aux fractions du tour indiquées (un circuit
@@ -26,6 +28,8 @@ export const ITEM_BOXES = Object.freeze({
   luckyRoulette: 0.6, // s ajoutées au tirage d'une case dorée
   // Objets rares (un seul à la fois dans la course, comme la référence) : après un tirage, plus
   // personne ne l'obtient pendant tant de secondes (il est remplacé par `fallback`).
-  rare: { storm: 60, comet: 40 },
+  rare: { storm: 60, comet: 40, swapBolt: 25 },
+  // Objet de remplacement d'un objet rare, et celui du premier (jamais une accélération).
   fallback: 'tripleNitro',
+  fallbackFront: 'bubble',
 })
