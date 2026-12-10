@@ -41,6 +41,7 @@ import { WATER_TRACKS } from './trackData/waterCup'
 //   (game/track/trackMountains.js) ;
 // - rooftops : [fraction, longueur m] : en ville, la route (montée par ses points de contrôle)
 //   passe sur le toit d'immeubles (game/track/trackCity.js) ;
+// - traffic : { count, speed m/s } : voitures de la circulation, en ville (game/race/traffic.js) ;
 // - lakes : plans d'eau elliptiques { x, z, rx, rz, angle } ; un lac à moins de 8 m du bord
 //           ouvre la barrière : on peut y tomber (game/track/trackFences.js) ;
 // - theme : ambiance (config/trackThemes.js) ; seed : graine du placement de la végétation.

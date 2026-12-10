@@ -2,11 +2,14 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { BoxGeometry, Euler, Matrix4, Quaternion, Vector3 } from 'three'
 import { placeBuildings, placeRooftops } from '../../game/track/trackCity'
 import { getGroundHeight } from '../../game/track/trackHeight'
+import { CityLamps } from './CityLamps'
 import { createCityMaterial, toneColor } from './cityMaterials'
+import { TrafficCars } from './TrafficCars'
 
 // Ville (thème `city`) : immeubles le long des rues et blocs qui portent la route sur les toits
 // (game/track/trackCity.js), en un seul maillage instancié (un appel de rendu), façades à
-// fenêtres (cityMaterials.js). Posés sur le relief ; rien n'est animé.
+// fenêtres (cityMaterials.js), lampadaires (CityLamps) et voitures de la circulation
+// (TrafficCars, lues dans le monde de course).
 const BOX = new BoxGeometry(1, 1, 1).translate(0, 0.5, 0)
 const matrix = new Matrix4()
 const position = new Vector3()
@@ -41,5 +44,11 @@ export function TrackCity({ geometry, theme }) {
   }, [items, geometry])
 
   if (!items.length) return null
-  return <instancedMesh ref={meshRef} name="track-city" args={[BOX, material, items.length]} frustumCulled={false} />
+  return (
+    <group name="track-city">
+      <instancedMesh ref={meshRef} name="city-buildings" args={[BOX, material, items.length]} frustumCulled={false} />
+      <CityLamps geometry={geometry} />
+      <TrafficCars />
+    </group>
+  )
 }
