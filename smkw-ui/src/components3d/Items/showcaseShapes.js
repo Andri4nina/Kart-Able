@@ -1,4 +1,4 @@
-import { ConeGeometry, CylinderGeometry, ExtrudeGeometry, MeshStandardMaterial, Shape, SphereGeometry } from 'three'
+import { BoxGeometry, ConeGeometry, CylinderGeometry, ExtrudeGeometry, MeshStandardMaterial, Shape, SphereGeometry } from 'three'
 import { ITEM_GEOMETRIES, ITEM_MATERIALS } from './itemResources'
 
 // Formes des objets sans modèle GLB, pour l'aperçu du guide des objets (ItemShowcase.jsx).
@@ -30,6 +30,9 @@ const GEOMETRY = {
   sphere: new SphereGeometry(0.75, 32, 20),
   puff: new SphereGeometry(0.42, 16, 12),
   star: star(),
+  tube: new CylinderGeometry(0.13, 0.13, 0.7, 12),
+  tip: new ConeGeometry(0.13, 0.22, 12),
+  rack: new BoxGeometry(1.5, 0.12, 0.8),
   bolt: bolt(),
 }
 
@@ -42,6 +45,7 @@ const MATERIAL = {
   star: new MeshStandardMaterial({ color: '#ffd23f', emissive: '#ffb000', emissiveIntensity: 0.9, roughness: 0.3, metalness: 0.4 }),
   cloud: new MeshStandardMaterial({ color: '#5c6577', roughness: 0.9 }),
   bolt: new MeshStandardMaterial({ color: '#fff27a', emissive: '#ffe600', emissiveIntensity: 1.8 }),
+  missile: new MeshStandardMaterial({ color: '#ff6a3d', roughness: 0.4, metalness: 0.4 }),
   swap: new MeshStandardMaterial({ color: '#d6c8ff', emissive: '#8f6bff', emissiveIntensity: 1.6 }),
 }
 
@@ -76,6 +80,14 @@ export const SHOWCASE_SHAPES = Object.freeze({
   fakeBox: FAKE_BOX,
   bubble: [{ geometry: GEOMETRY.sphere, material: MATERIAL.bubble, role: 'pulse' }],
   overdrive: [{ geometry: GEOMETRY.star, material: MATERIAL.star, role: 'pulse' }],
+  // Orgue de missiles : six missiles en deux rangées sur leur rampe.
+  missileBarrage: [
+    { geometry: GEOMETRY.rack, material: MATERIAL.steel, position: [0, -0.32, 0] },
+    ...[-0.5, 0, 0.5].flatMap((x) => [0.05, 0.4].flatMap((y) => [
+      { geometry: GEOMETRY.tube, material: MATERIAL.missile, position: [x, y, 0], rotation: [Math.PI / 2, 0, 0] },
+      { geometry: GEOMETRY.tip, material: MATERIAL.missile, position: [x, y, 0.42], rotation: [Math.PI / 2, 0, 0] },
+    ])),
+  ],
   swapBolt: [
     { geometry: GEOMETRY.bolt, material: MATERIAL.swap, scale: 1.4, role: 'pulse' },
     { geometry: GEOMETRY.bolt, material: MATERIAL.swap, position: [0.5, 0, -0.2], rotation: [0, 0, Math.PI], scale: 0.8, role: 'flicker' },

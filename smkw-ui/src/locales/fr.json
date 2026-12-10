@@ -749,6 +749,10 @@
     "swapBolt": {
       "name": "Éclair d’échange",
       "description": "Un éclair file sur le kart juste devant toi : s’il le touche, vous échangez vos places."
+    },
+    "missileBarrage": {
+      "name": "Orgue de missiles",
+      "description": "Tire six missiles d’un coup, chacun sur la voie d’un kart devant toi. Ils ne sont pas guidés : on peut les esquiver en changeant de voie."
     }
   },
   "results": {

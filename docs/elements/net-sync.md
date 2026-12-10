@@ -11,6 +11,7 @@ Toutes les machines d'une partie doivent vivre la même course.
 - **Objets** : chaque machine décide pour ses karts (ses joueurs ; l'hôte aussi les pilotes ordinateur). Elle annonce leurs gestes (`use`, `release`, `drop`) et les touches qu'ils subissent (`hit`). Les autres machines rejouent ces gestes sur leur copie du kart. Chaque objet porte une clé commune `<kart>#<n>`. Un kart distant n'est jamais touché localement : un tir le traverse tant que sa machine n'a pas annoncé la touche.
 - **Cases à objets** : une case est dorée selon la graine de la course, la case et son n-ième retour, donc de façon identique partout. L'objet d'un kart est tiré sur sa machine.
 - **Classement et points** : les karts arrivés sont classés par temps d'arrivée, le même partout, et non par l'ordre dans lequel une machine apprend leur arrivée. À la fin, l'hôte envoie son classement final (`results`), qui remplace celui de chaque invité : les points sont identiques sur toutes les machines.
+- **Résultats en direct** : l'écran des résultats se met à jour à chaque arrivée suivante (adversaires, pilotes ordinateur, joueurs distants), avec leur temps, et au moins chaque seconde pour la place des autres. L'hôte renvoie son classement à chaque mise à jour.
 - **Vote du circuit** : l'hôte ouvre le vote sur toutes les machines (`vote begin`). Chaque machine vote pour ses joueurs (`cast`). L'hôte attend tous les votes (30 s au plus), dépouille, annonce le résultat (`reveal`), puis lance la course.
 
 ## Interface

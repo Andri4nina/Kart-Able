@@ -85,6 +85,7 @@ export function RaceItems() {
       <ItemModelInstances itemId="bounceOrb" capacity={PROJECTILE_CAPACITY} pool={projectiles} write={writeModel} />
       <ItemModelInstances itemId="shockOrb" capacity={PROJECTILE_CAPACITY} pool={projectiles} write={writeModel} />
       <ItemInstances name="item-swap-bolts" geometry={ITEM_GEOMETRIES.bolt} material={ITEM_MATERIALS.bolt} capacity={PROJECTILE_CAPACITY} pool={projectiles} write={writeBolt} />
+      <ItemModelInstances itemId="missileBarrage" capacity={PROJECTILE_CAPACITY} pool={projectiles} write={writeModel} />
       <ItemModelInstances itemId="comet" capacity={PROJECTILE_CAPACITY} pool={projectiles} write={writeModel} />
     </group>
   )

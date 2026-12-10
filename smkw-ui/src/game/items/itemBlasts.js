@@ -21,7 +21,7 @@ export function addBlast(world, kind, x, z, radius = 4) {
 
 // Type d'impact d'un objet qui touche (entité de items/itemEntities.js).
 export function blastKindOf(itemId) {
-  if (itemId === 'shockOrb') return 'rocket'
+  if (itemId === 'shockOrb' || itemId === 'missileBarrage') return 'rocket'
   if (itemId === 'swapBolt') return 'swap'
   return 'pop'
 }

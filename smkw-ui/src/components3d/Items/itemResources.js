@@ -1,4 +1,4 @@
-﻿import { AdditiveBlending, BoxGeometry, ExtrudeGeometry, Shape, BufferAttribute, CatmullRomCurve3, Color, CylinderGeometry, DoubleSide, MeshBasicMaterial, MeshStandardMaterial, RingGeometry, SphereGeometry, TubeGeometry, Vector3 } from 'three'
+﻿import { AdditiveBlending, BoxGeometry, ExtrudeGeometry, Shape, ShapeGeometry, BufferAttribute, CatmullRomCurve3, Color, DoubleSide, MeshBasicMaterial, MeshStandardMaterial, RingGeometry, SphereGeometry, TubeGeometry, Vector3 } from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
@@ -54,6 +54,39 @@ function prismGlass() {
   return geometry
 }
 
+// Flaque d'huile : tache irrégulière très sombre et brillante, avec des reflets irisés (violet,
+// bleu-vert, or) en couches à peine au-dessus, comme l'huile sur l'asphalte. Couleurs par sommet
+// (aplats), une seule géométrie à plat.
+function blob(radius, seed, lumps = 7) {
+  const shape = new Shape()
+  const steps = 28
+  for (let i = 0; i <= steps; i += 1) {
+    const a = (i / steps) * Math.PI * 2
+    const r = radius * (1 + 0.16 * Math.sin(a * lumps + seed) + 0.08 * Math.sin(a * 3 - seed * 2))
+    if (i === 0) shape.moveTo(Math.cos(a) * r, Math.sin(a) * r)
+    else shape.lineTo(Math.cos(a) * r, Math.sin(a) * r)
+  }
+  return new ShapeGeometry(shape).rotateX(-Math.PI / 2)
+}
+
+function tinted(geometry, hex, y, dx = 0, dz = 0) {
+  geometry.translate(dx, y, dz)
+  const color = new Color(hex)
+  const colors = new Float32Array(geometry.getAttribute('position').count * 3)
+  for (let i = 0; i < colors.length; i += 3) color.toArray(colors, i)
+  geometry.setAttribute('color', new BufferAttribute(colors, 3))
+  return geometry.toNonIndexed()
+}
+
+function oilSlick() {
+  return mergeGeometries([
+    tinted(blob(1.3, 0.4), '#0d0d14', 0),
+    tinted(blob(0.85, 2.1, 5), '#3d2a6b', 0.004, 0.15, -0.1),
+    tinted(blob(0.55, 4.2, 4), '#1d5f6a', 0.008, -0.25, 0.2),
+    tinted(blob(0.3, 1.3, 3), '#6b5a1d', 0.012, 0.35, 0.3),
+  ])
+}
+
 // Éclair d'échange : zigzag en volume, couché dans le sens du vol (+Z).
 function boltShape() {
   const shape = new Shape()
@@ -67,7 +100,7 @@ export const ITEM_GEOMETRIES = {
   boxFrame: boxFrame(),
   boxGlyph: questionMark(),
   boxHalo: new RingGeometry(0.85, 1.15, 32).rotateX(-Math.PI / 2),
-  slick: new CylinderGeometry(1.25, 1.25, 0.04, 20),
+  slick: oilSlick(),
 }
 
 export const ITEM_MATERIALS = {
@@ -75,6 +108,6 @@ export const ITEM_MATERIALS = {
   boxFrame: new MeshBasicMaterial({ color: '#ffffff', toneMapped: false }),
   boxGlyph: new MeshBasicMaterial({ color: '#ffffff', toneMapped: false }),
   boxHalo: new MeshBasicMaterial({ color: '#ffffff', blending: AdditiveBlending, transparent: true, opacity: 0.55, depthWrite: false, side: DoubleSide, toneMapped: false }),
-  slick: new MeshStandardMaterial({ color: '#15151c', roughness: 0.05, metalness: 0.4 }),
+  slick: new MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: 0.04, metalness: 0.55, polygonOffset: true, polygonOffsetFactor: -2 }),
   bolt: new MeshBasicMaterial({ color: '#b89bff', toneMapped: false }),
 }

@@ -19,6 +19,16 @@
   - elle vole haut dans le ciel en laissant une longue traînée lumineuse ;
   - elle explose en champignon : boule de feu, colonne de fumée, chapeau qui s'étale ;
   - tous les karts à moins de 14 m du premier sont touchés, le deuxième aussi s'il est proche.
+- **Orgue de missiles** (`missileBarrage`, nouvel objet) : six missiles tirés d'un coup, chacun sur la voie d'un kart devant au moment du tir. Ils filent le long de la route sans changer de voie (mode `lane`) : on les esquive en changeant de voie. En réseau, les voies visées par le propriétaire accompagnent l'annonce.
+- **Bulle** : coque irisée dont le bord brille (cyan vers rose), avec un treillis lumineux qui tourne et une légère pulsation (`components3d/Racers/bubbleShield.js`).
+- **Flaque d'huile** : tache irrégulière noire et brillante, avec des reflets violets, bleu-vert et or.
+- **Orage** : la scène s'assombrit pendant environ 5 s (lumières baissées, ciel et brouillard gris d'orage), puis revient en douceur (`components3d/World/Lights.jsx`).
+- **Cases dorées** : seulement les meilleurs objets (aucun simple nitro, piège ou bulle). Aux deux premières places, les meilleures défenses.
+- **Pilotes ordinateur** :
+  - ils gardent la bulle pour le moment où un tir les menace ;
+  - ils n'utilisent l'éclair d'échange que si le kart devant est assez loin ;
+  - ils tirent l'orgue de missiles et la fusée quand un adversaire est à portée ;
+  - ils contournent les pièges posés sur la route.
 - **Secousses** : chaque explosion secoue la caméra et les karts proches (fusée 18 m, comète 45 m), jamais en mouvement réduit.
 - **Éclair d'échange** (`swapBolt`, nouvel objet) : un éclair file sur le kart devant ; touché, il échange sa place avec le lanceur (position, cap, progression du tour). La bulle et la surcharge protègent. Un éclair violet tombe sur les deux karts.
   - En réseau, chaque machine ne déplace que ses karts. La machine du kart touché envoie sa pose d'avant avec la touche, et celle du lanceur l'y place.

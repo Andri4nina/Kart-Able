@@ -1,21 +1,19 @@
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useRef, useState } from 'react'
-import { MeshStandardMaterial } from 'three'
 import { BOOSTS } from '../../config/kartTuning'
 import { getRaceKart } from '../../game/race/raceSession'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
-import { UNIT_GEOMETRIES } from '../Characters/characterResources'
-import { PALETTE } from '../World/palette'
+import { BUBBLE_LATTICE, BUBBLE_SHELL, BUBBLE_TIME } from './bubbleShield'
 import { FLAME_GEOMETRY, FLAME_STYLES, GLOW_GEOMETRY, RING_GEOMETRY, RING_MATERIAL, SPARK_GLOWS, writeFlame } from './kartFlame'
 
 // Retours visuels attachés au kart, lus dans son état à chaque frame (aucun re-render) :
 // - deux réacteurs à l'arrière pendant un turbo (flamme à trois couches, couleur de la source),
 //   onde de choc à l'allumage ; les braises et la fumée sont des particules (Effects) ;
 // - lueur aux roues arrière pendant un drift, à la couleur du palier (blanc, bleu, orange, violet) ;
-// - bulle translucide tant que l'objet Bulle protège le kart.
+// - bulle irisée (bord lumineux, treillis qui tourne) tant que l'objet Bulle protège le kart
+//   (bubbleShield.js).
 const REAR = -0.95
 const EXHAUSTS = [-0.28, 0.28]
-const BUBBLE_MATERIAL = new MeshStandardMaterial({ color: PALETTE.sky, emissive: PALETTE.sky, emissiveIntensity: 0.4, transparent: true, opacity: 0.28, depthWrite: false })
 const GLOW_SIZES = [0.14, 0.26, 0.34, 0.42]
 
 function Exhaust({ x, register }) {
@@ -50,7 +48,16 @@ export function KartEffects({ racerId }) {
     const state = stateRef.current
     if (!ring || exhausts.length < 2 || !exhausts[0] || !exhausts[1]) return
     state.phase += delta * 40
-    if (bubbleRef.current) bubbleRef.current.visible = Boolean(kart && kart.shield > 0)
+    const bubble = bubbleRef.current
+    if (bubble) {
+      bubble.visible = Boolean(kart && kart.shield > 0)
+      if (bubble.visible && !reducedMotion) {
+        BUBBLE_TIME.value += delta / 8
+        bubble.children[1].rotation.set(state.phase * 0.01, state.phase * 0.015, 0)
+        const pulse = 1 + Math.sin(state.phase * 0.12) * 0.03
+        bubble.scale.set(1.2 * pulse, 1.05 * pulse, 1.45 * pulse)
+      }
+    }
     const drifting = Boolean(kart?.driftDir) && kart.sinking === 0 && !kart.airborne
     const glows = [leftGlowRef.current, rightGlowRef.current]
     glows.forEach((glow, side) => {
@@ -78,7 +85,10 @@ export function KartEffects({ racerId }) {
 
   return (
     <group name="kart-effects">
-      <mesh ref={bubbleRef} geometry={UNIT_GEOMETRIES.sphere} material={BUBBLE_MATERIAL} position={[0, 0.7, 0]} scale={[2.4, 2.1, 2.9]} visible={false} />
+      <group ref={bubbleRef} position={[0, 0.7, 0]} scale={[1.2, 1.05, 1.45]} visible={false}>
+        <mesh geometry={BUBBLE_SHELL.geometry} material={BUBBLE_SHELL.material} />
+        <lineSegments name="bubble-lattice" geometry={BUBBLE_LATTICE.geometry} material={BUBBLE_LATTICE.material} />
+      </group>
       <mesh ref={leftGlowRef} geometry={GLOW_GEOMETRY} material={SPARK_GLOWS[0]} position={[-0.55, 0.14, REAR + 0.1]} visible={false} />
       <mesh ref={rightGlowRef} geometry={GLOW_GEOMETRY} material={SPARK_GLOWS[0]} position={[0.55, 0.14, REAR + 0.1]} visible={false} />
       {EXHAUSTS.map((x, index) => (
