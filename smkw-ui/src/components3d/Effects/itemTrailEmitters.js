@@ -6,7 +6,7 @@ import { emitParticle } from './particlePool'
 // Traînées des projectiles en vol (purement visuel) :
 // - fusée tête chercheuse : mèche qui brûle (étincelles) et fumée derrière elle ;
 // - comète : longue ligne lumineuse dans le ciel (son passage reste visible un moment) ;
-// - éclair d'échange : arcs électriques violets.
+// - éclair d'échange : arcs électriques violets ; orgue de missiles : petite flamme et fumée.
 const FUSE = [new Color('#ffd23f'), new Color('#ff8a00'), new Color('#ffffff')]
 const SMOKE = [new Color('#9aa0a8'), new Color('#c8ccd2')]
 const SKY = [new Color('#7fb2ff'), new Color('#cfe2ff'), new Color('#3b7bff')]
@@ -30,7 +30,12 @@ export function emitItemTrails(world, pools, dt, rate) {
     const [vx, vz] = heading(world, entry)
     const norm = Math.hypot(vx, vz) || 1
     const ground = getGroundHeight(world.geometry, entry.x, entry.z)
-    if (entry.itemId === 'shockOrb') {
+    if (entry.itemId === 'missileBarrage' && !entry.held) {
+      const back = [(vx / norm) * 0.7, (vz / norm) * 0.7]
+      const y = ground + 0.6
+      for (let k = count(40 * rate, dt); k > 0; k -= 1) emitAt(pools.glow, entry, y, back, FUSE, 0.18, 0.06, 0.5, 2)
+      for (let k = count(12 * rate, dt); k > 0; k -= 1) emitAt(pools.puff, entry, y, back, SMOKE, 0.5, 0.18, 0.4, -0.5)
+    } else if (entry.itemId === 'shockOrb') {
       const back = [(vx / norm) * 0.8, (vz / norm) * 0.8]
       const y = ground + (entry.held ? 0.45 : 0.6)
       for (let k = count(90 * rate, dt); k > 0; k -= 1) emitAt(pools.glow, entry, y, back, FUSE, 0.25, 0.07, 1.5, 6)

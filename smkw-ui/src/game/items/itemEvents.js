@@ -29,7 +29,7 @@ function emit(world, event) {
 export function emitUse(world, kart, itemId) {
   const pose = Object.fromEntries(POSE.map((field) => [field, kart[field]]))
   const entry = findEntry(world, entryKey(kart.id, kart.itemSerial ?? 0))
-  emit(world, { op: 'use', id: kart.id, item: itemId, serial: kart.itemSerial ?? 0, target: entry?.target ?? null, pose })
+  emit(world, { op: 'use', id: kart.id, item: itemId, serial: kart.itemSerial ?? 0, target: entry?.target ?? null, aims: itemId === 'missileBarrage' ? kart.lastAims : null, pose })
 }
 
 export function emitRelease(world, kart, entry) {
@@ -69,6 +69,11 @@ export function applyItemEvents(world, events) {
       kart.itemSerial = event.serial ?? kart.itemSerial
       const entry = findEntry(world, entryKey(kart.id, kart.itemSerial))
       if (entry && event.target !== null) entry.target = event.target
+      // Orgue de missiles : les voies visées par le propriétaire (le classement peut différer ici).
+      ;(event.aims ?? []).forEach((aim, index, aims) => {
+        const missile = findEntry(world, entryKey(kart.id, kart.itemSerial - aims.length + 1 + index))
+        if (missile) missile.lateral = aim
+      })
     } else if (event.op === 'release') {
       const entry = kart.trailing
       kart.controls.brake = event.brake ?? 0

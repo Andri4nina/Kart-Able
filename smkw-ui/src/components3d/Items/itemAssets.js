@@ -14,6 +14,8 @@ export const ITEM_MODELS = Object.freeze({
   shockOrb: { url: fireworkUrl, size: 1.5, yaw: 0, pitch: Math.PI / 2, color: ITEMS.shockOrb.color },
   // Comète : missile (nez en +X -> -Y pour regarder +Z).
   comet: { url: missileUrl, size: 1.7, yaw: -Math.PI / 2, pitch: 0, color: ITEMS.comet.color },
+  // Orgue de missiles : le même missile, plus petit, rouge orangé.
+  missileBarrage: { url: missileUrl, size: 1.1, yaw: -Math.PI / 2, pitch: 0, color: ITEMS.missileBarrage.color },
 })
 
 export function getItemModel(itemId) {

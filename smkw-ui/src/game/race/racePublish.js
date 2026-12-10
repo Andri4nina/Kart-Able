@@ -64,6 +64,28 @@ export function buildResults(world) {
   }))
 }
 
+// Écran des résultats tenu à jour : les karts qui arrivent ensuite (adversaires, pilotes
+// ordinateur, joueurs distants) y prennent leur place et leur temps. Rafraîchi à chaque arrivée,
+// et au plus toutes les RESULTS_REFRESH s pour la place des autres.
+const RESULTS_REFRESH = 1
+
+function resultsDue(world, race) {
+  if (world.phase !== RACE_PHASES.RESULTS) return false
+  if (!race.results || world.hostResultsFresh) return true
+  return world.finishCount !== world.resultsFinishCount || world.time - (world.resultsBuiltAt ?? 0) > RESULTS_REFRESH
+}
+
+// Réseau : un invité affiche le classement de l'hôte ; l'hôte partage le sien (net/netRace.js).
+function shareResults(world) {
+  world.resultsFinishCount = world.finishCount
+  world.resultsBuiltAt = world.time
+  world.hostResultsFresh = false
+  if (world.hostResults) return world.hostResults
+  const results = buildResults(world)
+  if (world.net?.host) world.resultsToShare = results
+  return results
+}
+
 export function publishRace(world) {
   const telemetry = useTelemetryStore.getState()
   for (const kart of world.humans) {
@@ -87,8 +109,7 @@ export function publishRace(world) {
   const race = useRaceStore.getState()
   const countdown = getCountdown(world.start, world.time)
   const go = world.phase === RACE_PHASES.RACING && world.raceTime < START_COUNTDOWN.goShown
-  // Réseau : le classement de l'hôte, s'il est arrivé, fait foi (net/netRace.js).
-  const results = world.phase === RACE_PHASES.RESULTS && !race.results
+  const results = resultsDue(world, race)
   const standings = standingsChanged(race.standings, world)
   const waiting = Boolean(world.waiting)
   if (race.phase === world.phase && race.countdown === countdown && race.go === go && race.waiting === waiting && !results && !standings) return
@@ -99,6 +120,6 @@ export function publishRace(world) {
     go,
     total: world.karts.length,
     ...(standings ? { standings: buildStandings(world) } : null),
-    ...(results ? { results: world.hostResults ?? buildResults(world) } : null),
+    ...(results ? { results: shareResults(world) } : null),
   })
 }

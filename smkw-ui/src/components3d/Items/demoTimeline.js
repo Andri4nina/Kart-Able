@@ -14,6 +14,7 @@ export function demoScenario(itemId) {
   const item = ITEMS[itemId]
   if (!item) return 'boost'
   if (item.swap) return 'swap'
+  if (item.kind === 'barrage') return 'barrage'
   if (item.mode === 'leader') return 'comet'
   if (item.mode === 'homing') return 'homing'
   if (item.mode === 'straight') return 'straight'
@@ -32,7 +33,7 @@ export function writeDemo(scenario, t, out) {
   kart(a, -LANE, BACK)
   kart(b, LANE, FRONT)
   kart(c, -LANE, FRONT + 0.5)
-  c.visible = scenario === 'comet' || scenario === 'storm'
+  c.visible = scenario === 'comet' || scenario === 'storm' || scenario === 'barrage'
   item.visible = false
   flash.visible = false
   bubble.visible = false
@@ -65,6 +66,13 @@ export function writeDemo(scenario, t, out) {
       spinAfter(b, 1.7)
       hit(LANE, FRONT, 1.7, scenario === 'homing' ? 'rocket' : 'pop', scenario === 'homing' ? 1.6 : 0.8)
     }
+  } else if (scenario === 'barrage') {
+    // Un missile par voie : B est touché, C change de voie à temps et l'esquive.
+    const p = span(t, 0.8, 1.6)
+    if (p > 0 && p < 1) Object.assign(item, { visible: true, x: LANE, y: 0.5, z: BACK + (FRONT - BACK) * p, spin: 0 })
+    c.x = -LANE + 1.1 * ease(span(t, 0.9, 1.3))
+    spinAfter(b, 1.6)
+    hit(LANE, FRONT, 1.6, 'rocket', 1.2)
   } else if (scenario === 'comet') {
     const p = span(t, 0.5, 1.6)
     if (p > 0 && p < 1) Object.assign(item, { visible: true, x: 0, y: 3.2 - 2.6 * p * p, z: BACK - 1 + (FRONT + 1.2) * p, spin: 0 })
@@ -73,7 +81,7 @@ export function writeDemo(scenario, t, out) {
     hit(0, FRONT + 0.2, 1.6, 'comet', 2.2)
   } else if (scenario === 'trap') {
     // Ici A est devant et pose le piège ; B arrive derrière et roule dessus.
-    kart(a, LANE * 0, FRONT)
+    kart(a, 0, FRONT)
     kart(b, 0, BACK - 0.4)
     trap.visible = t > 0.6 && t < 2.2
     trap.z = 0

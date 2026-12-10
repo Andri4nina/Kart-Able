@@ -27,7 +27,18 @@ function crossingLateral(geometry, kart, i) {
   return branchCenter(crossings[crossing[at] - 1], branch, crossingT[at])
 }
 
-export function chooseBotLateral(geometry, kart, lane, half, i = kart.trackIndex) {
+// `hazards` : pièges posés sur la route (flaques, fausses cases), contournés comme les rochers.
+// Rochers fixes, puis pièges posés (liste réutilisée : aucune allocation).
+const avoid = []
+function avoidList(obstacles, hazards) {
+  if (!hazards) return obstacles
+  avoid.length = 0
+  for (const obstacle of obstacles) avoid.push(obstacle)
+  for (const entry of hazards) if (entry.ttl > 0 && !entry.held && entry.distance !== undefined) avoid.push(entry)
+  return avoid
+}
+
+export function chooseBotLateral(geometry, kart, lane, half, i = kart.trackIndex, hazards = null) {
   const { path, obstacles, pads, island, lock } = geometry
   const cross = crossingLateral(geometry, kart, i)
   if (cross !== null) return cross
@@ -41,7 +52,7 @@ export function chooseBotLateral(geometry, kart, lane, half, i = kart.trackIndex
     const d = aheadDistance(path, kart, pad)
     if (d > 2 && d < PAD_LOOK && Math.abs(pad.lateral - lateral) < PAD_PULL) lateral = pad.lateral
   }
-  for (const obstacle of obstacles) {
+  for (const obstacle of avoidList(obstacles, hazards)) {
     const d = aheadDistance(path, kart, obstacle)
     if (d < 1 || d > OBSTACLE_LOOK) continue
     const gap = obstacle.radius + CLEARANCE
