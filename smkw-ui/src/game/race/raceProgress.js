@@ -42,8 +42,12 @@ export function getRaceDistance(kart, gates, length) {
   return (lap - 1) * length + lastDistance + delta
 }
 
+// Arrivés : par temps d'arrivée (le même sur toutes les machines en réseau, contrairement à
+// l'ordre dans lequel une machine apprend les arrivées), puis par ordre d'arrivée.
+const finishRank = (kart) => (kart.finished ? (kart.finishTime ?? Infinity) : Infinity)
+
 function compareKarts(a, b) {
-  if (a.finished || b.finished) return (a.finished ? a.finishOrder : Infinity) - (b.finished ? b.finishOrder : Infinity)
+  if (a.finished || b.finished) return finishRank(a) - finishRank(b) || (a.finished ? a.finishOrder : Infinity) - (b.finished ? b.finishOrder : Infinity)
   return b.raceDistance - a.raceDistance
 }
 
