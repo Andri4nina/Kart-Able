@@ -102,6 +102,21 @@ export const TRACK_THEMES = Object.freeze({
     treeCount: 950,
     bushCount: 160,
   },
+  // Ville : bitume, trottoirs clairs, immeubles le long des rues (components3d/Track/TrackCity),
+  // eau des égouts verdâtre, quelques arbres de square, pas d'herbe.
+  city: {
+    ground: ['#757a85', '#666b76'],
+    shoulder: '#c2bcb0',
+    sand: '#9e9a92',
+    road: '#2b2e34',
+    water: { shallow: '#6f9a72', deep: '#2f4f3e', foam: '#d8e6cf' },
+    grass: { tip: '#8a9a7a', base: '#4f5f45' },
+    trees: ['greenCube', 'lollipop', 'greenBlock'],
+    treeCount: 40,
+    bushCount: 30,
+    city: true,
+    noGrass: true,
+  },
   // Terre battue : piste brune, sol argileux, herbe sèche, arbres rares.
   dirt: {
     ground: ['#b9875a', '#a06f45'],

@@ -456,6 +456,9 @@
     },
     "formula": {
       "name": "Formula Cup"
+    },
+    "street": {
+      "name": "Street Cup"
     }
   },
   "tracks": {
@@ -602,6 +605,22 @@
     "interlagosBowl": {
       "name": "Interlagos Bowl",
       "description": "An S dropping into the bowl after the start, a lake at the bottom and a long climb to the finish."
+    },
+    "downtownDash": {
+      "name": "Downtown Dash",
+      "description": "Square city blocks, a pass under a building, a detour over the rooftops and a two-lane avenue."
+    },
+    "rooftopRush": {
+      "name": "Rooftop Rush",
+      "description": "Climb onto a row of buildings, race from roof to roof over ramps, then come down a long slope."
+    },
+    "sewerSprint": {
+      "name": "Sewer Sprint",
+      "description": "Drop into the sewer canals, glide on the water, dive under the street and come out beneath a building."
+    },
+    "boulevardDuo": {
+      "name": "Grand Boulevard",
+      "description": "Two lanes for most of the lap, an interchange where one lane passes under the other and a glider jump over the canal."
     }
   },
   "vehicles": {

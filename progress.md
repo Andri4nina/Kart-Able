@@ -719,3 +719,15 @@ Branche `feat/andri4nina/objets-effets`. Fiche : docs/elements/item-effects.md.
 - Nouvel objet : orgue de missiles (6 missiles sur les voies des karts devant, esquivables).
 - Cases dorées plus généreuses ; pilotes ordinateur : bulle gardée contre une menace, éclair et missiles au bon moment, pièges contournés.
 - Bulle irisée, flaque d'huile irisée, orage qui assombrit la scène.
+
+## 2026-12-10 — Phase 3J : Street Cup
+
+Branche `feat/andri4nina/street-cup`. Fiche : docs/elements/street-cup.md.
+
+### Fait
+- Thème `city` : immeubles à fenêtres le long des rues, et route sur les toits (`trackCity.js`, `TrackCity`).
+- Passages sous les immeubles (tunnels `building`).
+- 4 circuits : Centre-Ville, Toits de la Ville, Les Égouts, Grand Boulevard.
+
+### TODO
+- Circulation urbaine, lampadaires ; trous entre les toits à franchir en deltaplane.

@@ -22,6 +22,8 @@ export const CUPS = Object.freeze([
   { id: 'canyon', trackIds: ['boulderGorge', 'redCliffs', 'rattleRidge', 'quarryDrop'] },
   // Coupe des grands circuits : tracés inspirés de circuits automobiles célèbres.
   { id: 'formula', trackIds: ['monzaPark', 'spaHills', 'silverField', 'interlagosBowl'] },
+  // Coupe de la ville : toits, passages sous les immeubles, égouts, rampes, avenues à deux voies.
+  { id: 'street', trackIds: ['downtownDash', 'rooftopRush', 'sewerSprint', 'boulevardDuo'] },
 ])
 
 // Tous les circuits, coupe par coupe.
