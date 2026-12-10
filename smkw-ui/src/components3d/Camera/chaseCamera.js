@@ -1,5 +1,6 @@
 // Plans caméra de l'écran partagé (vecteurs fournis par l'appelant, aucune allocation).
 import { MathUtils } from 'three'
+import { BLAST_QUAKE } from '../../game/items/itemBlasts'
 
 // Décalage de la caméra par rapport au kart (au sol), et point visé devant lui.
 const CHASE = { height: 1.45, back: 3.1, lookAhead: 4, lookHeight: 0.75 }
@@ -72,6 +73,29 @@ export function writeKartChase(cell, kart, race, delta, snap, distance, outPosit
   pose.yaw = follower.yaw
   writeChaseCamera(pose, distance * (1 + follower.lift * 0.15 + follower.kick * 0.08), outPosition, outTarget)
   outPosition.y += follower.lift
+  // Secousse des explosions proches (fusée, comète, éclair) ; jamais en mouvement réduit.
+  const quake = snap ? 0 : quakeAt(race, kart)
+  if (quake > 0) {
+    const t = race.time * 60
+    outPosition.x += Math.sin(t * 1.3) * quake
+    outPosition.y += Math.sin(t * 1.7 + 1) * quake * 0.7
+    outTarget.x += Math.sin(t * 1.1 + 2) * quake * 0.5
+  }
+}
+
+// Force de la secousse (m) au kart : explosions récentes à portée, qui s'estompent en 0,8 s.
+const QUAKE_TIME = 0.8
+const QUAKE_POWER = { rocket: 0.35, comet: 0.9, pop: 0.12, swap: 0.25 }
+function quakeAt(race, kart) {
+  let quake = 0
+  for (const blast of race.items?.blasts ?? []) {
+    const age = race.time - blast.time
+    if (age < 0 || age > QUAKE_TIME) continue
+    const reach = BLAST_QUAKE[blast.kind] ?? 8
+    const distance = Math.hypot(kart.x - blast.x, kart.z - blast.z)
+    if (distance < reach) quake += (QUAKE_POWER[blast.kind] ?? 0.2) * (1 - distance / reach) * (1 - age / QUAKE_TIME)
+  }
+  return Math.min(1.2, quake)
 }
 
 // Ouverture du champ de vision (degrés) de la case `cell`, d'après son dernier suivi.

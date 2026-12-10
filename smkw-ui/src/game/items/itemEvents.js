@@ -1,5 +1,7 @@
 import { activateItem, releaseHeld } from './itemBehaviors'
+import { addBlast, blastKindOf } from './itemBlasts'
 import { removeItemEntity } from './itemEntities'
+import { applyPose } from './itemSwap'
 
 // Objets d'une course en réseau (calcul pur) : toutes les machines doivent voir les mêmes tirs
 // et les mêmes pièges. Règle : chaque machine décide pour SES karts (ses joueurs ; l'hôte aussi
@@ -35,7 +37,8 @@ export function emitRelease(world, kart, entry) {
 }
 
 export const emitDrop = (world, kart) => emit(world, { op: 'drop', id: kart.id })
-export const emitHit = (world, entry) => entry.key && emit(world, { op: 'hit', key: entry.key })
+// swap : pose d'avant du kart touché par un éclair d'échange (le lanceur y est placé).
+export const emitHit = (world, entry, swap = null) => entry.key && emit(world, { op: 'hit', key: entry.key, owner: entry.owner, swap })
 
 // Autres machines : gestes reçus, rejoués sur les karts distants.
 export function applyItemEvents(world, events) {
@@ -43,7 +46,13 @@ export function applyItemEvents(world, events) {
   for (const event of events) {
     if (event.op === 'hit') {
       const entry = findEntry(world, event.key)
-      if (entry) removeItemEntity(world, entry)
+      if (entry) {
+        addBlast(world, blastKindOf(entry.itemId), entry.x, entry.z)
+        removeItemEntity(world, entry)
+      }
+      // Éclair d'échange : notre kart (le lanceur) prend la place de celui qu'il a touché.
+      const launcher = event.swap ? world.kartsById.get(event.owner) : null
+      if (launcher && !launcher.remote) applyPose(world, launcher, event.swap)
       continue
     }
     const kart = world.kartsById.get(event.id)
