@@ -109,7 +109,7 @@ export const TRACK_THEMES = Object.freeze({
     shoulder: '#c2bcb0',
     sand: '#9e9a92',
     road: '#2b2e34',
-    water: { shallow: '#6f9a72', deep: '#2f4f3e', foam: '#d8e6cf' },
+    water: { shallow: '#3f7a5c', deep: '#173a2e', foam: '#7fa38c' },
     grass: { tip: '#8a9a7a', base: '#4f5f45' },
     trees: ['greenCube', 'lollipop', 'greenBlock'],
     treeCount: 40,

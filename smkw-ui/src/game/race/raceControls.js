@@ -11,7 +11,7 @@ const BOT_ROCKET = 0.95 // niveau à partir duquel un pilote ordinateur réussit
 
 export function chooseControls(world, kart, readControls) {
   if (kart.isBot || kart.finished || kart.autopilot) {
-    driveBot(kart, world.geometry, kart.controls, world.dt, world.items.hazards)
+    driveBot(kart, world.geometry, kart.controls, world.dt, world.items.hazards, world.traffic)
     decideBotItem(world, kart, kart.controls)
   } else readControls(kart, kart.controls)
   applySpinControls(kart, kart.controls)

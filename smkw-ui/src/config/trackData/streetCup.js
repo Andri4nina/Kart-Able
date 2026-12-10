@@ -4,7 +4,8 @@
 //   de contrôle), puis redescend ;
 // - passages sous des immeubles (`tunnels`, style 'building') ;
 // - égouts : canaux où l'on glisse sur l'eau (`waterways`) et plongées sous la chaussée (`dives`) ;
-// - rampes et sauts, avenues à deux voies (`splits`) et échangeurs (`crossings`).
+// - rampes et sauts, avenues à deux voies (`splits`) et échangeurs (`crossings`) ;
+// - circulation (`traffic` : { count, speed }) : voitures à éviter (game/race/traffic.js).
 // Données seulement (game/track/trackCity.js, components3d/Track/TrackCity.jsx).
 
 export const STREET_TRACKS = [
@@ -13,6 +14,7 @@ export const STREET_TRACKS = [
     // toits, avenue à deux voies séparées par un muret.
     id: 'downtownDash',
     theme: 'city',
+    traffic: { count: 8, speed: 12 },
     laps: 3,
     seed: 16101,
     hills: 0,
@@ -32,6 +34,7 @@ export const STREET_TRACKS = [
     // (tremplins), redescend par une longue rampe et finit par une avenue.
     id: 'rooftopRush',
     theme: 'city',
+    traffic: { count: 6, speed: 13 },
     laps: 3,
     seed: 16203,
     hills: 0,
@@ -46,10 +49,11 @@ export const STREET_TRACKS = [
     lakes: [],
   },
   {
-    // Les égouts : on descend dans les canaux, on y glisse sur l'eau, on plonge sous la chaussée,
-    // et on ressort par un passage sous un immeuble.
+    // Les égouts : on descend dans les canaux et on glisse sur leur eau, puis on ressort par un
+    // passage sous un immeuble.
     id: 'sewerSprint',
     theme: 'city',
+    traffic: { count: 5, speed: 12 },
     laps: 3,
     seed: 16307,
     hills: 0,
@@ -58,8 +62,8 @@ export const STREET_TRACKS = [
     pads: [[0.32, 0], [0.7, -0.4]],
     obstacles: [[0.15, 0.4], [0.62, -0.4], [0.9, 0.4]],
     ramps: [[0.86, 0.4]],
-    waterways: [[0.2, 200], [0.62, 150]],
-    dives: [[0.38, 220, 6]],
+    // Les égouts : on roule sur l'eau des canaux (trois longs passages).
+    waterways: [[0.17, 230], [0.4, 220], [0.62, 160]],
     tunnels: [[0.78, 70, 'building']],
     path: [[-110, 100, 22, 0], [-10, 100, 22, 0], [70, 95, 20, 0], [125, 70, 18, 0], [140, 20, 18, 0], [110, -20, 18, 0], [130, -65, 18, 0], [90, -105, 18, 0], [30, -95, 18, 0], [-20, -115, 18, 0], [-80, -110, 18, 0], [-120, -75, 18, 0], [-100, -35, 18, 0], [-140, 0, 18, 0], [-150, 50, 20, 0], [-130, 88, 21, 0]],
     lakes: [],
@@ -69,6 +73,7 @@ export const STREET_TRACKS = [
     // l'autre), saut en deltaplane au-dessus du canal du port.
     id: 'boulevardDuo',
     theme: 'city',
+    traffic: { count: 10, speed: 14 },
     laps: 3,
     seed: 16409,
     hills: 0,
