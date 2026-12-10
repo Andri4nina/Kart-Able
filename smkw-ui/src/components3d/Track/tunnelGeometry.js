@@ -12,12 +12,12 @@ const BLOCK = 26 // la bosse déborde de l'arche dans les parois
 const STEP = 2 // mètres entre deux sections
 
 // Runs d'échantillons consécutifs sous une voûte : [[premier, dernier], ...].
-function tunnelRuns(tunnel) {
+function tunnelRuns(tunnel, style) {
   const runs = []
   for (let i = 0; i < tunnel.length; i += 1) {
-    if (!tunnel[i] || tunnel[(i - 1 + tunnel.length) % tunnel.length]) continue
+    if (tunnel[i] !== style || tunnel[(i - 1 + tunnel.length) % tunnel.length] === style) continue
     let end = i
-    while (tunnel[(end + 1) % tunnel.length] && end - i < tunnel.length) end += 1
+    while (tunnel[(end + 1) % tunnel.length] === style && end - i < tunnel.length) end += 1
     runs.push([i, end])
   }
   return runs
@@ -30,10 +30,22 @@ function outerPoint(t, width, top) {
   return [-width * Math.cos(a), top * Math.sin(a) ** 0.7]
 }
 
-function section(geometry, i) {
+// Immeuble (style 2) : bloc droit, murs à BUILDING.side m de la route, BUILDING.floors m de haut.
+const BUILDING = { side: 7, floors: 13 }
+function outerBox(t, width, top) {
+  const lengths = [top, width * 2, top]
+  let d = t * (lengths[0] + lengths[1] + lengths[2])
+  if (d <= lengths[0]) return [-width, d]
+  d -= lengths[0]
+  if (d <= lengths[1]) return [-width + d, top]
+  return [width, top - (d - lengths[1])]
+}
+
+function section(geometry, i, style) {
   const { path } = geometry
   const half = path.width[i] / 2 + SIDE
-  const width = half + BLOCK
+  const building = style === 2
+  const width = half + (building ? BUILDING.side : BLOCK)
   const x = path.x[i]
   const z = path.z[i]
   const y = path.y[i]
@@ -41,14 +53,14 @@ function section(geometry, i) {
   const rz = path.tx[i]
   const side = Math.max(getGroundHeight(geometry, x - rx * width, z - rz * width), getGroundHeight(geometry, x + rx * width, z + rz * width))
   const peak = mountainHeight(geometry.peaks, x, z, geometry.track.seed)
-  const top = Math.max(TUNNEL.clearance + 5, side - y, peak - y)
+  const top = building ? TUNNEL.clearance + BUILDING.floors : Math.max(TUNNEL.clearance + 5, side - y, peak - y)
   const inner = []
   const outer = []
   for (let k = 0; k <= ARCH_STEPS; k += 1) {
     const a = (Math.PI * k) / ARCH_STEPS
     const lateral = -half * Math.cos(a)
     inner.push([x + rx * lateral, y + TUNNEL.clearance * Math.sin(a), z + rz * lateral])
-    const [ol, oy] = outerPoint(k / ARCH_STEPS, width, top)
+    const [ol, oy] = (building ? outerBox : outerPoint)(k / ARCH_STEPS, width, top)
     const ox = x + rx * ol
     const oz = z + rz * ol
     // Pieds de la bosse : jusqu'au sol s'il est plus bas que la route (côté du vide).
@@ -58,14 +70,15 @@ function section(geometry, i) {
   return { inner, outer }
 }
 
-export function buildTunnelGeometry(geometry) {
+// `style` : 1 voûtes de roche (montagne), 2 immeubles (ville).
+export function buildTunnelGeometry(geometry, style = 1) {
   const positions = []
   const quad = (a, b, c, d) => positions.push(...a, ...b, ...c, ...a, ...c, ...d)
   const { path, tunnel } = geometry
   const stride = Math.max(1, Math.round(STEP / path.step))
-  for (const [first, last] of tunnelRuns(tunnel)) {
+  for (const [first, last] of tunnelRuns(tunnel, style)) {
     const sections = []
-    for (let n = first; n <= last + stride; n += stride) sections.push(section(geometry, Math.min(n, last) % path.count))
+    for (let n = first; n <= last + stride; n += stride) sections.push(section(geometry, Math.min(n, last) % path.count, style))
     for (let s = 1; s < sections.length; s += 1) {
       for (let k = 0; k < ARCH_STEPS; k += 1) {
         quad(sections[s - 1].inner[k], sections[s].inner[k], sections[s].inner[k + 1], sections[s - 1].inner[k + 1])

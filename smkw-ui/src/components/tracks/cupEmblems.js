@@ -1,4 +1,4 @@
-import { Flag, Mountain, Pickaxe, Route, Snowflake, Split, Sprout, Tornado, Trophy, Waves } from 'lucide-react'
+import { Building2, Flag, Mountain, Pickaxe, Route, Snowflake, Split, Sprout, Tornado, Trophy, Waves } from 'lucide-react'
 
 // Emblème de chaque coupe : symbole (lucide) et couleur (tokens --color-cup-* de index.css).
 // Classes écrites en entier pour que Tailwind les trouve. Coupe inconnue : trophée, rouge.
@@ -12,6 +12,7 @@ const EMBLEMS = Object.freeze({
   water: { icon: Waves, fill: 'text-cup-water' },
   canyon: { icon: Pickaxe, fill: 'text-cup-canyon' },
   formula: { icon: Flag, fill: 'text-cup-formula' },
+  street: { icon: Building2, fill: 'text-cup-street' },
 })
 const FALLBACK = { icon: Trophy, fill: 'text-brand-red' }
 

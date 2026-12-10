@@ -17,7 +17,7 @@ export const SITE = Object.freeze({
   image: '/og-image.png',
   title: 'Kart Able de Rasoamanana Andrianina : course de karts 3D multijoueur',
   description:
-    "Kart Able, le jeu de course de karts 3D de Rasoamanana Andrianina : jusqu'à 32 pilotes, 36 circuits en 9 coupes (prairies, montagnes, neige, terre battue, coupe technique, routes à deux voies avec ponts et tranchées, courses sur et sous l'eau, canyons piégés, grands circuits), drift et mini-turbos, garage (châssis, pneus, deltaplane), objets, écran partagé jusqu'à 8 joueurs, parties en réseau local et en ligne avec chat vocal. Gratuit, dans le navigateur ou à installer sur Windows, macOS et Linux.",
+    "Kart Able, le jeu de course de karts 3D de Rasoamanana Andrianina : jusqu'à 32 pilotes, 40 circuits en 10 coupes (prairies, montagnes, neige, terre battue, coupe technique, routes à deux voies avec ponts et tranchées, courses sur et sous l’eau, canyons piégés, grands circuits, ville et toits), drift et mini-turbos, garage (châssis, pneus, deltaplane), objets, écran partagé jusqu'à 8 joueurs, parties en réseau local et en ligne avec chat vocal. Gratuit, dans le navigateur ou à installer sur Windows, macOS et Linux.",
   keywords: ['Kart Able', 'Rasoamanana Andrianina', 'jeu de kart', 'course de karts', 'jeu de course 3D', 'jeu multijoueur', 'écran partagé', 'jeu navigateur', 'kart racing', 'LAN', 'jeu en ligne'],
   googleVerification: process.env.GOOGLE_SITE_VERIFICATION || '',
   bingVerification: process.env.BING_SITE_VERIFICATION || '',
