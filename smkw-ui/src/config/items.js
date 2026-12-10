@@ -3,13 +3,14 @@
 // items.<id>.name. Icône lucide : components/ui/hud/itemIcons.js. Tirage et cases : itemOdds.js.
 // Mécaniques d'après le kart arcade de référence (version Wii), noms et visuels originaux.
 //
-// - kind    : 'boost' | 'goldBoost' | 'trap' | 'projectile' | 'shield' | 'overdrive' | 'storm'
+// - kind    : 'boost' | 'goldBoost' | 'trap' | 'projectile' | 'barrage' | 'shield' | 'overdrive' | 'storm'
 // - swap    : projectile qui échange la place du lanceur et du kart touché (game/items/itemSwap.js)
 // - charges : utilisations par objet (triple nitro : 3)
 // - trail   : bouton maintenu = l'objet est tenu derrière le kart (il arrête un coup venu de
 //             derrière) ; relâché = posé (piège) ou lancé (projectile ; en freinant : vers l'arrière)
 // - mode    : trajectoire d'un projectile : 'straight' (tout droit, rebondit sur les bords),
-//             'homing' (suit la route puis fond sur le kart devant), 'leader' (vise le premier)
+//             'homing' (suit la route puis fond sur le kart devant), 'leader' (vise le premier),
+//             'lane' (suit la route sur une voie fixe : esquivable)
 export const ITEMS = Object.freeze({
   nitro: { id: 'nitro', kind: 'boost', charges: 1, boost: 'item' },
   tripleNitro: { id: 'tripleNitro', kind: 'boost', charges: 3, boost: 'item' },
@@ -27,6 +28,9 @@ export const ITEMS = Object.freeze({
   // Comète : vole haut dans le ciel jusqu'au premier et explose en champignon : tous les karts
   // à moins de `blast` m sont touchés (le deuxième aussi, s'il est proche).
   comet: { id: 'comet', kind: 'projectile', mode: 'leader', charges: 1, speed: 72, lifetime: 40, radius: 1.6, blast: 14, color: '#3b7bff' },
+  // Orgue de missiles : 6 missiles tirés d'un coup, chacun sur la voie d'un kart devant au moment
+  // du tir (`count`), en file le long de la route. Pas guidés : on peut les esquiver.
+  missileBarrage: { id: 'missileBarrage', kind: 'barrage', mode: 'lane', charges: 1, count: 6, speed: 62, lifetime: 4.5, radius: 1.1, color: '#ff6a3d' },
   // Éclair d'échange : file sur le kart juste devant ; touché, il échange sa place avec le lanceur.
   swapBolt: { id: 'swapBolt', kind: 'projectile', mode: 'homing', charges: 1, speed: 90, lifetime: 6, radius: 1.4, lock: 120, swap: true, color: '#8f6bff' },
   // Bulle : absorbe le prochain coup, ou disparaît après sa durée.

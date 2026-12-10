@@ -751,6 +751,10 @@
     "swapBolt": {
       "name": "Swap bolt",
       "description": "A bolt flies at the kart just ahead: if it hits, you swap places."
+    },
+    "missileBarrage": {
+      "name": "Missile barrage",
+      "description": "Fires six missiles at once, each down the lane of a kart ahead of you. They are not guided: change lanes to dodge them."
     }
   },
   "results": {

@@ -94,8 +94,19 @@ function stepLeader(world, entry, dt) {
   return false
 }
 
+// Missile d'orgue : file le long de la route sur sa voie, sans la changer.
+function stepLane(world, entry, dt) {
+  entry.distance += entry.speed * dt
+  entry.race += entry.speed * dt
+  writeTrackPoint(world.geometry.path, entry.distance, entry.lateral, point)
+  entry.x = point.x
+  entry.z = point.z
+  return true
+}
+
 export function stepProjectile(world, entry, dt) {
   if (entry.mode === 'straight') return stepStraight(world, entry, dt)
+  if (entry.mode === 'lane') return stepLane(world, entry, dt)
   if (entry.mode === 'leader') return stepLeader(world, entry, dt)
   return stepAlongRoad(world, entry, dt)
 }
