@@ -12,6 +12,7 @@ import { moveKart } from './kartMove'
 import { updatePace } from './racePace'
 import { updateRanking } from './raceProgress'
 import { getRaceRoster } from './raceRoster'
+import { createTraffic, updateTraffic } from './traffic'
 import { createStartSequence } from './startLights'
 
 // Monde d'une course (calcul pur, sans React ni Three) : départ, conduite, chocs, tours,
@@ -36,6 +37,8 @@ export function createRaceWorld(match, seed, resolveDevice) {
     items: createItemState(geometry, seed),
     // Réseau : gestes des objets de nos karts à annoncer (game/items/itemEvents.js).
     netEvents: match.net ? [] : null,
+    // Ville : voitures de la circulation (traffic.js).
+    traffic: createTraffic(geometry.track, geometry.path),
     karts,
     humans: karts.filter((kart) => !kart.isBot && !kart.remote),
     kartsById: new Map(karts.map((kart) => [kart.id, kart])),
@@ -74,6 +77,7 @@ export function stepRaceWorld(world, delta, readControls) {
   if (world.phase === RACE_PHASES.COUNTDOWN) return
 
   updatePace(world)
+  updateTraffic(world)
   const steps = Math.max(1, Math.ceil(delta / RACE.step - 1e-6))
   for (let step = 0; step < steps; step += 1) {
     for (const kart of world.karts) moveKart(world, kart, delta / steps)
