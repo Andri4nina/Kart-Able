@@ -713,3 +713,4 @@ Branche `feat/andri4nina/objets-effets`. Fiche : docs/elements/item-effects.md.
 
 ### TODO
 - Regarder les explosions en vraie course (le panneau de test ne redessine pas en direct) et tester l'échange de places à deux machines.
+- Réseau : arrivées classées par temps, et classement final de l'hôte envoyé à tous, donc les mêmes points partout (`netRace.js`, `raceProgress.js`).

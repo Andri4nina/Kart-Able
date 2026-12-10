@@ -3,7 +3,7 @@
 
 export const BRAND = Object.freeze({
   name: 'Kart Able',
-  version: 'v0.9.0',
+  version: 'v0.9.1',
 })
 
 // Le pixel ratio est le principal levier de coût GPU : on le plafonne par preset.

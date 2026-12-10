@@ -87,6 +87,7 @@ export function publishRace(world) {
   const race = useRaceStore.getState()
   const countdown = getCountdown(world.start, world.time)
   const go = world.phase === RACE_PHASES.RACING && world.raceTime < START_COUNTDOWN.goShown
+  // Réseau : le classement de l'hôte, s'il est arrivé, fait foi (net/netRace.js).
   const results = world.phase === RACE_PHASES.RESULTS && !race.results
   const standings = standingsChanged(race.standings, world)
   const waiting = Boolean(world.waiting)
@@ -98,6 +99,6 @@ export function publishRace(world) {
     go,
     total: world.karts.length,
     ...(standings ? { standings: buildStandings(world) } : null),
-    ...(results ? { results: buildResults(world) } : null),
+    ...(results ? { results: world.hostResults ?? buildResults(world) } : null),
   })
 }
