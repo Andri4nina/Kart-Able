@@ -2,7 +2,9 @@ import { ITEMS } from '../../config/items'
 
 // Usage des objets par les pilotes ordinateur (calcul pur) : court délai de réflexion (selon le
 // niveau), puis selon l'objet :
-// - turbo, nitro d'or, surcharge : en ligne droite ; orage, bulle, comète : tout de suite ;
+// - turbo, nitro d'or, surcharge : en ligne droite ; orage, comète : tout de suite ;
+// - bulle : gardée pour le moment où un tir le menace ; éclair d'échange : seulement si le kart
+//   devant est assez loin pour que l'échange rapporte ; orgue de missiles : adversaires à portée ;
 // - piège : tenu derrière le kart comme bouclier, posé quand un adversaire arrive derrière ;
 // - projectile : tenu en bouclier, lancé quand un adversaire est devant, à portée.
 // `out.item` reste enfoncé tant que l'objet est tenu ; relâché, il part.
@@ -16,8 +18,28 @@ function neighbourGap(world, kart, offset) {
   return other ? Math.abs(other.raceDistance - kart.raceDistance) : Infinity
 }
 
+// Menace sur ce kart : un tir guidé qui le vise, une comète en vol quand il est devant, un
+// projectile proche qui arrive vers lui.
+function threatened(world, kart) {
+  for (const entry of world.items.projectiles) {
+    if (entry.ttl <= 0 || entry.held || entry.owner === kart.id) continue
+    if (entry.target === kart.id) return true
+    if (entry.mode === 'leader' && kart.position <= 3) return true
+    if ((entry.x - kart.x) ** 2 + (entry.z - kart.z) ** 2 < 18 * 18) return true
+  }
+  return false
+}
+
+// L'objet vaut-il d'être utilisé maintenant ? Au-delà de PATIENCE s, on s'en sert quand même.
+const PATIENCE = 9
+const RECHECK = 0.25
 function wantsUse(world, kart, item, out) {
+  const waited = (kart.botItemPatience ?? 0) > PATIENCE
   if (item.kind === 'boost' || item.kind === 'goldBoost' || item.kind === 'overdrive') return Math.abs(out.steer) < 0.25
+  if (item.kind === 'shield') return threatened(world, kart) || waited
+  if (item.swap) return neighbourGap(world, kart, -1) > 12 || waited
+  if (item.kind === 'barrage') return neighbourGap(world, kart, -1) < 70 || waited
+  if (item.mode === 'homing') return kart.position > 1 && (neighbourGap(world, kart, -1) < SHOT_RANGE.homing || waited)
   return true
 }
 
@@ -38,13 +60,22 @@ export function decideBotItem(world, kart, out) {
   out.item = false
   if (!kart.item || kart.itemRoll > 0 || kart.spin > 0) {
     kart.botItemWait = -1
+    kart.botItemPatience = 0
     return out
   }
   if (kart.botItemWait < 0) kart.botItemWait = THINK.min + world.random() * (THINK.max - THINK.min) / kart.skill
   kart.botItemWait -= world.dt
   if (kart.botItemWait > 0) return out
-  // Toujours relâché entre deux usages (une charge par appui).
+  // Toujours relâché entre deux usages (une charge par appui). botItemPatience : temps passé à
+  // attendre le bon moment.
   out.item = !kart.itemHeld && wantsUse(world, kart, ITEMS[kart.item], out)
-  if (out.item) kart.botItemWait = 0
+  if (out.item) {
+    kart.botItemWait = 0
+    kart.botItemPatience = 0
+  } else {
+    // Pas encore le bon moment : on regarde de nouveau un peu plus tard.
+    kart.botItemWait = RECHECK
+    kart.botItemPatience = (kart.botItemPatience ?? 0) + RECHECK
+  }
   return out
 }

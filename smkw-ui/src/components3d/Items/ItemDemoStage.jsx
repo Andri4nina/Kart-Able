@@ -9,7 +9,7 @@ import { ITEM_GEOMETRIES, ITEM_MATERIALS } from './itemResources'
 
 // L'objet du guide « en course », sur le podium : trois petits karts rejouent son effet en boucle
 // (demoTimeline.js) : tir et tête-à-queue, explosion, champignon, échange de places, piège, bulle,
-// surcharge, orage. Purement décoratif ; en mouvement réduit, la scène reste à l'instant clé.
+// surcharge, orage. En mouvement réduit, elle se joue au ralenti.
 const KART_SCALE = 0.55
 const COLORS = { a: '#e63946', b: '#2f6fed', c: '#2bb673' }
 const SPHERE = new SphereGeometry(0.5, 20, 14)
@@ -44,7 +44,9 @@ export function ItemDemo({ itemId }) {
   const state = useMemo(() => ({ a: blank(), b: blank(), c: blank(), item: blank(), flash: blank(), bubble: blank(), trap: blank() }), [])
 
   useFrame(({ clock }) => {
-    const t = reducedMotion ? 1.75 : clock.elapsedTime % DEMO_LOOP
+    // La démonstration est l'explication de l'objet : elle se joue aussi en mouvement réduit,
+    // au ralenti.
+    const t = (clock.elapsedTime * (reducedMotion ? 0.6 : 1)) % DEMO_LOOP
     writeDemo(scenario, t, state)
     const nodes = refs.current
     for (const name of ['a', 'b', 'c']) {

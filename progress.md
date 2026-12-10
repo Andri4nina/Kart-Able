@@ -714,3 +714,8 @@ Branche `feat/andri4nina/objets-effets`. Fiche : docs/elements/item-effects.md.
 ### TODO
 - Regarder les explosions en vraie course (le panneau de test ne redessine pas en direct) et tester l'échange de places à deux machines.
 - Réseau : arrivées classées par temps, et classement final de l'hôte envoyé à tous, donc les mêmes points partout (`netRace.js`, `raceProgress.js`).
+- Résultats tenus à jour après sa propre arrivée (les arrivées suivantes y prennent leur place et leur temps), en local comme en réseau.
+- Roulette des objets : elle défile aussi en mouvement réduit ; la démo du guide se joue au ralenti.
+- Nouvel objet : orgue de missiles (6 missiles sur les voies des karts devant, esquivables).
+- Cases dorées plus généreuses ; pilotes ordinateur : bulle gardée contre une menace, éclair et missiles au bon moment, pièges contournés.
+- Bulle irisée, flaque d'huile irisée, orage qui assombrit la scène.

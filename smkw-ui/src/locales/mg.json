@@ -748,6 +748,10 @@
     "swapBolt": {
       "name": "Tselatra mifanakalo",
       "description": "Tselatra mitsatoka amin’ny kart eo alohanao : raha voany izy dia mifanakalo toerana ianareo."
+    },
+    "missileBarrage": {
+      "name": "Balafomanga enina",
+      "description": "Mitifitra balafomanga enina indray mandeha, samy amin’ny lalan’ny kart iray eo alohanao. Tsy mitady izy ireo : azo ialana amin’ny fiovana lalana."
     }
   },
   "results": {

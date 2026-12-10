@@ -32,6 +32,7 @@ const MOTIONS = {
   overdrive: { spin: 1.8, bob: 0.15 },
   storm: { spin: 0.25, bob: 0.1 },
   swapBolt: { spin: 2.4, bob: 0.2 },
+  missileBarrage: { spin: 0.7, bob: 0.12, sway: 0.1 },
 }
 
 function Parts({ parts, roles }) {
