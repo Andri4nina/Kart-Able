@@ -731,3 +731,4 @@ Branche `feat/andri4nina/street-cup`. Fiche : docs/elements/street-cup.md.
 
 ### TODO
 - Circulation urbaine, lampadaires ; trous entre les toits à franchir en deltaplane.
+- Ville : circulation (voitures à éviter, synchronisées par le temps de course), lampadaires, immeubles sur deux rangées hors de la barrière, égouts où l'on roule sur l'eau sombre des canaux.
