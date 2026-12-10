@@ -5,6 +5,7 @@ import { FORMULA_TRACKS } from './trackData/formulaCup'
 import { FROST_TRACKS } from './trackData/frostCup'
 import { KAIROS_TRACKS } from './trackData/kairosCup'
 import { PAX_TRACKS } from './trackData/paxCup'
+import { STREET_TRACKS } from './trackData/streetCup'
 import { SUMMIT_TRACKS } from './trackData/summitCup'
 import { WATER_TRACKS } from './trackData/waterCup'
 
@@ -38,6 +39,8 @@ import { WATER_TRACKS } from './trackData/waterCup'
 // - tunnels : [fraction, longueur m] : la route traverse une montagne sous une voûte de roche ;
 // - cliffs : raccord route / paysage en mètres (55 par défaut ; ~12 : parois de canyon)
 //   (game/track/trackMountains.js) ;
+// - rooftops : [fraction, longueur m] : en ville, la route (montée par ses points de contrôle)
+//   passe sur le toit d'immeubles (game/track/trackCity.js) ;
 // - lakes : plans d'eau elliptiques { x, z, rx, rz, angle } ; un lac à moins de 8 m du bord
 //           ouvre la barrière : on peut y tomber (game/track/trackFences.js) ;
 // - theme : ambiance (config/trackThemes.js) ; seed : graine du placement de la végétation.
@@ -49,7 +52,7 @@ import { WATER_TRACKS } from './trackData/waterCup'
 // Textes : tracks.<id>.name et tracks.<id>.description.
 
 // Données des circuits : config/trackData/<coupe>.js (une liste par coupe).
-const TRACK_DEFINITIONS = [...KAIROS_TRACKS, ...SUMMIT_TRACKS, ...FROST_TRACKS, ...DUST_TRACKS, ...PAX_TRACKS, ...DUET_TRACKS, ...WATER_TRACKS, ...CANYON_TRACKS, ...FORMULA_TRACKS]
+const TRACK_DEFINITIONS = [...KAIROS_TRACKS, ...SUMMIT_TRACKS, ...FROST_TRACKS, ...DUST_TRACKS, ...PAX_TRACKS, ...DUET_TRACKS, ...WATER_TRACKS, ...CANYON_TRACKS, ...FORMULA_TRACKS, ...STREET_TRACKS]
 
 // Mise à l'échelle de tous les circuits : positions (et lacs) x size, largeurs x width,
 // hauteurs x height (les pentes restent du même ordre sur des distances plus longues).
