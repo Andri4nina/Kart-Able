@@ -454,6 +454,9 @@
     },
     "formula": {
       "name": "Formula Cup"
+    },
+    "street": {
+      "name": "Street Cup"
     }
   },
   "tracks": {
@@ -600,6 +603,22 @@
     "interlagosBowl": {
       "name": "Cuvette d'Interlagos",
       "description": "Un S qui plonge dans la cuvette après le départ, un lac au fond et une longue remontée vers l'arrivée."
+    },
+    "downtownDash": {
+      "name": "Centre-Ville",
+      "description": "Des pâtés de maisons à angles droits, un passage sous un immeuble, un détour par les toits et une avenue à deux voies."
+    },
+    "rooftopRush": {
+      "name": "Toits de la Ville",
+      "description": "On grimpe sur une rangée d’immeubles, on file de toit en toit avec des tremplins, puis on redescend par une longue rampe."
+    },
+    "sewerSprint": {
+      "name": "Les Égouts",
+      "description": "On descend dans les canaux des égouts, on glisse sur l’eau, on plonge sous la chaussée et on ressort sous un immeuble."
+    },
+    "boulevardDuo": {
+      "name": "Grand Boulevard",
+      "description": "Deux voies sur presque tout le tour, un échangeur où une voie passe sous l’autre et un saut en deltaplane au-dessus du canal."
     }
   },
   "vehicles": {

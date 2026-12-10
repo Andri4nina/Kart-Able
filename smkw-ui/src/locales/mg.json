@@ -453,6 +453,9 @@
     },
     "formula": {
       "name": "Formula Cup"
+    },
+    "street": {
+      "name": "Street Cup"
     }
   },
   "tracks": {
@@ -599,6 +602,22 @@
     "interlagosBowl": {
       "name": "Lavaka Interlagos",
       "description": "S midina ao anaty lavaka aorian'ny fiaingana, farihy any ambany ary fiakarana lava mankany amin'ny tsipika farany."
+    },
+    "downtownDash": {
+      "name": "Afovoan-tanàna",
+      "description": "Vondron-trano misy zoro mahitsy, fandehanana ambanin’ny trano avo, fiodinana eny an-tampon-trano ary làlambe misy lalana roa."
+    },
+    "rooftopRush": {
+      "name": "Tampon-tranon’ny Tanàna",
+      "description": "Miakatra eny amin’ny trano avo milahatra, mihazakazaka avy amin’ny tampon-trano iray mankany amin’ny iray hafa, avy eo midina amin’ny lalana mideza lava."
+    },
+    "sewerSprint": {
+      "name": "Fantson-drano Maloto",
+      "description": "Midina ao amin’ny lakandranon’ny fantson-drano, mitsoraka eny ambony rano, milentika ambanin’ny arabe ary mivoaka ambanin’ny trano avo."
+    },
+    "boulevardDuo": {
+      "name": "Làlambe Lehibe",
+      "description": "Lalana roa amin’ny ankamaroan’ny fihodinana, fifanapahana misy lalana iray mandalo ambanin’ny iray hafa ary fitsambikinana amin’ny elatra ambonin’ny lakandrano."
     }
   },
   "vehicles": {

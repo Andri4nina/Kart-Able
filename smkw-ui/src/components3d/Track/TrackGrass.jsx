@@ -19,7 +19,8 @@ const GRASS_TIERS = {
 export function TrackGrass({ field, theme, seed }) {
   const quality = useSettingsStore((state) => state.quality)
   const tier = GRASS_TIERS[quality] ?? GRASS_TIERS.medium
-  if (!tier) return null
+  // Ville : bitume et trottoirs, aucun brin d'herbe.
+  if (!tier || theme.noGrass) return null
   return <GrassBlades field={field} theme={theme} seed={seed} tier={tier} />
 }
 

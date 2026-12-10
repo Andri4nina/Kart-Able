@@ -15,12 +15,13 @@ import { TrackIslands } from './TrackIslands'
 import { TrackRamps } from './TrackRamps'
 import { TrackRockfalls } from './TrackRockfalls'
 import { TrackTunnels } from './TrackTunnels'
+import { TrackCity } from './TrackCity'
 import { TrackVegetation } from './TrackVegetation'
 import { trackTime } from './trackClock'
 import { buildTrackField } from './trackField'
 
 // Monde d'un circuit, entièrement généré depuis sa définition (config/tracks.js) : sol, eau,
-// route, herbe, pads et rochers, éboulements, tunnels, tremplins, terre-pleins des embranchements, murets et clôtures, arbres et décor. Remplace l'arène du menu pendant une course.
+// route, herbe, pads et rochers, éboulements, tunnels, immeubles (ville), tremplins, terre-pleins des embranchements, murets et clôtures, arbres et décor. Remplace l'arène du menu pendant une course.
 export function TrackWorld({ trackId }) {
   const geometry = getTrackGeometry(trackId)
   const theme = getTrackTheme(geometry?.track.theme)
@@ -52,6 +53,7 @@ export function TrackWorld({ trackId }) {
       <TrackRamps geometry={geometry} />
       <TrackRockfalls geometry={geometry} theme={theme} />
       <TrackTunnels geometry={geometry} theme={theme} />
+      <TrackCity geometry={geometry} theme={theme} />
       <TrackIslands geometry={geometry} theme={theme} />
       <TrackCrossings geometry={geometry} theme={theme} />
       <TrackBarriers geometry={geometry} />
