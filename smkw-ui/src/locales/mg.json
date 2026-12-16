@@ -380,6 +380,45 @@
     },
     "dindolin": {
       "name": "Mr Dindolin"
+    },
+    "ali": {
+      "name": "Ali"
+    },
+    "bob": {
+      "name": "Bob"
+    },
+    "chris": {
+      "name": "Chris"
+    },
+    "dude": {
+      "name": "Dude"
+    },
+    "generic": {
+      "name": "Generic"
+    },
+    "glen": {
+      "name": "Glen"
+    },
+    "gnome": {
+      "name": "Gnome"
+    },
+    "mish": {
+      "name": "Mish"
+    },
+    "neow": {
+      "name": "Neow"
+    },
+    "rey": {
+      "name": "Rey"
+    },
+    "skull": {
+      "name": "Skull"
+    },
+    "tibot": {
+      "name": "Tibot"
+    },
+    "troy": {
+      "name": "Troy"
     }
   },
   "selection": {

@@ -3,7 +3,7 @@ import { memo } from 'react'
 import { useTranslation } from '../../i18n/useTranslation'
 import { RosterCursors } from '../selection/RosterCursors'
 import { CharacterAvatar } from './CharacterAvatar'
-import { getPlayerColors } from './playerVisuals'
+import { getAvailableCharacterBackground, getPlayerColors } from './playerVisuals'
 
 // Carte du roster des personnages : une tuile carrée, le portrait seul (le nom se lit dans la
 // présélection). Dessus : les curseurs des joueurs qui le présélectionnent. `owner` : joueur
@@ -18,6 +18,7 @@ export const CharacterCard = memo(function CharacterCard({ characterId, cursors,
       <CharacterAvatar
         characterId={characterId}
         size="fill"
+        backgroundClass={owner ? undefined : getAvailableCharacterBackground(characterId)}
         className={`transition duration-200 ease-out ${shadow} ${owner ? 'opacity-35' : ''}`}
       />
       <RosterCursors cursors={cursors} className="top-1" />

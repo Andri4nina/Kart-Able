@@ -732,3 +732,22 @@ Branche `feat/andri4nina/street-cup`. Fiche : docs/elements/street-cup.md.
 ### TODO
 - Circulation urbaine, lampadaires ; trous entre les toits à franchir en deltaplane.
 - Ville : circulation (voitures à éviter, synchronisées par le temps de course), lampadaires, immeubles sur deux rangées hors de la barrière, égouts où l'on roule sur l'eau sombre des canaux.
+
+## 2026-12-16 — Couleurs des personnages disponibles
+
+### Fait
+- Le roster utilise la palette des couleurs joueur pour les personnages encore disponibles ; les personnages réservés gardent leur couleur d'identité et restent grisés.
+
+### Tests
+- Vérification visuelle en navigateur : couleurs du roster, puis réservation confirmant le retour à la couleur d'identité.
+- `npm run build` réussi. `npm run check` signale des tokens `char-*` manquants pour les nouveaux personnages déjà présents dans le worktree.
+
+## 2026-12-16 — Grille de sélection en huit colonnes
+
+### Fait
+- Le roster des personnages est passé à huit colonnes ; largeur maximale ajustée pour préserver la lisibilité des tuiles.
+
+### Tests
+- Vérification visuelle navigateur : 8 colonnes et 32 personnages en quatre rangées.
+- `npm run build` et oxlint ciblé réussis.
+- `npm run check` reste bloqué par les tokens `char-*` manquants déjà signalés ci-dessus.

@@ -11,13 +11,13 @@ const SIZES = {
   fill: 'size-full',
 }
 
-// Avatar d'un personnage : son portrait (rendu depuis son modèle 3D, portraitStore) sur un fond
-// à sa couleur d'identité. Silhouette tant que le portrait n'est pas prêt, ou sans personnage.
-export function CharacterAvatar({ characterId, size = 'md', className = '' }) {
+// Avatar d'un personnage : son portrait sur fond d'identité, sauf fond fourni par le roster.
+// Silhouette tant que le portrait n'est pas prêt, ou sans personnage.
+export function CharacterAvatar({ characterId, size = 'md', className = '', backgroundClass }) {
   const box = SIZES[size] ?? SIZES.md
   const character = getCharacter(characterId)
   const portrait = usePortraitStore((state) => (characterId ? state.portraits[characterId] : undefined))
-  const background = character ? getCharacterBackground(character.id) : 'bg-white/10'
+  const background = backgroundClass ?? (character ? getCharacterBackground(character.id) : 'bg-white/10')
 
   return (
     <span aria-hidden="true" className={`flex shrink-0 -skew-x-6 items-center justify-center overflow-hidden ${background} ${box} ${className}`}>
