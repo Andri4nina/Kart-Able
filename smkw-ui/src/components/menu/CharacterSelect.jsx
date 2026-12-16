@@ -42,9 +42,8 @@ export function CharacterSelect() {
           useStore={useCharacterSelectionStore}
           unique
           label={t('characterSelect.roster')}
-          // 4 x 4 tuiles carrées : largeur bornée par la hauteur restante sous la preview 3D,
-          // pour que les quatre rangées tiennent à l'écran.
-          className="mx-auto w-full max-w-[26rem] grid-cols-4 lg:max-w-[calc(53dvh-7.5rem)]"
+          // Huit colonnes : limite la largeur pour garder des tuiles lisibles.
+          className="mx-auto w-full max-w-[48rem] grid-cols-8"
           renderCard={renderCharacterCard}
         />
       )}

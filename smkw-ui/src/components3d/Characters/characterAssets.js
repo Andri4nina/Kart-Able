@@ -19,6 +19,20 @@ import blizzoUrl from '../../assets/models/Character/yeti.glb'
 import ninoUrl from '../../assets/models/Character/ninja.glb'
 import dindolinUrl from '../../assets/models/Character/dindolin.glb'
 
+import aliurl from '../../assets/models/Character/ali.glb'
+import boburl from '../../assets/models/Character/bob.glb'
+import chrisurl from '../../assets/models/Character/chris.glb'
+import dudeutl from '../../assets/models/Character/dude.glb'
+import genericurl from '../../assets/models/Character/generic.glb'
+import glenurl from '../../assets/models/Character/glen.glb'
+import gnomeurl from '../../assets/models/Character/gnome.glb'
+import mishurl from '../../assets/models/Character/mish.glb'
+import neowurl from '../../assets/models/Character/neow.glb'
+import reyurl from '../../assets/models/Character/rey.glb'
+import skullurl from '../../assets/models/Character/skull.glb'
+import tiboturl from '../../assets/models/Character/tibot.glb'
+import troyurl from '../../assets/models/Character/troy.glb'
+
 // Modèles GLB des personnages (exports Sketchfab, échelles d'origine très différentes : chaque
 // modèle est ramené à la hauteur de son gabarit, voir prepareCharacter.js).
 // - yaw     : quart de tour pour que le personnage regarde +Z ;
@@ -56,6 +70,20 @@ const CHARACTER_ASSETS = {
   blizzo: { url: blizzoUrl, clip: 'EnemyArmature|EnemyArmature|EnemyArmature|Idle', loop: true, portrait: ROUND, driverPose: false },
   // Mascotte d'un seul maillage (sans squelette) : animée par idleMotion.js.
   dindolin: { url: dindolinUrl, yaw: -Math.PI / 2, portrait: ROUND, driverPose: false },
+
+  ali: { url: aliurl, yaw: -(Math.PI / 2) , portrait: CHIBI },
+  bob: { url: boburl, portrait: CHIBI },
+  chris: { url: chrisurl, portrait: CHIBI },
+  dude: { url: dudeutl, yaw : -(Math.PI / 2), portrait: CHIBI },
+  generic: { url: genericurl, portrait: CHIBI },
+  glen: { url: glenurl, portrait: CHIBI },
+  gnome: { url: gnomeurl, portrait: CHIBI },
+  mish: { url: mishurl, portrait: CHIBI },
+  neow: { url: neowurl, portrait: CHIBI },
+  rey: { url: reyurl, portrait: CHIBI },
+  skull: { url: skullurl, portrait: CHIBI },
+  tibot: { url: tiboturl, portrait: CHIBI },
+  troy: { url: troyurl, portrait: CHIBI },
 }
 
 // Hauteur d'un personnage de gabarit « grand » (les autres à l'échelle de leur gabarit) :
