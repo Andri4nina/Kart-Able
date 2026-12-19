@@ -1,4 +1,5 @@
 import { Gamepad2, Gauge, Hand, Keyboard, Shield, Sparkles, Unplug, Zap } from 'lucide-react'
+import { CHARACTERS } from '../../config/characters'
 
 // Présentation des joueurs, périphériques et archétypes (classes Tailwind complètes
 // pour être détectées au build). Les données restent dans config/.
@@ -62,8 +63,29 @@ const CHARACTER_BACKGROUNDS = {
   nino: 'bg-char-nino',
   blizzo: 'bg-char-blizzo',
   dindolin: 'bg-char-dindolin',
+  ali : 'bg-char-ali',
+  bob : 'bg-char-bob',
+  chris : 'bg-char-chris',
+  dude : 'bg-char-dude',
+  generic : 'bg-char-generic',
+  glen : 'bg-char-glen',
+  gnome : 'bg-char-gnome',
+  mish : 'bg-char-mish',
+  neow : 'bg-char-neow',
+  rey : 'bg-char-rey',
+  skull : 'bg-char-skull',
+  tibot : 'bg-char-tibot',
+  troy : 'bg-char-troy',
 }
 
 export function getCharacterBackground(characterId) {
   return CHARACTER_BACKGROUNDS[characterId] ?? 'bg-white/10'
+}
+
+const AVAILABLE_CHARACTER_BACKGROUNDS = PLAYER_COLORS.map(({ bg }) => bg)
+
+export function getAvailableCharacterBackground(characterId) {
+  const characterIndex = CHARACTERS.findIndex(({ id }) => id === characterId)
+  if (characterIndex < 0) return 'bg-white/10'
+  return AVAILABLE_CHARACTER_BACKGROUNDS[characterIndex % AVAILABLE_CHARACTER_BACKGROUNDS.length]
 }

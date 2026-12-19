@@ -8,7 +8,7 @@
 ## Ce que voit le joueur
 
 - **Preview 3D en haut** : le personnage présélectionné **seul, sans véhicule**, à la hauteur de son gabarit (petit, moyen, grand), avec son étiquette (P#, nom).
-- **Roster au centre** : 4 x 4 tuiles carrées, **uniquement les portraits** sur la couleur d'identité du personnage, avec les curseurs P1...P8 posés dessus. Un personnage confirmé est grisé et marqué du joueur qui l'a pris. Sur grand écran, la largeur du roster suit la hauteur restante (`calc(53dvh - 7.5rem)`) pour que les quatre rangées tiennent.
+- **Roster au centre** : grille de huit colonnes en tuiles carrées, **uniquement les portraits** sur une palette de couleurs joueur tant que le personnage est disponible, avec les curseurs P1...P8 posés dessus. Un personnage confirmé reprend sa couleur d'identité, est grisé et marqué du joueur qui l'a pris. La largeur maximale du roster est bornée pour garder les tuiles lisibles.
 - **Panneaux sur les côtés** : identifiant, statut (Présélection / Pris par Px / Confirmé), périphérique, **portrait + nom + archétype · gabarit**, contrôles. **Aucune statistique** : les statistiques sont celles des véhicules, affichées à l'écran suivant (en solo).
 
 ## Portraits

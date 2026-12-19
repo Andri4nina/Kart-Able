@@ -79,6 +79,20 @@ export const CHARACTERS = Object.freeze([
   { id: 'nino', classId: 'speed', size: 'small', color: '#1e3a8a' },
   { id: 'blizzo', classId: 'tank', size: 'large', color: '#7cc4ff' },
   { id: 'dindolin', classId: 'standard', size: 'medium', color: '#7d8794' },
+
+  { id: 'ali', classId: 'tank', size: 'large', color: '#90ce90' },
+  { id: 'bob', classId: 'standard', size: 'medium', color: '#dd2189' },
+  { id: 'chris', classId: 'speed', size: 'small', color: '#f86e6e' },
+  { id: 'dude', classId: 'standard', size: 'medium', color: '#ffff00' },
+  { id: 'generic', classId: 'standard', size: 'medium', color: '#808080' },
+  { id: 'glen', classId: 'tank', size: 'large', color: '#fcb276' },
+  { id: 'gnome', classId: 'standard', size: 'medium', color: '#25b408' },
+  { id: 'mish', classId: 'standard', size: 'medium', color: '#a35002' },
+  { id: 'neow', classId: 'standard', size: 'medium', color: '#612828' },
+  { id: 'rey', classId: 'standard', size: 'medium', color: '#ffa600' },
+  { id: 'skull', classId: 'tank', size: 'large', color: '#301212' },
+  { id: 'tibot', classId: 'standard', size: 'medium', color: '#86581a' },
+  { id: 'troy', classId: 'speed', size: 'small', color: '#f7ecec' },
 ])
 
 export function getCharacter(characterId) {
